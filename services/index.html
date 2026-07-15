@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odoo Integration Consulting — IntegrationNode</title>
+    <meta name="description" content="Independent consulting for companies running Odoo with ecommerce and email. Fixed-scope audits: Shopify–Odoo health check, connector tune-up, second opinions. In English & Spanish.">
+    <link rel="canonical" href="https://integrationnode.com/services/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="IntegrationNode">
+    <meta property="og:title" content="Odoo Integration Consulting — IntegrationNode">
+    <meta property="og:description" content="Fixed-scope audits and working sessions to make your Odoo integrations add up. Shopify–Odoo health check, second opinions, email→Odoo workflows.">
+    <meta property="og:url" content="https://integrationnode.com/services/">
+    <meta property="og:image" content="https://integrationnode.com/favicon.png">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0YPS5MV3D6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-0YPS5MV3D6');
+    </script>
+
+    <link rel="icon" href="/favicon.png">
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/material-symbols-outlined.woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/outlined.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="pricing-header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">IntegrationNode</a>
+                <div class="nav-links">
+                    <a href="/#products">Products</a>
+                    <a href="/services/" aria-current="page">Services</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Make your Odoo integrations add up</h1>
+                <p class="subtitle">Independent consulting for companies running Odoo with ecommerce, email and external apps. Fixed-scope audits and working sessions — a clear diagnosis and a plan, not an open-ended project.</p>
+                <p class="services-proof">By the team behind <a href="https://integrationnode.com/gmail-odoo/">Odoo Integration for Gmail</a> and <a href="https://integrationnode.com/shopify-odoo/">Odoo–Shopify Order Check</a>.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Get in touch</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Flagship service -->
+    <section class="hub-products-section">
+        <div class="container">
+            <div class="service-star">
+                <span class="service-star-badge">Flagship service</span>
+                <span class="product-card-icon material-symbols-outlined">sync</span>
+                <h2>Shopify–Odoo Health Check</h2>
+                <p>Orders that don't import, stock that drifts, invoices that don't match your Shopify sales? When the connector and your processes disagree, every week adds manual reconciliation work — and nobody can tell you exactly why.</p>
+                <ul class="service-star-list">
+                    <li><strong>Synchronization audit</strong> — where and why orders, stock and invoicing diverge between Shopify and Odoo.</li>
+                    <li><strong>Connector tune-up sessions</strong> — order statuses, field mappings and failing imports on Emipro and similar connectors, fixed together on your instance.</li>
+                </ul>
+                <p class="service-star-deliverable"><strong>You get:</strong> a written discrepancy report, a prioritized correction plan, and hands-on configuration sessions.</p>
+                <a href="#contact" class="btn btn-primary">Request the health check</a>
+            </div>
+
+            <!-- Premium line -->
+            <p class="service-line">Also available: <strong>Second opinion / Odoo ecommerce process audit</strong> — an independent review before you commit to a project, or when one isn't going as planned. <a href="#contact">Get in touch</a>.</p>
+
+            <!-- Mention -->
+            <p class="service-line service-line-muted">Working from Gmail? We also advise on <strong>email→Odoo workflows</strong> (CRM and helpdesk from your inbox). <a href="#contact">Ask us</a>.</p>
+        </div>
+    </section>
+
+    <!-- Languages & mode -->
+    <section class="services-langs">
+        <div class="container">
+            <p><span class="material-symbols-outlined">language</span> Consulting available in <strong>English &amp; Spanish</strong> — remote, worldwide. Async communication in any language.</p>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="services-contact">
+        <div class="container">
+            <h2>Tell us what doesn't add up</h2>
+            <p class="services-contact-sub">Three fields, no calls until you want one. We reply from <a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a>.</p>
+
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="9741a17f-91d5-420a-85eb-4c4a988d83d9">
+                <input type="hidden" name="subject" value="Consulting lead — IntegrationNode">
+                <input type="hidden" name="src" id="src-field" value="direct">
+                <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+                <input type="hidden" name="redirect" value="https://integrationnode.com/services/thanks/">
+
+                <label for="cf-name">Name</label>
+                <input type="text" id="cf-name" name="name" required autocomplete="name">
+
+                <label for="cf-email">Email</label>
+                <input type="email" id="cf-email" name="email" required autocomplete="email">
+
+                <label for="cf-need">What do you need?</label>
+                <textarea id="cf-need" name="need" rows="5" required placeholder="E.g. our Shopify orders stopped importing into Odoo two weeks ago…"></textarea>
+
+                <button type="submit" class="btn btn-primary" id="cf-submit">Send</button>
+
+                <p class="form-status form-status-success" id="cf-success" hidden>Thanks — your message is in. We'll get back to you shortly.</p>
+                <p class="form-status form-status-error" id="cf-error" hidden>Something went wrong sending your message. Please email us directly at <a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a>.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>IntegrationNode</h4>
+                    <p>Built by <strong>OdooIntegrations Team</strong></p>
+                    <p class="small-text"><a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="https://integrationnode.com/gmail-odoo/">Odoo Integration for Gmail</a></li>
+                        <li><a href="https://integrationnode.com/shopify-odoo/">Odoo–Shopify Order Check</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <p class="small-text">Not affiliated with Odoo S.A., Google LLC, Shopify Inc. or Emipro Technologies.</p>
+                    <p class="small-text">Odoo is a trademark of Odoo S.A.; Gmail is a trademark of Google LLC; Shopify is a trademark of Shopify Inc.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>2026 IntegrationNode. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        var ALLOWED = ['hub', 'gmail', 'shopify'];
+        var src = new URLSearchParams(location.search).get('src');
+        document.getElementById('src-field').value = ALLOWED.indexOf(src) !== -1 ? src : 'direct';
+
+        var form = document.getElementById('contact-form');
+        var submitBtn = document.getElementById('cf-submit');
+        var successMsg = document.getElementById('cf-success');
+        var errorMsg = document.getElementById('cf-error');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            successMsg.hidden = true;
+            errorMsg.hidden = true;
+
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            }).then(function (res) {
+                if (!res.ok) { throw new Error('HTTP ' + res.status); }
+                form.reset();
+                successMsg.hidden = false;
+            }).catch(function () {
+                errorMsg.hidden = false;
+            }).finally(function () {
+                submitBtn.disabled = false;
+            });
+        });
+    })();
+    </script>
+</body>
+</html>
