@@ -4,8 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Odoo Integration Consulting — IntegrationNode</title>
-    <meta name="description" content="Independent consulting for companies running Odoo with ecommerce and email. Fixed-scope audits: Shopify–Odoo health check, connector tune-up, second opinions. In English & Spanish.">
+    <meta name="description" content="Independent consulting for companies running Odoo with ecommerce and email. Fixed-scope audits: Shopify–Odoo health check, connector tune-up, second opinions. In English and Spanish.">
     <link rel="canonical" href="https://integrationnode.com/services/">
+
+    <!-- Hreflang -->
+    <link rel="alternate" hreflang="en" href="https://integrationnode.com/services/">
+    <link rel="alternate" hreflang="es" href="https://integrationnode.com/es/services/">
+    <link rel="alternate" hreflang="fr" href="https://integrationnode.com/fr/services/">
+    <link rel="alternate" hreflang="de" href="https://integrationnode.com/de/services/">
+    <link rel="alternate" hreflang="it" href="https://integrationnode.com/it/services/">
+    <link rel="alternate" hreflang="pt" href="https://integrationnode.com/pt/services/">
+    <link rel="alternate" hreflang="nl" href="https://integrationnode.com/nl/services/">
+    <link rel="alternate" hreflang="pl" href="https://integrationnode.com/pl/services/">
+    <link rel="alternate" hreflang="x-default" href="https://integrationnode.com/services/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -36,10 +47,18 @@
     <header class="pricing-header">
         <div class="container">
             <nav class="nav">
-                <a href="/" class="logo">IntegrationNode</a>
+                <a class="logo" href="/">IntegrationNode</a>
                 <div class="nav-links">
                     <a href="/#products">Products</a>
-                    <a href="/services/" aria-current="page">Services</a>
+                    <a aria-current="page" href="/services/">Services</a>
+                    <div class="lang-dropdown" id="lang-dropdown">
+                        <button class="lang-toggle" aria-expanded="false" aria-haspopup="true">
+                            <span class="material-symbols-outlined">language</span>
+                            <span class="lang-current">EN</span>
+                            <span class="material-symbols-outlined arrow">expand_more</span>
+                        </button>
+                        <div class="lang-menu" role="menu"></div>
+                    </div>
                 </div>
             </nav>
         </div>
@@ -51,7 +70,7 @@
             <div class="hero-content">
                 <h1>Make your Odoo integrations add up</h1>
                 <p class="subtitle">Independent consulting for companies running Odoo with ecommerce, email and external apps. Fixed-scope audits and working sessions — a clear diagnosis and a plan, not an open-ended project.</p>
-                <p class="services-proof">By the team behind <a href="https://integrationnode.com/gmail-odoo/">Odoo Integration for Gmail</a> and <a href="https://integrationnode.com/shopify-odoo/">Odoo–Shopify Order Check</a>.</p>
+                <p class="services-proof"><span>By the team behind</span> <a href="https://integrationnode.com/gmail-odoo/">Odoo Integration for Gmail</a> <span>and</span> <a href="https://integrationnode.com/shopify-odoo/">Odoo–Shopify Order Check</a>.</p>
                 <div class="cta-buttons">
                     <a href="#contact" class="btn btn-primary">Get in touch</a>
                 </div>
@@ -68,25 +87,25 @@
                 <h2>Shopify–Odoo Health Check</h2>
                 <p>Orders that don't import, stock that drifts, invoices that don't match your Shopify sales? When the connector and your processes disagree, every week adds manual reconciliation work — and nobody can tell you exactly why.</p>
                 <ul class="service-star-list">
-                    <li><strong>Synchronization audit</strong> — where and why orders, stock and invoicing diverge between Shopify and Odoo.</li>
-                    <li><strong>Connector tune-up sessions</strong> — order statuses, field mappings and failing imports on Emipro and similar connectors, fixed together on your instance.</li>
+                    <li><strong>Synchronization audit</strong> <span>— where and why orders, stock and invoicing diverge between Shopify and Odoo.</span></li>
+                    <li><strong>Connector tune-up sessions</strong> <span>— order statuses, field mappings and failing imports on Emipro and similar connectors, fixed together on your instance.</span></li>
                 </ul>
-                <p class="service-star-deliverable"><strong>You get:</strong> a written discrepancy report, a prioritized correction plan, and hands-on configuration sessions.</p>
+                <p class="service-star-deliverable"><strong>You get:</strong> <span>a written discrepancy report, a prioritized correction plan, and hands-on configuration sessions.</span></p>
                 <a href="#contact" class="btn btn-primary">Request the health check</a>
             </div>
 
             <!-- Premium line -->
-            <p class="service-line">Also available: <strong>Second opinion / Odoo ecommerce process audit</strong> — an independent review before you commit to a project, or when one isn't going as planned. <a href="#contact">Get in touch</a>.</p>
+            <p class="service-line"><span>Also available:</span> <strong>Second opinion / Odoo ecommerce process audit</strong> <span>— an independent review before you commit to a project, or when one isn't going as planned.</span> <a href="#contact">Get in touch</a>.</p>
 
             <!-- Mention -->
-            <p class="service-line service-line-muted">Working from Gmail? We also advise on <strong>email→Odoo workflows</strong> (CRM and helpdesk from your inbox). <a href="#contact">Ask us</a>.</p>
+            <p class="service-line service-line-muted"><span>Working from Gmail? We also advise on</span> <strong>email→Odoo workflows</strong> <span>(CRM and helpdesk from your inbox).</span> <a href="#contact">Ask us</a>.</p>
         </div>
     </section>
 
     <!-- Languages & mode -->
     <section class="services-langs">
         <div class="container">
-            <p><span class="material-symbols-outlined">language</span> Consulting available in <strong>English &amp; Spanish</strong> — remote, worldwide. Async communication in any language.</p>
+            <p><span class="material-symbols-outlined">language</span> <span>Consulting available in</span> <strong>English and Spanish</strong> <span>— remote, worldwide. Async communication in any language.</span></p>
         </div>
     </section>
 
@@ -94,11 +113,11 @@
     <section id="contact" class="services-contact">
         <div class="container">
             <h2>Tell us what doesn't add up</h2>
-            <p class="services-contact-sub">Three fields, no calls until you want one. We reply from <a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a>.</p>
+            <p class="services-contact-sub"><span>Three fields, no calls until you want one. We reply from</span> <a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a>.</p>
 
             <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
                 <input type="hidden" name="access_key" value="9741a17f-91d5-420a-85eb-4c4a988d83d9">
-                <input type="hidden" name="subject" value="Consulting lead — IntegrationNode">
+                <input type="hidden" name="subject" value="Consulting lead [en] — IntegrationNode">
                 <input type="hidden" name="src" id="src-field" value="direct">
                 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
                 <input type="hidden" name="redirect" value="https://integrationnode.com/services/thanks/">
@@ -115,7 +134,7 @@
                 <button type="submit" class="btn btn-primary" id="cf-submit">Send</button>
 
                 <p class="form-status form-status-success" id="cf-success" hidden>Thanks — your message is in. We'll get back to you shortly.</p>
-                <p class="form-status form-status-error" id="cf-error" hidden>Something went wrong sending your message. Please email us directly at <a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a>.</p>
+                <p class="form-status form-status-error" id="cf-error" hidden><span>Something went wrong sending your message. Please email us directly at</span> <a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a>.</p>
             </form>
         </div>
     </section>
@@ -126,7 +145,7 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <h4>IntegrationNode</h4>
-                    <p>Built by <strong>OdooIntegrations Team</strong></p>
+                    <p><span>Built by</span> <strong>OdooIntegrations Team</strong></p>
                     <p class="small-text"><a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a></p>
                 </div>
                 <div class="footer-section">
@@ -178,6 +197,63 @@
             }).finally(function () {
                 submitBtn.disabled = false;
             });
+        });
+    })();
+    </script>
+
+    <!-- Language Switcher -->
+    <script>
+    (function() {
+        // Configuration: add new languages here (path is relative to the site root)
+        var LANGUAGES = [
+            { code: 'en', name: 'English', path: '' },
+            { code: 'es', name: 'Español', path: 'es/' },
+            { code: 'fr', name: 'Français', path: 'fr/' },
+            { code: 'de', name: 'Deutsch', path: 'de/' },
+            { code: 'it', name: 'Italiano', path: 'it/' },
+            { code: 'pt', name: 'Português', path: 'pt/' },
+            { code: 'nl', name: 'Nederlands', path: 'nl/' },
+            { code: 'pl', name: 'Polski', path: 'pl/' }
+        ];
+
+        var dropdown = document.getElementById('lang-dropdown');
+        if (!dropdown) return;
+
+        var toggle = dropdown.querySelector('.lang-toggle');
+        var menu = dropdown.querySelector('.lang-menu');
+
+        // Path is either /services/ or /<lang>/services/
+        var segments = window.location.pathname.split('/').filter(Boolean);
+        var currentLang = LANGUAGES[0];
+        for (var i = 1; i < LANGUAGES.length; i++) {
+            if (LANGUAGES[i].code === segments[0]) {
+                currentLang = LANGUAGES[i];
+                break;
+            }
+        }
+
+        LANGUAGES.forEach(function(lang) {
+            if (lang.code === currentLang.code) return;
+            var link = document.createElement('a');
+            link.href = '/' + lang.path + 'services/' + window.location.search;
+            link.textContent = lang.name;
+            link.setAttribute('role', 'menuitem');
+            link.setAttribute('data-lang', lang.code);
+            menu.appendChild(link);
+        });
+
+        toggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            var expanded = toggle.getAttribute('aria-expanded') === 'true';
+            toggle.setAttribute('aria-expanded', !expanded);
+            dropdown.classList.toggle('open');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!dropdown.contains(e.target)) {
+                toggle.setAttribute('aria-expanded', 'false');
+                dropdown.classList.remove('open');
+            }
         });
     })();
     </script>

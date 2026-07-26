@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html data-attr-t="lang" lang-t="meta.lang">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-t="meta.index.title"></title>
+    <meta name="description" data-attr-t content-t="meta.index.description">
+    <link rel="canonical" data-attr-t="href" href-t="meta.index.canonical">
+
+    <!-- Hreflang -->
+    <link rel="alternate" hreflang="en" href="https://integrationnode.com/">
+    <link rel="alternate" hreflang="es" href="https://integrationnode.com/es/">
+    <link rel="alternate" hreflang="fr" href="https://integrationnode.com/fr/">
+    <link rel="alternate" hreflang="de" href="https://integrationnode.com/de/">
+    <link rel="alternate" hreflang="it" href="https://integrationnode.com/it/">
+    <link rel="alternate" hreflang="pt" href="https://integrationnode.com/pt/">
+    <link rel="alternate" hreflang="nl" href="https://integrationnode.com/nl/">
+    <link rel="alternate" hreflang="pl" href="https://integrationnode.com/pl/">
+    <link rel="alternate" hreflang="x-default" href="https://integrationnode.com/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="IntegrationNode">
+    <meta property="og:title" data-attr-t content-t="meta.index.ogTitle">
+    <meta property="og:description" data-attr-t content-t="meta.index.ogDescription">
+    <meta property="og:url" data-attr-t="content" content-t="meta.index.canonical">
+    <meta property="og:image" content="https://integrationnode.com/favicon.png">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0YPS5MV3D6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-0YPS5MV3D6');
+    </script>
+
+    <link rel="icon" href="favicon.png">
+    <link rel="preload" as="font" type="font/woff2" href="fonts/material-symbols-outlined.woff2" crossorigin>
+    <link rel="stylesheet" href="fonts/outlined.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="pricing-header">
+        <div class="container">
+            <nav class="nav">
+                <a href="https://integrationnode.com/" class="logo">IntegrationNode</a>
+                <div class="nav-links">
+                    <a href="#products" data-t="nav.products"></a>
+                    <a data-attr-t="href" href-t="links.servicesHub" data-t="nav.services"></a>
+                    <div class="lang-dropdown" id="lang-dropdown">
+                        <button class="lang-toggle" aria-expanded="false" aria-haspopup="true">
+                            <span class="material-symbols-outlined">language</span>
+                            <span class="lang-current" data-t="nav.currentLang"></span>
+                            <span class="material-symbols-outlined arrow">expand_more</span>
+                        </button>
+                        <div class="lang-menu" role="menu"></div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-t="hero.title"></h1>
+                <p class="subtitle" data-t="hero.subtitle"></p>
+                <div class="cta-buttons">
+                    <a href="#products" class="btn btn-primary" data-t="hero.cta"></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products -->
+    <section id="products" class="hub-products-section">
+        <div class="container">
+            <div class="hub-products">
+                <a class="product-card" data-attr-t="href" href-t="links.gmail">
+                    <span class="product-card-icon material-symbols-outlined">mail</span>
+                    <h3 data-t="products.gmailName"></h3>
+                    <p data-t="products.gmailDesc"></p>
+                    <span class="btn btn-primary product-card-cta" data-t="products.open"></span>
+                </a>
+                <a class="product-card" data-attr-t="href" href-t="links.shopify">
+                    <span class="product-card-icon material-symbols-outlined">swap_horiz</span>
+                    <h3 data-t="products.shopifyName"></h3>
+                    <p data-t="products.shopifyDesc"></p>
+                    <span class="btn btn-primary product-card-cta" data-t="products.open"></span>
+                </a>
+            </div>
+
+            <!-- Consulting -->
+            <div class="hub-services-band">
+                <span class="product-card-icon material-symbols-outlined">handshake</span>
+                <div class="hub-services-band-text">
+                    <h3 data-t="consulting.title"></h3>
+                    <p data-t="consulting.desc"></p>
+                </div>
+                <a data-attr-t="href" href-t="links.servicesHub" class="btn btn-primary" data-t="consulting.cta"></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>IntegrationNode</h4>
+                    <p><span data-t="footer.builtBy"></span> <strong>OdooIntegrations Team</strong></p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-t="footer.products"></h4>
+                    <ul>
+                        <li><a data-attr-t="href" href-t="links.gmail" data-t="products.gmailName"></a></li>
+                        <li><a data-attr-t="href" href-t="links.shopify" data-t="products.shopifyName"></a></li>
+                        <li><a data-attr-t="href" href-t="links.servicesHub" data-t="footer.consultingServices"></a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-t="footer.legal"></h4>
+                    <p class="small-text" data-t="footer.notAffiliated"></p>
+                    <p class="small-text" data-t="footer.trademarks"></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-t="footer.copyright"></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Language Switcher -->
+    <script>
+    (function() {
+        // Configuration: add new languages here (path is relative to the site root)
+        var LANGUAGES = [
+            { code: 'en', name: 'English', path: '' },
+            { code: 'es', name: 'Español', path: 'es/' },
+            { code: 'fr', name: 'Français', path: 'fr/' },
+            { code: 'de', name: 'Deutsch', path: 'de/' },
+            { code: 'it', name: 'Italiano', path: 'it/' },
+            { code: 'pt', name: 'Português', path: 'pt/' },
+            { code: 'nl', name: 'Nederlands', path: 'nl/' },
+            { code: 'pl', name: 'Polski', path: 'pl/' }
+        ];
+
+        var dropdown = document.getElementById('lang-dropdown');
+        if (!dropdown) return;
+
+        var toggle = dropdown.querySelector('.lang-toggle');
+        var menu = dropdown.querySelector('.lang-menu');
+
+        // The hub is a single page at the domain root: the first path segment is the language
+        var segment = window.location.pathname.split('/')[1] || '';
+        var currentLang = LANGUAGES[0];
+        for (var i = 1; i < LANGUAGES.length; i++) {
+            if (LANGUAGES[i].code === segment) {
+                currentLang = LANGUAGES[i];
+                break;
+            }
+        }
+
+        LANGUAGES.forEach(function(lang) {
+            if (lang.code === currentLang.code) return;
+            var link = document.createElement('a');
+            link.href = '/' + lang.path;
+            link.textContent = lang.name;
+            link.setAttribute('role', 'menuitem');
+            link.setAttribute('data-lang', lang.code);
+            menu.appendChild(link);
+        });
+
+        toggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            var expanded = toggle.getAttribute('aria-expanded') === 'true';
+            toggle.setAttribute('aria-expanded', !expanded);
+            dropdown.classList.toggle('open');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!dropdown.contains(e.target)) {
+                toggle.setAttribute('aria-expanded', 'false');
+                dropdown.classList.remove('open');
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "lang": "nl",
+    "index": {
+      "title": "IntegrationNode — Odoo-integraties voor Gmail en Shopify",
+      "description": "IntegrationNode bouwt integraties die je data brengen waar je echt werkt. Odoo voor Gmail en Shopify.",
+      "canonical": "https://integrationnode.com/nl/",
+      "ogTitle": "IntegrationNode — Odoo-integraties voor Gmail en Shopify",
+      "ogDescription": "Integraties die je data brengen waar je echt werkt. Odoo voor Gmail en Shopify."
+    },
+    "services": {
+      "title": "Odoo-integratieadvies — IntegrationNode",
+      "description": "Onafhankelijk advies voor bedrijven die Odoo gebruiken met e-commerce en e-mail. Audits met vast bereik: Shopify–Odoo-check, connector-tuning, second opinions. In het Engels en Spaans.",
+      "canonical": "https://integrationnode.com/nl/services/",
+      "ogTitle": "Odoo-integratieadvies — IntegrationNode",
+      "ogDescription": "Audits met vast bereik en werksessies zodat je Odoo-integraties kloppen. Shopify–Odoo-check, second opinions, e-mail→Odoo-workflows."
+    },
+    "thanks": {
+      "title": "Bericht verzonden — IntegrationNode",
+      "description": "Je bericht is naar het adviesteam van IntegrationNode verzonden."
+    }
+  },
+  "links": {
+    "gmail": "https://integrationnode.com/gmail-odoo/nl/",
+    "shopify": "https://integrationnode.com/shopify-odoo/nl/",
+    "home": "/nl/",
+    "homeProducts": "/nl/#products",
+    "services": "/nl/services/",
+    "servicesHub": "/nl/services/?src=hub",
+    "thanks": "https://integrationnode.com/nl/services/thanks/"
+  },
+  "nav": {
+    "products": "Producten",
+    "services": "Diensten",
+    "currentLang": "NL"
+  },
+  "hero": {
+    "title": "Verbind de tools waarop je bedrijf draait",
+    "subtitle": "IntegrationNode bouwt integraties die je data brengen waar je echt werkt.",
+    "cta": "Bekijk producten"
+  },
+  "products": {
+    "gmailName": "Odoo Integratie voor Gmail",
+    "gmailDesc": "Maak van Gmail een Odoo-werkplek: bekijk en beheer je Odoo-gegevens direct naast je inbox.",
+    "shopifyName": "Odoo–Shopify Order Check",
+    "shopifyDesc": "Open een order en zie direct of Odoo en Shopify overeenstemmen — veld voor veld, met een duidelijk verdict.",
+    "open": "Openen"
+  },
+  "consulting": {
+    "title": "Moeten Shopify en Odoo weer kloppen?",
+    "desc": "Advies met een vast bereik door het team achter deze producten: audits en werksessies, in het Engels en Spaans.",
+    "cta": "Meer informatie"
+  },
+  "footer": {
+    "builtBy": "Gebouwd door",
+    "products": "Producten",
+    "consultingServices": "Adviesdiensten",
+    "legal": "Juridisch",
+    "notAffiliated": "Niet gelieerd aan Odoo S.A., Google LLC of Shopify Inc.",
+    "trademarks": "Odoo is een handelsmerk van Odoo S.A.; Gmail is een handelsmerk van Google LLC; Shopify is een handelsmerk van Shopify Inc.",
+    "copyright": "2026 IntegrationNode. Alle rechten voorbehouden.",
+    "notAffiliatedServices": "Niet gelieerd aan Odoo S.A., Google LLC, Shopify Inc. of Emipro Technologies."
+  },
+  "services": {
+    "heroTitle": "Laat je Odoo-integraties kloppen",
+    "heroSubtitle": "Onafhankelijk advies voor bedrijven die Odoo gebruiken met e-commerce, e-mail en externe apps. Audits met vast bereik en werksessies: een duidelijke diagnose en een plan, geen project zonder einde.",
+    "proofPre": "Van het team achter",
+    "proofAnd": "en",
+    "heroCta": "Neem contact op",
+    "starBadge": "Belangrijkste dienst",
+    "starTitle": "Shopify–Odoo Health Check",
+    "starPain": "Orders die niet worden geïmporteerd, voorraad die afwijkt, facturen die niet bij je Shopify-verkopen passen? Als de connector en je processen niet overeenstemmen, komt er elke week handmatig afstemwerk bij — en niemand kan je precies vertellen waarom.",
+    "starItem1Title": "Synchronisatie-audit",
+    "starItem1Body": "— waar en waarom orders, voorraad en facturatie tussen Shopify en Odoo uiteenlopen.",
+    "starItem2Title": "Connector-tuningsessies",
+    "starItem2Body": "— orderstatussen, veldtoewijzingen en mislukte imports bij Emipro en vergelijkbare connectors, samen opgelost op jouw omgeving.",
+    "deliverableLabel": "Je krijgt:",
+    "deliverableBody": "een schriftelijk afwijkingsrapport, een geprioriteerd correctieplan en praktische configuratiesessies.",
+    "starCta": "Vraag de check aan",
+    "alsoPre": "Ook beschikbaar:",
+    "alsoTitle": "Second opinion / audit van je e-commerceprocessen in Odoo",
+    "alsoBody": "— een onafhankelijke review voordat je aan een project begint, of wanneer een project niet loopt zoals gepland.",
+    "alsoCta": "Neem contact op",
+    "mentionPre": "Werk je vanuit Gmail? We adviseren ook over",
+    "mentionTitle": "e-mail→Odoo-workflows",
+    "mentionBody": "(CRM en helpdesk vanuit je inbox).",
+    "mentionCta": "Vraag het ons",
+    "langsPre": "Advies beschikbaar in",
+    "langsLangs": "het Engels en Spaans",
+    "langsPost": "— op afstand, wereldwijd. Asynchrone communicatie kan in elke taal.",
+    "contactTitle": "Vertel ons wat niet klopt",
+    "contactSub": "Drie velden, geen telefoontjes tot je er zelf een wilt. We antwoorden vanaf",
+    "formSubject": "Consulting lead [nl] — IntegrationNode",
+    "formName": "Naam",
+    "formEmail": "E-mail",
+    "formNeed": "Wat heb je nodig?",
+    "formNeedPlaceholder": "Bijv.: onze Shopify-orders worden sinds twee weken niet meer in Odoo geïmporteerd…",
+    "formSend": "Verzenden",
+    "formSuccess": "Bedankt — je bericht is binnen. We reageren snel.",
+    "formError": "Er ging iets mis bij het verzenden van je bericht. Mail ons direct op"
+  },
+  "thanks": {
+    "title": "Bedankt — je bericht is binnen",
+    "subtitle": "We reageren snel op het adres dat je hebt opgegeven. Is het urgent, mail dan naar",
+    "cta": "Terug naar diensten"
+  }
+}

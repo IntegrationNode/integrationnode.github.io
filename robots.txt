@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://integrationnode.com/sitemap.xml
 Sitemap: https://integrationnode.com/gmail-odoo/sitemap.xml
+Sitemap: https://integrationnode.com/shopify-odoo/sitemap.xml

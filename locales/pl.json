@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "lang": "pl",
+    "index": {
+      "title": "IntegrationNode — Integracje Odoo dla Gmaila i Shopify",
+      "description": "IntegrationNode tworzy integracje, które umieszczają Twoje dane tam, gdzie naprawdę pracujesz. Odoo dla Gmaila i Shopify.",
+      "canonical": "https://integrationnode.com/pl/",
+      "ogTitle": "IntegrationNode — Integracje Odoo dla Gmaila i Shopify",
+      "ogDescription": "Integracje, które umieszczają Twoje dane tam, gdzie naprawdę pracujesz. Odoo dla Gmaila i Shopify."
+    },
+    "services": {
+      "title": "Doradztwo w zakresie integracji Odoo — IntegrationNode",
+      "description": "Niezależne doradztwo dla firm używających Odoo z e-commerce i pocztą e-mail. Audyty o ustalonym zakresie: przegląd Shopify–Odoo, dostrojenie konektora, druga opinia. W języku angielskim i hiszpańskim.",
+      "canonical": "https://integrationnode.com/pl/services/",
+      "ogTitle": "Doradztwo w zakresie integracji Odoo — IntegrationNode",
+      "ogDescription": "Audyty o ustalonym zakresie i sesje robocze, aby Twoje integracje Odoo się zgadzały. Przegląd Shopify–Odoo, druga opinia, przepływy e-mail→Odoo."
+    },
+    "thanks": {
+      "title": "Wiadomość wysłana — IntegrationNode",
+      "description": "Twoja wiadomość została wysłana do zespołu doradczego IntegrationNode."
+    }
+  },
+  "links": {
+    "gmail": "https://integrationnode.com/gmail-odoo/pl/",
+    "shopify": "https://integrationnode.com/shopify-odoo/pl/",
+    "home": "/pl/",
+    "homeProducts": "/pl/#products",
+    "services": "/pl/services/",
+    "servicesHub": "/pl/services/?src=hub",
+    "thanks": "https://integrationnode.com/pl/services/thanks/"
+  },
+  "nav": {
+    "products": "Produkty",
+    "services": "Usługi",
+    "currentLang": "PL"
+  },
+  "hero": {
+    "title": "Połącz narzędzia, na których działa Twoja firma",
+    "subtitle": "IntegrationNode tworzy integracje, które umieszczają Twoje dane tam, gdzie naprawdę pracujesz.",
+    "cta": "Zobacz produkty"
+  },
+  "products": {
+    "gmailName": "Integracja Odoo dla Gmaila",
+    "gmailDesc": "Zamień Gmaila w przestrzeń roboczą Odoo — przeglądaj i obsługuj dane z Odoo obok swojej skrzynki.",
+    "shopifyName": "Odoo–Shopify Order Check",
+    "shopifyDesc": "Otwórz dowolne zamówienie i natychmiast sprawdź, czy Odoo i Shopify się zgadzają — pole po polu, z przejrzystym werdyktem.",
+    "open": "Otwórz"
+  },
+  "consulting": {
+    "title": "Potrzebujesz, żeby Shopify i Odoo się zgadzały?",
+    "desc": "Doradztwo o ustalonym zakresie od zespołu tworzącego te produkty: audyty i sesje robocze, w języku angielskim i hiszpańskim.",
+    "cta": "Dowiedz się więcej"
+  },
+  "footer": {
+    "builtBy": "Stworzone przez",
+    "products": "Produkty",
+    "consultingServices": "Usługi doradcze",
+    "legal": "Informacje prawne",
+    "notAffiliated": "Niezwiązane z Odoo S.A., Google LLC ani Shopify Inc.",
+    "trademarks": "Odoo jest znakiem towarowym Odoo S.A.; Gmail jest znakiem towarowym Google LLC; Shopify jest znakiem towarowym Shopify Inc.",
+    "copyright": "2026 IntegrationNode. Wszelkie prawa zastrzeżone.",
+    "notAffiliatedServices": "Niezwiązane z Odoo S.A., Google LLC, Shopify Inc. ani Emipro Technologies."
+  },
+  "services": {
+    "heroTitle": "Spraw, aby Twoje integracje Odoo się zgadzały",
+    "heroSubtitle": "Niezależne doradztwo dla firm używających Odoo z e-commerce, pocztą e-mail i aplikacjami zewnętrznymi. Audyty o ustalonym zakresie i sesje robocze: jasna diagnoza i plan, a nie projekt bez końca.",
+    "proofPre": "Od zespołu tworzącego",
+    "proofAnd": "i",
+    "heroCta": "Skontaktuj się",
+    "starBadge": "Usługa flagowa",
+    "starTitle": "Shopify–Odoo Health Check",
+    "starPain": "Zamówienia, które się nie importują, stany magazynowe, które się rozjeżdżają, faktury, które nie zgadzają się ze sprzedażą w Shopify? Kiedy konektor i Twoje procesy nie współgrają, każdy tydzień dokłada ręcznej pracy przy uzgadnianiu — a nikt nie potrafi powiedzieć dokładnie dlaczego.",
+    "starItem1Title": "Audyt synchronizacji",
+    "starItem1Body": "— gdzie i dlaczego zamówienia, stany magazynowe i fakturowanie rozchodzą się między Shopify a Odoo.",
+    "starItem2Title": "Sesje dostrojenia konektora",
+    "starItem2Body": "— statusy zamówień, mapowanie pól i nieudane importy w konektorach takich jak Emipro, naprawiane wspólnie na Twojej instancji.",
+    "deliverableLabel": "Otrzymujesz:",
+    "deliverableBody": "pisemny raport rozbieżności, plan naprawczy z priorytetami oraz praktyczne sesje konfiguracyjne.",
+    "starCta": "Zamów przegląd",
+    "alsoPre": "Dostępne również:",
+    "alsoTitle": "Druga opinia / audyt procesów e-commerce w Odoo",
+    "alsoBody": "— niezależny przegląd, zanim zdecydujesz się na projekt, albo gdy projekt nie idzie zgodnie z planem.",
+    "alsoCta": "Skontaktuj się",
+    "mentionPre": "Pracujesz w Gmailu? Doradzamy również w zakresie",
+    "mentionTitle": "przepływów e-mail→Odoo",
+    "mentionBody": "(CRM i helpdesk ze skrzynki odbiorczej).",
+    "mentionCta": "Zapytaj nas",
+    "langsPre": "Doradztwo dostępne w",
+    "langsLangs": "języku angielskim i hiszpańskim",
+    "langsPost": "— zdalnie, na całym świecie. Komunikacja asynchroniczna może odbywać się w dowolnym języku.",
+    "contactTitle": "Napisz nam, co się nie zgadza",
+    "contactSub": "Trzy pola, żadnych rozmów, dopóki sam ich nie zechcesz. Odpowiadamy z adresu",
+    "formSubject": "Consulting lead [pl] — IntegrationNode",
+    "formName": "Imię i nazwisko",
+    "formEmail": "E-mail",
+    "formNeed": "Czego potrzebujesz?",
+    "formNeedPlaceholder": "Np.: dwa tygodnie temu nasze zamówienia z Shopify przestały importować się do Odoo…",
+    "formSend": "Wyślij",
+    "formSuccess": "Dziękujemy — Twoja wiadomość dotarła. Odpowiemy wkrótce.",
+    "formError": "Wystąpił problem podczas wysyłania wiadomości. Napisz do nas bezpośrednio na"
+  },
+  "thanks": {
+    "title": "Dziękujemy — Twoja wiadomość dotarła",
+    "subtitle": "Odpowiemy wkrótce na podany adres. Jeśli sprawa jest pilna, napisz na",
+    "cta": "Powrót do usług"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "lang": "it",
+    "index": {
+      "title": "IntegrationNode — Integrazioni Odoo per Gmail e Shopify",
+      "description": "IntegrationNode crea integrazioni che portano i tuoi dati dove lavori davvero. Odoo per Gmail e Shopify.",
+      "canonical": "https://integrationnode.com/it/",
+      "ogTitle": "IntegrationNode — Integrazioni Odoo per Gmail e Shopify",
+      "ogDescription": "Integrazioni che portano i tuoi dati dove lavori davvero. Odoo per Gmail e Shopify."
+    },
+    "services": {
+      "title": "Consulenza sulle integrazioni Odoo — IntegrationNode",
+      "description": "Consulenza indipendente per aziende che usano Odoo con ecommerce e posta elettronica. Audit a perimetro definito: check Shopify–Odoo, messa a punto del connettore, secondi pareri. In inglese e spagnolo.",
+      "canonical": "https://integrationnode.com/it/services/",
+      "ogTitle": "Consulenza sulle integrazioni Odoo — IntegrationNode",
+      "ogDescription": "Audit a perimetro definito e sessioni di lavoro per far quadrare le tue integrazioni Odoo. Check Shopify–Odoo, secondi pareri, flussi email→Odoo."
+    },
+    "thanks": {
+      "title": "Messaggio inviato — IntegrationNode",
+      "description": "Il tuo messaggio è stato inviato al team di consulenza di IntegrationNode."
+    }
+  },
+  "links": {
+    "gmail": "https://integrationnode.com/gmail-odoo/it/",
+    "shopify": "https://integrationnode.com/shopify-odoo/it/",
+    "home": "/it/",
+    "homeProducts": "/it/#products",
+    "services": "/it/services/",
+    "servicesHub": "/it/services/?src=hub",
+    "thanks": "https://integrationnode.com/it/services/thanks/"
+  },
+  "nav": {
+    "products": "Prodotti",
+    "services": "Servizi",
+    "currentLang": "IT"
+  },
+  "hero": {
+    "title": "Collega gli strumenti su cui gira la tua azienda",
+    "subtitle": "IntegrationNode crea integrazioni che portano i tuoi dati dove lavori davvero.",
+    "cta": "Scopri i prodotti"
+  },
+  "products": {
+    "gmailName": "Integrazione Odoo per Gmail",
+    "gmailDesc": "Trasforma Gmail in uno spazio di lavoro Odoo: consulta e gestisci i tuoi dati Odoo accanto alla casella di posta.",
+    "shopifyName": "Odoo–Shopify Order Check",
+    "shopifyDesc": "Apri qualsiasi ordine e scopri immediatamente se Odoo e Shopify concordano — campo per campo, con un verdetto chiaro.",
+    "open": "Apri"
+  },
+  "consulting": {
+    "title": "Vuoi che Shopify e Odoo tornino a quadrare?",
+    "desc": "Consulenza a perimetro definito dal team che sviluppa questi prodotti: audit e sessioni di lavoro, in inglese e spagnolo.",
+    "cta": "Scopri di più"
+  },
+  "footer": {
+    "builtBy": "Creato da",
+    "products": "Prodotti",
+    "consultingServices": "Servizi di consulenza",
+    "legal": "Legale",
+    "notAffiliated": "Non affiliato con Odoo S.A., Google LLC o Shopify Inc.",
+    "trademarks": "Odoo è un marchio di Odoo S.A.; Gmail è un marchio di Google LLC; Shopify è un marchio di Shopify Inc.",
+    "copyright": "2026 IntegrationNode. Tutti i diritti riservati.",
+    "notAffiliatedServices": "Non affiliato con Odoo S.A., Google LLC, Shopify Inc. o Emipro Technologies."
+  },
+  "services": {
+    "heroTitle": "Fai quadrare le tue integrazioni Odoo",
+    "heroSubtitle": "Consulenza indipendente per aziende che usano Odoo con ecommerce, posta elettronica e applicazioni esterne. Audit a perimetro definito e sessioni di lavoro: una diagnosi chiara e un piano, non un progetto senza fine.",
+    "proofPre": "Dal team che sviluppa",
+    "proofAnd": "e",
+    "heroCta": "Contattaci",
+    "starBadge": "Servizio principale",
+    "starTitle": "Shopify–Odoo Health Check",
+    "starPain": "Ordini che non si importano, giacenze che divergono, fatture che non corrispondono alle vendite Shopify? Quando il connettore e i tuoi processi non concordano, ogni settimana aggiunge lavoro manuale di riconciliazione — e nessuno sa dirti esattamente perché.",
+    "starItem1Title": "Audit di sincronizzazione",
+    "starItem1Body": "— dove e perché ordini, giacenze e fatturazione divergono tra Shopify e Odoo.",
+    "starItem2Title": "Sessioni di messa a punto del connettore",
+    "starItem2Body": "— stati degli ordini, mappatura dei campi e importazioni non riuscite su Emipro e connettori simili, risolti insieme sulla tua istanza.",
+    "deliverableLabel": "Ricevi:",
+    "deliverableBody": "un report scritto delle discrepanze, un piano di correzione con priorità e sessioni pratiche di configurazione.",
+    "starCta": "Richiedi il check",
+    "alsoPre": "Disponibile anche:",
+    "alsoTitle": "Secondo parere / audit dei processi ecommerce su Odoo",
+    "alsoBody": "— una revisione indipendente prima di impegnarti in un progetto, o quando un progetto non va come previsto.",
+    "alsoCta": "Contattaci",
+    "mentionPre": "Lavori da Gmail? Offriamo consulenza anche sui",
+    "mentionTitle": "flussi email→Odoo",
+    "mentionBody": "(CRM e assistenza dalla casella di posta).",
+    "mentionCta": "Chiedici",
+    "langsPre": "Consulenza disponibile in",
+    "langsLangs": "inglese e spagnolo",
+    "langsPost": "— da remoto, in tutto il mondo. La comunicazione asincrona può essere in qualsiasi lingua.",
+    "contactTitle": "Raccontaci cosa non quadra",
+    "contactSub": "Tre campi, nessuna chiamata finché non la vuoi. Rispondiamo da",
+    "formSubject": "Consulting lead [it] — IntegrationNode",
+    "formName": "Nome",
+    "formEmail": "Email",
+    "formNeed": "Di cosa hai bisogno?",
+    "formNeedPlaceholder": "Es.: due settimane fa i nostri ordini Shopify hanno smesso di importarsi in Odoo…",
+    "formSend": "Invia",
+    "formSuccess": "Grazie — il tuo messaggio è arrivato. Ti risponderemo a breve.",
+    "formError": "Si è verificato un problema nell'invio del messaggio. Scrivici direttamente a"
+  },
+  "thanks": {
+    "title": "Grazie — il tuo messaggio è arrivato",
+    "subtitle": "Ti risponderemo a breve all'indirizzo che ci hai indicato. Se è urgente, scrivi a",
+    "cta": "Torna ai servizi"
+  }
+}

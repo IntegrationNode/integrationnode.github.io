@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "lang": "pt",
+    "index": {
+      "title": "IntegrationNode — Integrações Odoo para Gmail e Shopify",
+      "description": "A IntegrationNode cria integrações que colocam os seus dados onde realmente trabalha. Odoo para Gmail e Shopify.",
+      "canonical": "https://integrationnode.com/pt/",
+      "ogTitle": "IntegrationNode — Integrações Odoo para Gmail e Shopify",
+      "ogDescription": "Integrações que colocam os seus dados onde realmente trabalha. Odoo para Gmail e Shopify."
+    },
+    "services": {
+      "title": "Consultoria de integrações Odoo — IntegrationNode",
+      "description": "Consultoria independente para empresas que usam o Odoo com ecommerce e correio eletrónico. Auditorias de âmbito fechado: verificação Shopify–Odoo, afinação do conector, segundas opiniões. Em inglês e espanhol.",
+      "canonical": "https://integrationnode.com/pt/services/",
+      "ogTitle": "Consultoria de integrações Odoo — IntegrationNode",
+      "ogDescription": "Auditorias de âmbito fechado e sessões de trabalho para que as suas integrações Odoo batam certo. Verificação Shopify–Odoo, segundas opiniões, fluxos email→Odoo."
+    },
+    "thanks": {
+      "title": "Mensagem enviada — IntegrationNode",
+      "description": "A sua mensagem foi enviada à equipa de consultoria da IntegrationNode."
+    }
+  },
+  "links": {
+    "gmail": "https://integrationnode.com/gmail-odoo/pt/",
+    "shopify": "https://integrationnode.com/shopify-odoo/pt/",
+    "home": "/pt/",
+    "homeProducts": "/pt/#products",
+    "services": "/pt/services/",
+    "servicesHub": "/pt/services/?src=hub",
+    "thanks": "https://integrationnode.com/pt/services/thanks/"
+  },
+  "nav": {
+    "products": "Produtos",
+    "services": "Serviços",
+    "currentLang": "PT"
+  },
+  "hero": {
+    "title": "Ligue as ferramentas com que a sua empresa trabalha",
+    "subtitle": "A IntegrationNode cria integrações que colocam os seus dados onde realmente trabalha.",
+    "cta": "Ver produtos"
+  },
+  "products": {
+    "gmailName": "Integração Odoo para Gmail",
+    "gmailDesc": "Transforme o Gmail num espaço de trabalho Odoo: consulte e gira os seus dados Odoo ao lado da caixa de entrada.",
+    "shopifyName": "Odoo–Shopify Order Check",
+    "shopifyDesc": "Abra qualquer pedido e veja imediatamente se o Odoo e o Shopify concordam — campo a campo, com um veredicto claro.",
+    "open": "Abrir"
+  },
+  "consulting": {
+    "title": "Precisa que o Shopify e o Odoo batam certo?",
+    "desc": "Consultoria de âmbito fechado pela equipa que desenvolve estes produtos: auditorias e sessões de trabalho, em inglês e espanhol.",
+    "cta": "Saiba mais"
+  },
+  "footer": {
+    "builtBy": "Criado por",
+    "products": "Produtos",
+    "consultingServices": "Serviços de consultoria",
+    "legal": "Legal",
+    "notAffiliated": "Não afiliado à Odoo S.A., Google LLC nem Shopify Inc.",
+    "trademarks": "Odoo é uma marca registada da Odoo S.A.; Gmail é uma marca da Google LLC; Shopify é uma marca da Shopify Inc.",
+    "copyright": "2026 IntegrationNode. Todos os direitos reservados.",
+    "notAffiliatedServices": "Não afiliado à Odoo S.A., Google LLC, Shopify Inc. nem Emipro Technologies."
+  },
+  "services": {
+    "heroTitle": "Faça as suas integrações Odoo baterem certo",
+    "heroSubtitle": "Consultoria independente para empresas que usam o Odoo com ecommerce, correio eletrónico e aplicações externas. Auditorias de âmbito fechado e sessões de trabalho: um diagnóstico claro e um plano, não um projeto sem fim.",
+    "proofPre": "Pela equipa que desenvolve",
+    "proofAnd": "e",
+    "heroCta": "Fale connosco",
+    "starBadge": "Serviço principal",
+    "starTitle": "Shopify–Odoo Health Check",
+    "starPain": "Pedidos que não são importados, stock que se desvia, faturas que não correspondem às suas vendas na Shopify? Quando o conector e os seus processos não concordam, cada semana acumula trabalho manual de reconciliação — e ninguém lhe consegue dizer exatamente porquê.",
+    "starItem1Title": "Auditoria de sincronização",
+    "starItem1Body": "— onde e porque pedidos, stock e faturação divergem entre a Shopify e o Odoo.",
+    "starItem2Title": "Sessões de afinação do conector",
+    "starItem2Body": "— estados de pedido, mapeamento de campos e importações falhadas em conectores como o Emipro, corrigidos em conjunto na sua instância.",
+    "deliverableLabel": "Recebe:",
+    "deliverableBody": "um relatório escrito de discrepâncias, um plano de correção priorizado e sessões práticas de configuração.",
+    "starCta": "Pedir a verificação",
+    "alsoPre": "Também disponível:",
+    "alsoTitle": "Segunda opinião / auditoria de processos de ecommerce no Odoo",
+    "alsoBody": "— uma revisão independente antes de se comprometer com um projeto, ou quando um projeto não corre como esperado.",
+    "alsoCta": "Fale connosco",
+    "mentionPre": "Trabalha a partir do Gmail? Também aconselhamos sobre",
+    "mentionTitle": "fluxos email→Odoo",
+    "mentionBody": "(CRM e suporte a partir da caixa de entrada).",
+    "mentionCta": "Pergunte-nos",
+    "langsPre": "Consultoria disponível em",
+    "langsLangs": "inglês e espanhol",
+    "langsPost": "— remoto, sem limite geográfico. A comunicação assíncrona pode ser em qualquer idioma.",
+    "contactTitle": "Diga-nos o que não bate certo",
+    "contactSub": "Três campos, sem chamadas até que queira uma. Respondemos de",
+    "formSubject": "Consulting lead [pt] — IntegrationNode",
+    "formName": "Nome",
+    "formEmail": "Email",
+    "formNeed": "Do que precisa?",
+    "formNeedPlaceholder": "Ex.: há duas semanas os nossos pedidos da Shopify deixaram de ser importados para o Odoo…",
+    "formSend": "Enviar",
+    "formSuccess": "Obrigado — a sua mensagem chegou. Respondemos em breve.",
+    "formError": "Ocorreu um problema ao enviar a sua mensagem. Escreva-nos diretamente para"
+  },
+  "thanks": {
+    "title": "Obrigado — a sua mensagem chegou",
+    "subtitle": "Respondemos em breve para o endereço que indicou. Se for urgente, escreva para",
+    "cta": "Voltar aos serviços"
+  }
+}

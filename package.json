@@ -1,0 +1,13 @@
+{
+  "name": "integrationnode-hub",
+  "version": "1.0.0",
+  "description": "IntegrationNode hub — landing page at the domain root",
+  "scripts": {
+    "build:i18n": "static-i18n -l en -i en -i es -i fr -i de -i it -i pt -i nl -i pl -o dist --localesPath locales src",
+    "build": "npm run build:i18n && cp -r dist/* .",
+    "watch": "static-i18n -l en -i en -i es -i fr -i de -i it -i pt -i nl -i pl -o dist --localesPath locales src --watch"
+  },
+  "devDependencies": {
+    "static-i18n": "^0.2.10"
+  }
+}

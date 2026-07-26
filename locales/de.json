@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "lang": "de",
+    "index": {
+      "title": "IntegrationNode — Odoo-Integrationen für Gmail und Shopify",
+      "description": "IntegrationNode entwickelt Integrationen, die Ihre Daten dorthin bringen, wo Sie tatsächlich arbeiten. Odoo für Gmail und Shopify.",
+      "canonical": "https://integrationnode.com/de/",
+      "ogTitle": "IntegrationNode — Odoo-Integrationen für Gmail und Shopify",
+      "ogDescription": "Integrationen, die Ihre Daten dorthin bringen, wo Sie tatsächlich arbeiten. Odoo für Gmail und Shopify."
+    },
+    "services": {
+      "title": "Odoo-Integrationsberatung — IntegrationNode",
+      "description": "Unabhängige Beratung für Unternehmen, die Odoo mit E-Commerce und E-Mail einsetzen. Audits mit festem Umfang: Shopify–Odoo-Check, Connector-Feintuning, Zweitmeinungen. Auf Englisch und Spanisch.",
+      "canonical": "https://integrationnode.com/de/services/",
+      "ogTitle": "Odoo-Integrationsberatung — IntegrationNode",
+      "ogDescription": "Audits mit festem Umfang und Arbeitssitzungen, damit Ihre Odoo-Integrationen zusammenpassen. Shopify–Odoo-Check, Zweitmeinungen, E-Mail→Odoo-Workflows."
+    },
+    "thanks": {
+      "title": "Nachricht gesendet — IntegrationNode",
+      "description": "Ihre Nachricht wurde an das Beratungsteam von IntegrationNode gesendet."
+    }
+  },
+  "links": {
+    "gmail": "https://integrationnode.com/gmail-odoo/de/",
+    "shopify": "https://integrationnode.com/shopify-odoo/de/",
+    "home": "/de/",
+    "homeProducts": "/de/#products",
+    "services": "/de/services/",
+    "servicesHub": "/de/services/?src=hub",
+    "thanks": "https://integrationnode.com/de/services/thanks/"
+  },
+  "nav": {
+    "products": "Produkte",
+    "services": "Leistungen",
+    "currentLang": "DE"
+  },
+  "hero": {
+    "title": "Verbinden Sie die Tools, mit denen Ihr Unternehmen arbeitet",
+    "subtitle": "IntegrationNode entwickelt Integrationen, die Ihre Daten dorthin bringen, wo Sie tatsächlich arbeiten.",
+    "cta": "Produkte entdecken"
+  },
+  "products": {
+    "gmailName": "Odoo Integration für Gmail",
+    "gmailDesc": "Machen Sie Gmail zum Odoo-Arbeitsbereich: Ihre Odoo-Daten einsehen und bearbeiten – direkt neben dem Postfach.",
+    "shopifyName": "Odoo–Shopify Order Check",
+    "shopifyDesc": "Öffnen Sie einen beliebigen Auftrag und sehen Sie sofort, ob Odoo und Shopify übereinstimmen – Feld für Feld, mit einem klaren Urteil.",
+    "open": "Öffnen"
+  },
+  "consulting": {
+    "title": "Sollen Shopify und Odoo endlich zusammenpassen?",
+    "desc": "Beratung mit festem Umfang vom Team hinter diesen Produkten: Audits und Arbeitssitzungen, auf Englisch und Spanisch.",
+    "cta": "Mehr erfahren"
+  },
+  "footer": {
+    "builtBy": "Entwickelt von",
+    "products": "Produkte",
+    "consultingServices": "Beratungsleistungen",
+    "legal": "Rechtliches",
+    "notAffiliated": "Nicht verbunden mit Odoo S.A., Google LLC oder Shopify Inc.",
+    "trademarks": "Odoo ist eine Marke von Odoo S.A.; Gmail ist eine Marke von Google LLC; Shopify ist eine Marke von Shopify Inc.",
+    "copyright": "2026 IntegrationNode. Alle Rechte vorbehalten.",
+    "notAffiliatedServices": "Nicht verbunden mit Odoo S.A., Google LLC, Shopify Inc. oder Emipro Technologies."
+  },
+  "services": {
+    "heroTitle": "Bringen Sie Ihre Odoo-Integrationen in Einklang",
+    "heroSubtitle": "Unabhängige Beratung für Unternehmen, die Odoo mit E-Commerce, E-Mail und externen Anwendungen einsetzen. Audits mit festem Umfang und Arbeitssitzungen: eine klare Diagnose und ein Plan, kein Projekt ohne Ende.",
+    "proofPre": "Vom Team hinter",
+    "proofAnd": "und",
+    "heroCta": "Kontakt aufnehmen",
+    "starBadge": "Kernleistung",
+    "starTitle": "Shopify–Odoo Health Check",
+    "starPain": "Aufträge, die nicht importiert werden, Bestände, die auseinanderlaufen, Rechnungen, die nicht zu Ihren Shopify-Verkäufen passen? Wenn Connector und Prozesse nicht übereinstimmen, kommt jede Woche manuelle Abstimmungsarbeit hinzu – und niemand kann Ihnen genau sagen, warum.",
+    "starItem1Title": "Synchronisations-Audit",
+    "starItem1Body": "– wo und warum Aufträge, Bestände und Fakturierung zwischen Shopify und Odoo auseinandergehen.",
+    "starItem2Title": "Connector-Feintuning-Sitzungen",
+    "starItem2Body": "– Auftragsstatus, Feldzuordnungen und fehlgeschlagene Importe bei Emipro und ähnlichen Connectors, gemeinsam auf Ihrer Instanz behoben.",
+    "deliverableLabel": "Sie erhalten:",
+    "deliverableBody": "einen schriftlichen Abweichungsbericht, einen priorisierten Korrekturplan und praktische Konfigurationssitzungen.",
+    "starCta": "Health Check anfragen",
+    "alsoPre": "Ebenfalls verfügbar:",
+    "alsoTitle": "Zweitmeinung / Audit Ihrer E-Commerce-Prozesse in Odoo",
+    "alsoBody": "– eine unabhängige Prüfung, bevor Sie sich für ein Projekt entscheiden, oder wenn ein Projekt nicht wie geplant läuft.",
+    "alsoCta": "Kontakt aufnehmen",
+    "mentionPre": "Sie arbeiten aus Gmail? Wir beraten auch zu",
+    "mentionTitle": "E-Mail→Odoo-Workflows",
+    "mentionBody": "(CRM und Helpdesk direkt aus dem Postfach).",
+    "mentionCta": "Fragen Sie uns",
+    "langsPre": "Beratung verfügbar auf",
+    "langsLangs": "Englisch und Spanisch",
+    "langsPost": "– remote, weltweit. Die asynchrone Kommunikation ist in jeder Sprache möglich.",
+    "contactTitle": "Sagen Sie uns, was nicht zusammenpasst",
+    "contactSub": "Drei Felder, keine Telefonate, bis Sie eines möchten. Wir antworten von",
+    "formSubject": "Consulting lead [de] — IntegrationNode",
+    "formName": "Name",
+    "formEmail": "E-Mail",
+    "formNeed": "Was brauchen Sie?",
+    "formNeedPlaceholder": "Z. B.: Unsere Shopify-Aufträge werden seit zwei Wochen nicht mehr in Odoo importiert…",
+    "formSend": "Senden",
+    "formSuccess": "Danke – Ihre Nachricht ist angekommen. Wir melden uns in Kürze.",
+    "formError": "Beim Senden Ihrer Nachricht ist etwas schiefgegangen. Schreiben Sie uns direkt an"
+  },
+  "thanks": {
+    "title": "Danke – Ihre Nachricht ist angekommen",
+    "subtitle": "Wir melden uns in Kürze an der angegebenen Adresse. Wenn es dringend ist, schreiben Sie an",
+    "cta": "Zurück zu den Leistungen"
+  }
+}
