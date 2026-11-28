@@ -32,6 +32,7 @@
   "nav": {
     "products": "Producten",
     "services": "Diensten",
+    "outlookWaitlist": "Outlook-wachtlijst",
     "currentLang": "NL"
   },
   "hero": {
@@ -51,15 +52,20 @@
     "desc": "Advies met een vast bereik door het team achter deze producten: audits en werksessies, in het Engels en Spaans.",
     "cta": "Meer informatie"
   },
+  "outlook": {
+    "title": "Gebruikt u Outlook met Odoo?",
+    "desc": "We onderzoeken een Outlook-versie van onze Gmail-extensie. Vertel ons hoe uw team Outlook gebruikt.",
+    "cta": "Op de wachtlijst"
+  },
   "footer": {
     "builtBy": "Gebouwd door",
     "products": "Producten",
     "consultingServices": "Adviesdiensten",
     "legal": "Juridisch",
-    "notAffiliated": "Niet gelieerd aan Odoo S.A., Google LLC of Shopify Inc.",
-    "trademarks": "Odoo is een handelsmerk van Odoo S.A.; Gmail is een handelsmerk van Google LLC; Shopify is een handelsmerk van Shopify Inc.",
+    "notAffiliated": "Niet gelieerd aan Odoo S.A., Google LLC, Shopify Inc. of Microsoft Corporation.",
+    "trademarks": "Odoo is een handelsmerk van Odoo S.A.; Gmail is een handelsmerk van Google LLC; Shopify is een handelsmerk van Shopify Inc.; Outlook is een handelsmerk van Microsoft Corporation.",
     "copyright": "2026 IntegrationNode. Alle rechten voorbehouden.",
-    "notAffiliatedServices": "Niet gelieerd aan Odoo S.A., Google LLC, Shopify Inc. of Emipro Technologies."
+    "notAffiliatedServices": "Niet gelieerd aan Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies of Microsoft Corporation."
   },
   "services": {
     "heroTitle": "Laat je Odoo-integraties kloppen",

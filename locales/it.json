@@ -32,6 +32,7 @@
   "nav": {
     "products": "Prodotti",
     "services": "Servizi",
+    "outlookWaitlist": "Lista d'attesa Outlook",
     "currentLang": "IT"
   },
   "hero": {
@@ -51,15 +52,20 @@
     "desc": "Consulenza a perimetro definito dal team che sviluppa questi prodotti: audit e sessioni di lavoro, in inglese e spagnolo.",
     "cta": "Scopri di più"
   },
+  "outlook": {
+    "title": "Usi Outlook con Odoo?",
+    "desc": "Stiamo valutando una versione per Outlook della nostra estensione per Gmail. Raccontaci come il tuo team usa Outlook.",
+    "cta": "Iscriviti alla lista d'attesa"
+  },
   "footer": {
     "builtBy": "Creato da",
     "products": "Prodotti",
     "consultingServices": "Servizi di consulenza",
     "legal": "Legale",
-    "notAffiliated": "Non affiliato con Odoo S.A., Google LLC o Shopify Inc.",
-    "trademarks": "Odoo è un marchio di Odoo S.A.; Gmail è un marchio di Google LLC; Shopify è un marchio di Shopify Inc.",
+    "notAffiliated": "Non affiliato con Odoo S.A., Google LLC, Shopify Inc. o Microsoft Corporation.",
+    "trademarks": "Odoo è un marchio di Odoo S.A.; Gmail è un marchio di Google LLC; Shopify è un marchio di Shopify Inc.; Outlook è un marchio di Microsoft Corporation.",
     "copyright": "2026 IntegrationNode. Tutti i diritti riservati.",
-    "notAffiliatedServices": "Non affiliato con Odoo S.A., Google LLC, Shopify Inc. o Emipro Technologies."
+    "notAffiliatedServices": "Non affiliato con Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies o Microsoft Corporation."
   },
   "services": {
     "heroTitle": "Fai quadrare le tue integrazioni Odoo",

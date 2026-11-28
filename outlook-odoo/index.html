@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Spec 104: English only, written here and not in src/ (the i18n build would publish it in 8 languages). -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odoo Integration for Outlook Web: join the waitlist</title>
+    <meta name="description" content="An Odoo integration for Outlook on the web: contacts, opportunities, tasks and tickets next to each email. We're evaluating it. Join the waitlist.">
+    <link rel="canonical" href="https://integrationnode.com/outlook-odoo/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="IntegrationNode">
+    <meta property="og:title" content="Odoo Integration for Outlook Web: join the waitlist">
+    <meta property="og:description" content="An Odoo integration for Outlook on the web: contacts, opportunities, tasks and tickets next to each email. We're evaluating it. Join the waitlist.">
+    <meta property="og:url" content="https://integrationnode.com/outlook-odoo/">
+    <meta property="og:image" content="https://integrationnode.com/favicon.png">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0YPS5MV3D6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-0YPS5MV3D6');
+    </script>
+
+    <link rel="icon" href="/favicon.png">
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/material-symbols-outlined.woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/outlined.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="pricing-header">
+        <div class="container">
+            <nav class="nav">
+                <a href="/" class="logo">IntegrationNode</a>
+                <div class="nav-links">
+                    <a href="/#products">Products</a>
+                    <a href="/services/">Services</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="wl-eyebrow"><span class="material-symbols-outlined">hourglass_top</span>Outlook version · waitlist</span>
+                <h1>Your Odoo CRM inside Outlook on the web.</h1>
+                <p class="subtitle">We are evaluating an Outlook version of our Gmail extension. Join the waitlist and tell us how you use Outlook.</p>
+                <div class="cta-buttons">
+                    <a href="#waitlist" class="btn btn-primary">Join the waitlist</a>
+                </div>
+                <p class="services-proof">From the team behind <a href="https://integrationnode.com/gmail-odoo/">Odoo Integration for Gmail</a>. <a href="https://chromewebstore.google.com/detail/hfnfieecjinfkhbhpoigfnnddpfoeomm/reviews">Read its reviews on the Chrome Web Store</a>.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- What it would do -->
+    <section class="hub-products-section">
+        <div class="container">
+            <div class="wl-points">
+                <div class="wl-point">
+                    <span class="product-card-icon material-symbols-outlined">link</span>
+                    <h3>Connect with just your Odoo URL</h3>
+                    <p>No module to install in Odoo. Works the way our Gmail extension does today.</p>
+                </div>
+                <div class="wl-point">
+                    <span class="product-card-icon material-symbols-outlined">contacts</span>
+                    <h3>Your Odoo records next to each email</h3>
+                    <p>Contacts, opportunities, tasks and tickets for the sender, without leaving Outlook.</p>
+                </div>
+                <div class="wl-point">
+                    <span class="product-card-icon material-symbols-outlined">forward_to_inbox</span>
+                    <h3>Log emails to Odoo in one click</h3>
+                    <p>Save the email to the contact or the record it belongs to, with its attachments.</p>
+                </div>
+            </div>
+            <p class="wl-why">Looking for an Odoo Outlook integration, an Odoo Outlook plugin alternative, or is your Odoo Outlook add-in not working for you? Tell us how your team uses Outlook. Your answers decide what we build.</p>
+        </div>
+    </section>
+
+    <!-- Waitlist form -->
+    <section id="waitlist" class="services-contact">
+        <div class="container">
+            <h2>Join the waitlist</h2>
+            <p class="services-contact-sub">Three questions. We'll only email you about the Outlook version.</p>
+
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="9741a17f-91d5-420a-85eb-4c4a988d83d9">
+                <input type="hidden" name="subject" value="Outlook waitlist">
+                <input type="hidden" name="from_name" value="integrationnode.com/outlook-odoo">
+                <input type="hidden" name="src" id="src-field" value="direct">
+                <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+                <input type="hidden" name="redirect" value="https://integrationnode.com/outlook-odoo/thanks/">
+
+                <label for="wl-email">Work email</label>
+                <input type="email" id="wl-email" name="email" required autocomplete="email" placeholder="you@company.com">
+
+                <fieldset class="wl-fieldset">
+                    <legend>How do you use Outlook?</legend>
+                    <label class="wl-choice"><input type="radio" name="outlook_use" value="browser" required><span>In the browser<small>Outlook on the web, at outlook.office.com or outlook.live.com</small></span></label>
+                    <label class="wl-choice"><input type="radio" name="outlook_use" value="desktop"><span>Desktop app<small>Including the new Outlook for Windows and Outlook for Mac</small></span></label>
+                    <label class="wl-choice"><input type="radio" name="outlook_use" value="both"><span>Both</span></label>
+                </fieldset>
+
+                <fieldset class="wl-fieldset">
+                    <legend>How many people at your company use Outlook with Odoo?</legend>
+                    <div class="wl-sizes">
+                        <label class="wl-choice"><input type="radio" name="team_size" value="1" required>Just me</label>
+                        <label class="wl-choice"><input type="radio" name="team_size" value="2-5">2–5</label>
+                        <label class="wl-choice"><input type="radio" name="team_size" value="6-20">6–20</label>
+                        <label class="wl-choice"><input type="radio" name="team_size" value="21+">More than 20</label>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary" id="wl-submit">Join the waitlist</button>
+                <p class="wl-consent">We'll use your email only to tell you about the Outlook version, and delete it if we don't build it. See our <a href="/gmail-odoo/privacy.html#website-forms">privacy policy</a>.</p>
+                <p class="form-status form-status-error" id="wl-error" hidden>We couldn't add you to the list. Please try again, or write to <a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a>.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>IntegrationNode</h4>
+                    <p>Built by <strong>OdooIntegrations Team</strong></p>
+                    <p class="small-text"><a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="/gmail-odoo/">Odoo Integration for Gmail</a></li>
+                        <li><a href="/shopify-odoo/">Odoo–Shopify Order Check</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <p class="small-text">Not affiliated with Odoo S.A., Google LLC or Microsoft Corporation.</p>
+                    <p class="small-text">Odoo is a trademark of Odoo S.A.; Gmail is a trademark of Google LLC; Outlook is a trademark of Microsoft Corporation.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>2026 IntegrationNode. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Waitlist form: spec 104, contracts/pagina.md. ES5 on purpose, like /services/. -->
+    <script>
+    (function () {
+        var ALLOWED = ['menu', 'home', 'comparison', 'cws', 'email', 'forum'];
+        var raw = new URLSearchParams(location.search).get('src');
+        var src = ALLOWED.indexOf(raw) !== -1 ? raw : 'direct';
+        document.getElementById('src-field').value = src;
+
+        var form = document.getElementById('contact-form');
+        var submitBtn = document.getElementById('wl-submit');
+        var errorMsg = document.getElementById('wl-error');
+        var attempt = 0;
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var my = ++attempt;
+            var settled = false;
+            var timer;
+            submitBtn.disabled = true;
+            errorMsg.hidden = true;
+
+            // One error per attempt; anything late is ignored except success.
+            function fail(reason) {
+                if (settled || my !== attempt) { return; }
+                settled = true;
+                clearTimeout(timer);
+                errorMsg.hidden = false;
+                submitBtn.disabled = false;
+                if (typeof gtag === 'function') {
+                    gtag('event', 'waitlist_error', { src: src, reason: reason });
+                }
+            }
+
+            timer = setTimeout(function () { fail('timeout'); }, 15000);
+
+            fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            }).then(function (res) {
+                return res.json().then(
+                    function (j) { return { ok: res.ok, j: j }; },
+                    function () { return { ok: false }; }
+                );
+            }).then(function (r) {
+                if (r.ok && r.j && r.j.success === true) {
+                    // The submission went through: always go to the thanks page, even after a timeout.
+                    settled = true;
+                    clearTimeout(timer);
+                    location.assign('/outlook-odoo/thanks/?src=' + src);
+                } else {
+                    fail('http');
+                }
+            }, function () {
+                fail('network');
+            });
+        });
+
+        // Back from the thanks page (back-forward cache): drop any pending attempt and re-enable the button.
+        window.addEventListener('pageshow', function (e) {
+            if (e.persisted) {
+                attempt++;
+                submitBtn.disabled = false;
+                errorMsg.hidden = true;
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

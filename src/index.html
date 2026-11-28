@@ -51,6 +51,7 @@
                 <div class="nav-links">
                     <a href="#products" data-t="nav.products"></a>
                     <a data-attr-t="href" href-t="links.servicesHub" data-t="nav.services"></a>
+                    <a href="/outlook-odoo/?src=menu" class="nav-outlook" data-t="nav.outlookWaitlist"></a>
                     <div class="lang-dropdown" id="lang-dropdown">
                         <button class="lang-toggle" aria-expanded="false" aria-haspopup="true">
                             <span class="material-symbols-outlined">language</span>
@@ -93,6 +94,16 @@
                     <p data-t="products.shopifyDesc"></p>
                     <span class="btn btn-primary product-card-cta" data-t="products.open"></span>
                 </a>
+            </div>
+
+            <!-- Outlook waitlist (spec 104) -->
+            <div class="hub-services-band">
+                <span class="product-card-icon material-symbols-outlined">hourglass_top</span>
+                <div class="hub-services-band-text">
+                    <h3 data-t="outlook.title"></h3>
+                    <p data-t="outlook.desc"></p>
+                </div>
+                <a href="/outlook-odoo/?src=home" class="btn btn-primary" data-t="outlook.cta"></a>
             </div>
 
             <!-- Consulting -->

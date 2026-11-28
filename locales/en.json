@@ -32,6 +32,7 @@
   "nav": {
     "products": "Products",
     "services": "Services",
+    "outlookWaitlist": "Outlook waitlist",
     "currentLang": "EN"
   },
   "hero": {
@@ -51,15 +52,20 @@
     "desc": "Fixed-scope consulting by the team behind these products — audits and working sessions, in English and Spanish.",
     "cta": "Learn more"
   },
+  "outlook": {
+    "title": "Use Outlook with Odoo?",
+    "desc": "We're evaluating an Outlook version of our Gmail extension. Tell us how your team uses Outlook.",
+    "cta": "Join the waitlist"
+  },
   "footer": {
     "builtBy": "Built by",
     "products": "Products",
     "consultingServices": "Consulting services",
     "legal": "Legal",
-    "notAffiliated": "Not affiliated with Odoo S.A., Google LLC or Shopify Inc.",
-    "trademarks": "Odoo is a trademark of Odoo S.A.; Gmail is a trademark of Google LLC; Shopify is a trademark of Shopify Inc.",
+    "notAffiliated": "Not affiliated with Odoo S.A., Google LLC, Shopify Inc. or Microsoft Corporation.",
+    "trademarks": "Odoo is a trademark of Odoo S.A.; Gmail is a trademark of Google LLC; Shopify is a trademark of Shopify Inc.; Outlook is a trademark of Microsoft Corporation.",
     "copyright": "2026 IntegrationNode. All rights reserved.",
-    "notAffiliatedServices": "Not affiliated with Odoo S.A., Google LLC, Shopify Inc. or Emipro Technologies."
+    "notAffiliatedServices": "Not affiliated with Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies or Microsoft Corporation."
   },
   "services": {
     "heroTitle": "Make your Odoo integrations add up",

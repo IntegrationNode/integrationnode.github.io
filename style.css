@@ -2415,3 +2415,26 @@ a.product-item:hover { background: var(--color-bg-alt); color: var(--color-prima
 .hub-services-band h3 { margin: 0 0 0.25rem; font-size: 1.1rem; }
 .hub-services-band p { margin: 0; color: var(--color-text-light); font-size: 0.95rem; }
 @media (max-width: 640px) { .hub-services-band { flex-direction: column; align-items: flex-start; } }
+
+/* Spec 104: lista de espera de Outlook (/outlook-odoo/) */
+.wl-eyebrow { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; color: var(--color-primary); background: var(--color-bg-light); border: 1px solid var(--color-border); border-radius: 999px; padding: .3rem .8rem; margin-bottom: 1rem; }
+.wl-eyebrow .material-symbols-outlined { font-size: 18px; }
+.wl-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 960px; margin: 0 auto; }
+.wl-point { min-width: 0; background: var(--color-bg-light); border: 1px solid var(--color-border); border-radius: var(--radius-lg, 16px); padding: 1.5rem; }
+.wl-point h3 { font-size: 1.05rem; margin: .5rem 0 .4rem; }
+.wl-point p { color: var(--color-text-light); font-size: .95rem; margin: 0; }
+.wl-why { max-width: 720px; margin: 2.5rem auto 0; color: var(--color-text-light); text-align: center; font-size: .98rem; }
+.wl-fieldset { border: 0; padding: 0; margin: .75rem 0 0; display: flex; flex-direction: column; gap: .45rem; }
+.wl-fieldset legend { font-weight: 600; font-size: .9rem; margin-bottom: .45rem; padding: 0; }
+.wl-choice { display: flex; align-items: flex-start; gap: .6rem; padding: .65rem .85rem; border: 1px solid var(--color-border); border-radius: var(--radius-md, 8px); cursor: pointer; font-size: .95rem; }
+.wl-choice:has(input:checked) { border-color: var(--color-primary); background: var(--color-bg-light); }
+.wl-choice input { margin-top: .2rem; accent-color: var(--color-primary); }
+.wl-choice small { display: block; color: var(--color-text-light); font-size: .82rem; }
+.wl-sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem; }
+.wl-sizes .wl-choice { justify-content: center; align-items: center; }
+.wl-consent { font-size: .82rem; color: var(--color-text-light); margin: .6rem 0 0; text-align: center; }
+#contact-form #wl-submit { width: 100%; }
+@media (max-width: 760px) { .wl-points { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .wl-sizes { grid-template-columns: repeat(2, 1fr); } }
+/* El enlace del menú no cabe por debajo de 768 px en varios idiomas (medido en los 8): ahí la entrada es la franja de la portada. */
+@media (max-width: 767.98px) { .nav-links > a.nav-outlook { display: none; } }
