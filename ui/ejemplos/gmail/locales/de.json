@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "servicios": "Dienstleistungen",
+    "abrir": "Menü öffnen",
+    "cerrar": "Menü schließen",
+    "secciones": "Bereiche",
+    "precios": "Preise"
+  },
+  "pie": {
+    "legal": "Nicht mit Odoo S.A. verbunden.",
+    "productos": "Produkte"
+  },
+  "portada": {
+    "titulo": "Ihr Odoo, neben jeder E-Mail.",
+    "descripcion": "Odoo-Integration für Gmail.",
+    "accion": "Kostenlos installieren",
+    "producto": "Integration mit Gmail"
+  }
+}

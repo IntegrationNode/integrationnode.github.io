@@ -1,0 +1,7 @@
+{
+  "name": "ejemplo-hub",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@integrationnode/ui": "file:../.." },
+  "scripts": { "build": "node build.js", "dev": "node build.js --watch" }
+}

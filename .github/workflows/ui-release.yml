@@ -1,0 +1,39 @@
+# Publica @integrationnode/ui (spec 121, research R1): al subir una etiqueta ui-vX.Y.Z, pasa las pruebas del
+# paquete, comprueba que la etiqueta y package.json dicen la misma versión, y adjunta el .tgz al release.
+# Gmail y Shopify lo instalan por la URL del release; el hub lo usa desde ui/ (file:./ui).
+name: ui-release
+
+on:
+  push:
+    tags: ['ui-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Versión de la etiqueta = versión del paquete
+        run: |
+          ETIQUETA="${GITHUB_REF_NAME#ui-v}"
+          PAQUETE="$(node -p "require('./package.json').version")"
+          test "$ETIQUETA" = "$PAQUETE" || { echo "La etiqueta dice $ETIQUETA y package.json $PAQUETE"; exit 1; }
+      - run: npm ci
+      - run: npm test
+      - name: Empaquetar
+        run: npm pack
+      - name: Release con el .tgz
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" integrationnode-ui-*.tgz \
+            --title "@integrationnode/ui ${GITHUB_REF_NAME#ui-v}" \
+            --notes "Notas en ui/CHANGELOG.md. Instalar: \"@integrationnode/ui\": \"https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/integrationnode-ui-${GITHUB_REF_NAME#ui-v}.tgz\""

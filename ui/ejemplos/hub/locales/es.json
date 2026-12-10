@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "servicios": "Servicios",
+    "abrir": "Abrir el menú",
+    "cerrar": "Cerrar el menú",
+    "secciones": "Secciones",
+    "precios": "Precios"
+  },
+  "pie": {
+    "legal": "No afiliado con Odoo S.A.",
+    "productos": "Productos"
+  },
+  "portada": {
+    "titulo": "Integraciones para Odoo",
+    "descripcion": "Conecta tus herramientas con Odoo.",
+    "accion": "Ver productos",
+    "producto": "Integración con Gmail"
+  }
+}
