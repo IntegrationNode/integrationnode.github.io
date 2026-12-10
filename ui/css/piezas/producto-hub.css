@@ -1,0 +1,26 @@
+/* Productos del hub (HubProdB, titular HubTitA, HubMovil). La captura se recorta en su tarjeta (ficha 15). */
+.hub-titular { padding: var(--seccion-hero) var(--seccion-margen) 0; text-align: center; }
+.hub-titular__titulo { margin: 0 auto; max-width: 26ch; font-size: var(--tipo-tamano-display); line-height: 1.05; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.02em; text-wrap: balance; }
+.hub-titular__texto { margin: 28px auto 0; max-width: 54ch; font-size: var(--tipo-tamano-subtitulo); line-height: 1.4; text-wrap: balance; }
+.productos-hub { max-width: var(--ancho-contenido); margin: 0 auto; padding: var(--seccion-vertical) var(--seccion-margen); }
+.productos-hub--con-titular { padding-top: 72px; }
+.productos-hub__rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.producto-hub { display: flex; flex-direction: column; align-items: center; overflow: hidden; padding: 56px 48px 0; text-align: center; background: var(--color-fondo-2); border-radius: var(--radio-tarjeta); }
+.producto-hub__titulo { margin: 0; font-size: var(--tipo-tamano-40); line-height: 1.1; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.005em; text-wrap: balance; }
+.producto-hub__texto { margin: 16px 0 0; max-width: 34ch; font-size: var(--tipo-tamano-21); line-height: 1.38; letter-spacing: 0; text-wrap: balance; }
+.producto-hub__acciones { margin-top: 24px; }
+.producto-hub__imagen { box-sizing: border-box; width: 100%; height: 420px; margin-top: auto; padding-top: 48px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 72px), transparent); mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 72px), transparent); }
+.producto-hub__sube { display: flex; justify-content: center; }
+.producto-hub__captura { display: block; max-width: 100%; height: auto; border-radius: var(--radio-captura) var(--radio-captura) 0 0; background: var(--color-fondo); box-shadow: var(--sombra-captura); }
+.producto-hub-tira { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 48px; padding: 48px 64px; background: var(--color-fondo-2); border-radius: var(--radio-tarjeta); }
+.producto-hub-tira__texto { max-width: 52ch; }
+.producto-hub-tira__titulo { margin: 0; font-size: var(--tipo-tamano-28); line-height: 1.14; font-weight: var(--tipo-peso-titulo); letter-spacing: 0; }
+.producto-hub-tira p { margin: 10px 0 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+@media (max-width: 760px) {
+  .productos-hub__rejilla { grid-template-columns: 1fr; }
+  .producto-hub { padding: 40px 24px 0; }
+  .producto-hub__titulo { font-size: var(--tipo-tamano-28); line-height: 1.14; letter-spacing: 0; }
+  .producto-hub__texto { font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+  .producto-hub__imagen { width: calc(100% + 48px); height: 360px; margin-left: -24px; margin-right: -24px; padding-top: 32px; }
+  .producto-hub-tira { flex-direction: column; align-items: flex-start; gap: 24px; padding: 40px 24px; }
+}

@@ -1,0 +1,78 @@
+/* Tabla de la Comparativa (Comparativa B, TablaMovilB) y su cabecera pegada (ficha 14, MovCabeceraB). */
+.comparativa__caja { margin-top: 40px; }
+.comparativa__tabla { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); font-variant-numeric: tabular-nums; }
+.comparativa__c1 { width: 40%; }
+.comparativa__tabla th, .comparativa__tabla td { text-align: left; vertical-align: top; font-weight: var(--tipo-peso-normal); padding: 16px 32px 16px 0; border-top: 1px solid var(--color-linea); }
+/* La cabecera se pega bajo la barra flotante (52 px a 12 px del borde): 64 px. */
+.comparativa__tabla thead th { position: sticky; top: 64px; z-index: 2; padding: 0; border: 0; background: transparent; vertical-align: bottom; }
+.comparativa__cab-in { position: relative; padding: 20px 32px 20px 0; background: var(--color-fondo); border-bottom: 1px solid var(--color-linea); font-size: var(--tipo-tamano-21); line-height: 1.19; font-weight: var(--tipo-peso-titulo); }
+.comparativa__cab .comparativa__cab-in { font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); font-weight: var(--tipo-peso-normal); color: var(--color-gris); }
+.comparativa__pila { display: grid; }
+.comparativa__pila > * { grid-area: 1 / 1; }
+.comparativa__g { visibility: hidden; opacity: 0; color: var(--color-tinta); font-weight: var(--tipo-peso-titulo); }
+.comparativa__tabla .comparativa__grupo th { border-top: 0; padding: 56px 0 16px; font-size: var(--tipo-tamano-24); line-height: 1.17; font-weight: var(--tipo-peso-titulo); letter-spacing: 0; }
+.comparativa__tabla tbody.g1 .comparativa__grupo th { padding-top: 40px; }
+.comparativa__v { position: relative; display: flex; gap: 10px; align-items: flex-start; }
+.comparativa__v svg { flex: none; margin-top: 4px; color: var(--color-tinta); }
+.comparativa__v .comparativa__no { color: var(--color-gris-2); }
+.comparativa__etiqueta { display: inline-block; margin-left: 2px; padding: 1px 8px; border: 1px solid var(--color-linea); border-radius: var(--radio-pildora); font-size: var(--tipo-tamano-12); line-height: 16px; color: var(--color-tinta-2); letter-spacing: 0; vertical-align: 2px; }
+
+/* Móvil (B): cada fila se reorganiza; la cabecera solo lleva los dos productos. */
+@media (max-width: 760px) {
+  .comparativa__tabla, .comparativa__tabla thead, .comparativa__tabla tbody { display: block; }
+  .comparativa__tabla colgroup { display: none; }
+  .comparativa__tabla tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .comparativa__tabla thead { position: sticky; top: 64px; z-index: 2; }
+  .comparativa__tabla thead tr { position: relative; background: var(--color-fondo); border-bottom: 1px solid var(--color-linea); }
+  .comparativa__tabla thead th { position: static; }
+  .comparativa__tabla thead th.comparativa__cab { display: none; }
+  .comparativa__cab-in { padding: 14px 0; background: transparent; border-bottom: 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); }
+  .comparativa__tabla tr.comparativa__grupo { display: block; }
+  .comparativa__tabla .comparativa__grupo th { display: block; padding: 40px 0 4px; }
+  .comparativa__tabla tbody.g1 .comparativa__grupo th { padding-top: 24px; }
+  .comparativa__tabla tr.comparativa__fila { border-top: 1px solid var(--color-linea); }
+  .comparativa__tabla .comparativa__fila th { grid-column: 1 / -1; border: 0; padding: 16px 0 6px; font-weight: var(--tipo-peso-titulo); }
+  .comparativa__tabla .comparativa__fila td { border: 0; padding: 0 0 16px; }
+}
+
+/* Ficha 14: pegada, la cabecera tapa de blanco la franja de arriba y gana sombra; la primera columna cambia
+   «Característica» por el grupo que pasa por debajo. Sin soporte, se pega sin más (A). */
+@supports (container-type: scroll-state) {
+  .comparativa__tabla thead th { container-type: scroll-state; }
+  .comparativa__cab-in, .comparativa__tabla thead tr { transition: box-shadow var(--movimiento-duracion-320) var(--movimiento-curva-ease); }
+  .comparativa__car { transition: opacity var(--movimiento-duracion-320) var(--movimiento-curva-ease); }
+  @container scroll-state(stuck: top) {
+    .comparativa__cab-in { box-shadow: var(--sombra-cabecera-tabla); }
+    .comparativa__cab-in::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 64px; background: var(--color-fondo); }
+  }
+  @media (max-width: 760px) {
+    .comparativa__tabla thead { container-type: scroll-state; }
+    .comparativa__tabla thead th { container-type: normal; }
+    @container scroll-state(stuck: top) {
+      .comparativa__tabla thead tr { box-shadow: var(--sombra-cabecera-tabla); }
+      .comparativa__tabla thead tr::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 64px; background: var(--color-fondo); }
+      .comparativa__cab-in { box-shadow: none; }
+      .comparativa__cab-in::before { content: none; }
+    }
+  }
+  /* El nombre del grupo: una línea de tiempo por <tbody>, vista a la altura del borde de la cabecera
+     (64 px de barra + 62 de cabecera); con longhands: el atajo view-timeline reinicia el inset. Se funde en el 4 % de su grupo al entrar y al salir. */
+  @supports (view-timeline: --g block) {
+    .comparativa__tabla { timeline-scope: --g1, --g2, --g3, --g4, --g5, --g6, --g7, --g8; }
+    .comparativa__tabla tbody { view-timeline-inset: 126px calc(100% - 127px); }
+    .comparativa__tabla tbody.g1 { view-timeline-name: --g1; view-timeline-axis: block; } .comparativa__g.g1 { animation-timeline: --g1; }
+    .comparativa__tabla tbody.g2 { view-timeline-name: --g2; view-timeline-axis: block; } .comparativa__g.g2 { animation-timeline: --g2; }
+    .comparativa__tabla tbody.g3 { view-timeline-name: --g3; view-timeline-axis: block; } .comparativa__g.g3 { animation-timeline: --g3; }
+    .comparativa__tabla tbody.g4 { view-timeline-name: --g4; view-timeline-axis: block; } .comparativa__g.g4 { animation-timeline: --g4; }
+    .comparativa__tabla tbody.g5 { view-timeline-name: --g5; view-timeline-axis: block; } .comparativa__g.g5 { animation-timeline: --g5; }
+    .comparativa__tabla tbody.g6 { view-timeline-name: --g6; view-timeline-axis: block; } .comparativa__g.g6 { animation-timeline: --g6; }
+    .comparativa__tabla tbody.g7 { view-timeline-name: --g7; view-timeline-axis: block; } .comparativa__g.g7 { animation-timeline: --g7; }
+    .comparativa__tabla tbody.g8 { view-timeline-name: --g8; view-timeline-axis: block; } .comparativa__g.g8 { animation-timeline: --g8; }
+    .comparativa__g { animation-name: comparativa-grupo; animation-duration: auto; animation-timing-function: var(--movimiento-curva-lineal); animation-fill-mode: both; animation-range: cover 0% cover 100%; }
+    @container scroll-state(stuck: top) {
+      .comparativa__car { opacity: 0; }
+      .comparativa__g { visibility: visible; }
+    }
+  }
+}
+@keyframes comparativa-grupo { 0% { opacity: 0; } 4%, 96% { opacity: 1; } 100% { opacity: 0; } }

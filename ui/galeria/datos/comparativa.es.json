@@ -1,0 +1,231 @@
+{
+ "titulo": "Comparación Detallada",
+ "cab": [
+  "Característica",
+  "Nuestra Extensión",
+  "Odoo Gmail Plugin"
+ ],
+ "grupos": [
+  {
+   "titulo": "Configuración",
+   "filas": [
+    {
+     "texto": "Conexión",
+     "valores": [
+      {
+       "si": true,
+       "texto": "Solo la URL de Odoo"
+      },
+      "Instalación en Marketplace / despliegue manual"
+     ]
+    },
+    {
+     "texto": "Clave API requerida",
+     "valores": [
+      "No (opcional)",
+      "Depende de la configuración"
+     ]
+    },
+    {
+     "texto": "Tienda",
+     "valores": [
+      "Chrome Web Store",
+      "Google Workspace Marketplace"
+     ]
+    },
+    {
+     "texto": "Tecnología",
+     "valores": [
+      "APIs de Chrome",
+      "Apps Script"
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Experiencia de Usuario",
+   "filas": [
+    {
+     "texto": "Búsqueda en Tiempo Real",
+     "valores": [
+      {
+       "si": true,
+       "etiqueta": "Plus"
+      },
+      false
+     ]
+    },
+    {
+     "texto": "Paginación",
+     "valores": [
+      {
+       "si": true,
+       "etiqueta": "Plus"
+      },
+      false
+     ]
+    },
+    {
+     "texto": "Ocultar Secciones",
+     "valores": [
+      {
+       "si": true,
+       "etiqueta": "Plus"
+      },
+      false
+     ]
+    },
+    {
+     "texto": "Registro de Emails",
+     "valores": [
+      "Mejorado",
+      "Básico"
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Datos de Odoo en la barra lateral",
+   "filas": [
+    {
+     "texto": "Contactos e información de empresa",
+     "valores": [
+      true,
+      true
+     ]
+    },
+    {
+     "texto": "Oportunidades, tareas y tickets",
+     "valores": [
+      {
+       "si": true,
+       "texto": "5 en Free, todos con PLUS (por páginas)"
+      },
+      "Solo los 5 primeros"
+     ]
+    },
+    {
+     "texto": "Presupuestos y pedidos de venta",
+     "valores": [
+      {
+       "si": true,
+       "etiqueta": "Plus"
+      },
+      false
+     ]
+    },
+    {
+     "texto": "Información financiera (pendiente y vencido)",
+     "valores": [
+      {
+       "si": true,
+       "etiqueta": "Plus"
+      },
+      false
+     ]
+    },
+    {
+     "texto": "Mensajes en Odoo",
+     "valores": [
+      {
+       "si": true,
+       "etiqueta": "Plus"
+      },
+      false
+     ]
+    },
+    {
+     "texto": "Contactos relacionados por dominio",
+     "valores": [
+      {
+       "si": true,
+       "etiqueta": "Plus"
+      },
+      false
+     ]
+    },
+    {
+     "texto": "Soporte multi-empresa",
+     "valores": [
+      {
+       "si": true,
+       "etiqueta": "Plus"
+      },
+      false
+     ]
+    },
+    {
+     "texto": "Enriquecimiento de empresa (IAP)",
+     "valores": [
+      false,
+      {
+       "si": true,
+       "texto": "Requiere créditos IAP"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Automatización",
+   "filas": [
+    {
+     "texto": "Registro automático de las respuestas de un hilo (beta privada)",
+     "valores": [
+      {
+       "si": true,
+       "etiqueta": "Plus"
+      },
+      false
+     ]
+    },
+    {
+     "texto": "Avisos de Odoo organizados en Gmail",
+     "valores": [
+      {
+       "si": true,
+       "etiqueta": "Plus"
+      },
+      false
+     ]
+    },
+    {
+     "texto": "Menú de acciones en cada registro",
+     "valores": [
+      true,
+      false
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "Compatibilidad",
+   "filas": [
+    {
+     "texto": "Odoo.sh",
+     "valores": [
+      true,
+      true
+     ]
+    },
+    {
+     "texto": "Odoo Self-hosted",
+     "valores": [
+      {
+       "si": true,
+       "texto": "(sin cambios de código)"
+      },
+      "Editar código + desplegar Apps Script"
+     ]
+    },
+    {
+     "texto": "Versiones de Odoo",
+     "valores": [
+      "14+",
+      "14+"
+     ]
+    }
+   ]
+  }
+ ]
+}

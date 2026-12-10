@@ -47,8 +47,8 @@
 }
 .planes__enlaces { margin: 8px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; font-size: var(--tipo-tamano-17); }
 
-/* Etiqueta de la oferta en la tarjeta de Plus (tarjeta B); la crea offers-web.js en producción. */
-.offer-tag { margin-top: 16px; padding: 12px 16px; border-radius: var(--radio-captura); background: var(--color-fondo-2); }
-.offer-tag__badge { margin: 0; font-size: var(--tipo-tamano-14); font-weight: var(--tipo-peso-titulo); color: var(--color-tinta); }
+/* Etiqueta de la oferta en la tarjeta de Plus (tarjeta B, TarjetaB); la crea offers-web.js en producción. */
+.offer-tag { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-linea); display: flex; flex-direction: column; align-items: flex-start; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); }
+.offer-tag__badge { margin: 0; font-weight: var(--tipo-peso-titulo); color: var(--color-tinta); }
 .offer-tag__label { color: var(--color-acento); }
-.offer-tag__note { margin: 4px 0 0; font-size: var(--tipo-tamano-12); color: var(--color-gris); }
+.offer-tag__note { margin: 2px 0 0; color: var(--color-gris); }

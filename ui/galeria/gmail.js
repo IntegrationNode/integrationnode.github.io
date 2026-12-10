@@ -40,3 +40,20 @@ export function pieGmail({ t, idioma }) {
     ],
   });
 }
+
+/** Las entradas de la pieza precios con los textos de Gmail (portada y Precios). */
+export function entradasPrecios({ t, idioma }, estado) {
+  const plus = (k) => t(`pricing.plus.${k}`);
+  const impuestos = (plus('note').match(/(Impuestos no incluidos\.|Zzgl\. Steuern\.|Steuern nicht inbegriffen\.)/) || [''])[0];
+  return {
+    titulo: t('pricing.title'), estado,
+    selector: { leyenda: 'Periodo de facturación', mensual: t('pricing.monthly'), anual: t('pricing.annual') },
+    gratis: { nombre: t('pricing.free.name'), precio: t('pricing.free.price'), per: t('pricing.free.per'), nota: t('pricing.free.note'), accion: { texto: t('pricing.free.cta'), href: CWS }, items: t.lista('pricing.free.items') },
+    plus: {
+      nombre: plus('name'), mensual: plus('price'), anual: plus('annualPrice'), anclaAnual: '228', per: plus('per'), perAnual: plus('annualPer'),
+      notaAnual: plus('note').replace(' ' + impuestos, '').replace(plus('annualPrice'), '{anual}'), impuestos,
+      ahorro: t('pricing.save'), ahorroAnual: t('pricing.save', { pct: 20 }), anterior: 'Precio anterior',
+      accion: { texto: plus('cta'), href: CWS }, items: t.lista('pricing.plus.items'), prueba: plus('trial'),
+    },
+  };
+}

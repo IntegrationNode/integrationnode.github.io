@@ -1,9 +1,11 @@
 // La portada aprobada de Gmail (Portada elegida, 9-dic) montada solo con piezas del sistema (SC-001).
-import { html, hero, escenarioGmail, tarjetas, pasos, bloqueNegro, resenas, precios, preguntas, cierre, cls } from '../../src/piezas/index.js';
+import { html, hero, escenarioGmail, tarjetas, pasos, bloqueNegro, resenas, precios as bloquePrecios, preguntas, cierre, cls } from '../../src/piezas/index.js';
 import { urlDe } from '../../src/sitios.js';
-import { cabeceraGmail, pieGmail, CWS } from '../gmail.js';
+import { cabeceraGmail, pieGmail, entradasPrecios, CWS } from '../gmail.js';
 
 export const ruta = 'portada.html';
+export const precios = true;
+export const scripts = ['regional-pricing.js', 'offers-web.js'];
 export const meta = (t) => ({ titulo: t('meta.title'), descripcion: t('meta.description') });
 
 export function cuerpo(ctx) {
@@ -13,7 +15,6 @@ export function cuerpo(ctx) {
   const [, usuariosYUnion, paisesYFin] = estadistica.match(/^\u0000 (.*)\u0001(.*)$/) || [];
   const [usuarios, union] = usuariosYUnion ? [usuariosYUnion.trim().split(' ').slice(0, -1).join(' '), usuariosYUnion.trim().split(' ').slice(-1)[0]] : ['', ''];
   const [, paises, fin] = (paisesYFin || '').match(/^ ?(.*?)([.!]?)$/) || [];
-  const plus = (k) => t(`pricing.plus.${k}`);
   return html`${cabeceraGmail(ctx)}<main>
 ${hero({
     titulo: t('hero.title'), subtitulo: t('hero.subtitle'),
@@ -36,16 +37,8 @@ ${resenas({
     cifras: { usuarios, union, paises, fin, valores: { usuarios: 243, paises: 45 } },
     citas: t.lista('reviews.items').map(([texto, autor, fecha]) => ({ texto, autor, fecha })),
   })}
-${precios({
-    pagina: 'portada', id: 'precios', titulo: t('pricing.title'),
-    gratis: { nombre: t('pricing.free.name'), precio: t('pricing.free.price'), per: t('pricing.free.per'), nota: t('pricing.free.note'), accion: { texto: t('pricing.free.cta'), href: CWS }, items: t.lista('pricing.free.items') },
-    plus: {
-      nombre: plus('name'), mensual: plus('price'), anual: plus('annualPrice'), anclaAnual: '228', per: plus('per'), perAnual: plus('annualPer'),
-      notaAnual: plus('note').replace(/ Impuestos no incluidos\.| Zzgl\. Steuern\.| Steuern nicht inbegriffen\./, '').replace(plus('annualPrice'), '{anual}'),
-      impuestos: (plus('note').match(/(Impuestos no incluidos\.|Zzgl\. Steuern\.|Steuern nicht inbegriffen\.)/) || [''])[0],
-      ahorro: t('pricing.save'), ahorroAnual: t('pricing.save', { pct: 20 }), anterior: 'Precio anterior',
-      accion: { texto: plus('cta'), href: CWS }, items: t.lista('pricing.plus.items'), prueba: plus('trial'),
-    },
+${bloquePrecios({
+    ...entradasPrecios(ctx), pagina: 'portada', id: 'precios',
     enlaces: [{ texto: t('pricing.compare'), href: urlDe('gmail', 'comparison.html', idioma) }, { texto: t('pricing.teams'), href: urlDe('gmail', 'team.html', idioma) }],
   })}
 ${preguntas({ titulo: t('faq.title'), items: t.lista('faq.items') })}

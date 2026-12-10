@@ -14,6 +14,7 @@ export const config = {
   idiomas: ['es', 'de'],
   idiomaPorDefecto: 'es',
   variables: { es: comunes, de: comunes },
+  scripts: ['regional-pricing.js', 'offers-web.js'],
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) console.log(JSON.stringify(await construirSitio(config)));

@@ -29,6 +29,7 @@ const etiquetaOferta = (o) => o ? html`<div class="offer-tag"><p class="offer-ta
  *   gratis: { nombre, precio, per, nota, accion, items },
  *   plus: { nombre, mensual, anual, anclaAnual, per, perAnual, notaAnual, impuestos, ahorro, ahorroAnual,
  *           anterior, accion, items, prueba },
+ *   franja: HTML de franjaTeam() (va entre las tarjetas y los enlaces),
  *   enlaces: [{ texto, href }],
  *   estado: { mensual, anual, pctMensual, pctAnual, oferta } })
  * `notaAnual` lleva {anual} donde va el importe anual («O {anual} al año, un 20 % menos.»).
@@ -78,6 +79,7 @@ ${boton({ ...plus.accion, clase: 'plan__cta' })}
 ${lista(plus.items, plus.prueba ? html`<p class="plan__nota plan__prueba">${plus.prueba}</p>` : '')}
 </div>
 </div>
+${o.franja || ''}
 ${o.enlaces?.length ? html`<p class="planes__enlaces mv-t mv-d2">${o.enlaces.map((e) => enlace(e))}</p>` : ''}
 </div></section>`;
 }

@@ -28,6 +28,8 @@
   --color-velo: rgba(0, 0, 0, 0.24);
   --color-sobre-acento: #FFFFFF;
   --color-fondo-selector: #E8E8ED;
+  --color-barra-indice: rgba(255, 255, 255, 0.92);
+  --color-velo-visor: rgba(245, 245, 247, 0.97);
   --tipo-familia: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --tipo-peso-normal: 400;
   --tipo-peso-titulo: 600;
@@ -53,6 +55,7 @@
   --tipo-espaciado-seccion: -0.56px;
   --tipo-espaciado-cuerpo: -0.16px;
   --tipo-espaciado-nota: -0.01em;
+  --tipo-familia-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --espacio-4: 4px;
   --espacio-8: 8px;
   --espacio-12: 12px;
@@ -72,9 +75,14 @@
   --radio-fila: 8px;
   --radio-pildora: 999px;
   --radio-barra-flotante: 16px;
+  --radio-casilla: 6px;
+  --radio-nota: 18px;
   --sombra-captura: 3px 5px 30px rgba(0, 0, 0, 0.22);
   --sombra-flotante: 0 4px 24px rgba(0, 0, 0, 0.06);
   --sombra-pastilla: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --sombra-cabecera-tabla: 0 10px 14px -12px rgba(0, 0, 0, 0.18);
+  --sombra-anillo-acento: inset 0 0 0 1px #4F46E5;
+  --sombra-anillo-error: inset 0 0 0 1px #E30000;
   --ancho-barra: 1024px;
   --ancho-contenido: 1120px;
   --ancho-precios: 920px;

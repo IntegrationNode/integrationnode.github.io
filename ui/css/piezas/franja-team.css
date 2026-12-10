@@ -1,0 +1,10 @@
+/* Team en una franja bajo las tarjetas de Precios (Precios elegida). */
+.franja-team { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 40px; align-items: center; background: var(--color-fondo); border-radius: var(--radio-tarjeta); padding: 40px; margin-bottom: 24px; }
+.franja-team__nombre { margin: 0; font-size: var(--tipo-tamano-21); font-weight: var(--tipo-peso-titulo); }
+.franja-team__texto { margin: 12px 0 0; max-width: 34ch; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.franja-team .franja-team__cifra { color: var(--color-tinta); }
+.franja-team__nota { margin: 10px 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
+.franja-team__cta { justify-self: start; }
+@media (max-width: 760px) {
+  .franja-team { grid-template-columns: 1fr; gap: 24px; padding: 32px; }
+}

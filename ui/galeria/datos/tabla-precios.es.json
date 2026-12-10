@@ -1,0 +1,141 @@
+[
+ {
+  "titulo": "Funciones principales",
+  "filas": [
+   {
+    "texto": "Ver contactos e info de empresa",
+    "valores": [
+     true,
+     true
+    ]
+   },
+   {
+    "texto": "Crear oportunidades, tareas y tickets",
+    "valores": [
+     true,
+     true
+    ]
+   },
+   {
+    "texto": "Registrar correos en Odoo",
+    "valores": [
+     true,
+     true
+    ]
+   },
+   {
+    "texto": "Detección inteligente de contactos",
+    "valores": [
+     true,
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "titulo": "Datos y búsqueda",
+  "filas": [
+   {
+    "texto": "Registros por sección",
+    "valores": [
+     "5",
+     "Todos"
+    ]
+   },
+   {
+    "texto": "Búsqueda en tiempo real",
+    "valores": [
+     false,
+     true
+    ]
+   },
+   {
+    "texto": "Pestañas Contacto/Empresa",
+    "valores": [
+     false,
+     true
+    ]
+   },
+   {
+    "texto": "Contactos relacionados con cargos",
+    "valores": [
+     false,
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "titulo": "Personalización e información",
+  "filas": [
+   {
+    "texto": "Información financiera",
+    "valores": [
+     false,
+     true
+    ]
+   },
+   {
+    "texto": "Personalizar secciones visibles",
+    "valores": [
+     false,
+     true
+    ]
+   },
+   {
+    "texto": "Agrupar registros por etapa/estado",
+    "valores": [
+     false,
+     true
+    ]
+   },
+   {
+    "texto": "Info de participantes del correo",
+    "valores": [
+     false,
+     true
+    ]
+   },
+   {
+    "texto": "Mensajes en Odoo",
+    "valores": [
+     false,
+     true
+    ]
+   },
+   {
+    "texto": "Avisos de Odoo organizados en Gmail",
+    "valores": [
+     false,
+     true
+    ]
+   },
+   {
+    "texto": "Profundidad de citas configurable al registrar",
+    "valores": [
+     false,
+     true
+    ]
+   }
+  ]
+ },
+ {
+  "titulo": "Automatización y escalado",
+  "filas": [
+   {
+    "texto": "Registro automático de hilos de Gmail (beta privada)",
+    "valores": [
+     false,
+     true
+    ]
+   },
+   {
+    "texto": "Soporte multiempresa",
+    "valores": [
+     false,
+     true
+    ]
+   }
+  ]
+ }
+]

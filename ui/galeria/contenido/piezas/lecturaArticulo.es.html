@@ -1,0 +1,23 @@
+
+<p class="entradilla">Las claves API permiten que herramientas externas se conecten de forma segura a tu instancia de Odoo sin usar tu contraseña. Nuestra extensión de Gmail no necesita una para conectarse: usa tu sesión de Odoo. La clave es un respaldo opcional para cuando esa sesión caduca, y el registro automático la necesita. El proceso para crearla varía ligeramente según tu versión de Odoo. Esta guía cubre todas las versiones, de Odoo 14 a 19, paso a paso.</p>
+<h2 id="antes">Antes de empezar</h2>
+<p>Antes de crear una API key, asegúrate de cumplir estos requisitos:</p>
+<ul><li>Debes haber iniciado sesión en tu instancia de Odoo</li><li>Necesitas una cuenta de usuario interno (no un usuario de portal)</li><li>Debes saber qué versión de Odoo estás utilizando</li></ul>
+<div class="nota" role="note" aria-label="Nota"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 11v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><circle cx="12" cy="7.6" r="1.1" fill="currentColor"></circle></svg><div><p>Para verificar tu versión de Odoo, revisa la parte inferior de la página de Ajustes o consulta con tu administrador del sistema.</p></div></div>
+<figure class="ancha"><img src="01-profile-menu.png" alt="Menú de perfil de Odoo mostrando la opción My Profile"><figcaption>Menú de perfil de Odoo mostrando la opción My Profile</figcaption></figure>
+<h2>Odoo 14-15</h2>
+<p>En Odoo 14 y 15, las API keys se encuentran en la sección "Developer API Keys" de las preferencias de usuario.</p>
+<p class="ruta">Navega a: <b>Icono de perfil (arriba a la derecha)</b><span class="fl"> → </span><b>My Profile</b><span class="fl"> → </span><b>pestaña Account Security</b></p>
+<div class="nota" role="note" aria-label="Atención"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2L22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M12 9.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path><circle cx="12" cy="17.4" r="1.1" fill="currentColor"></circle></svg><div><p>Solo Odoo 15: Si no ves la sección "Developer API Keys", necesitas activar Developer Mode primero. Ve a Settings → Developer Tools → Activar el modo desarrollador, luego vuelve a tu perfil.</p></div></div>
+<ol><li>Haz clic en "New API Key"</li><li>Ingresa un nombre para tu clave (ej: "Gmail Extension")</li><li>Haz clic en el botón de confirmación</li><li>Copia la clave generada inmediatamente — no se puede recuperar después</li></ol>
+<p>En estas versiones, las API keys son permanentes — nunca expiran.</p>
+<h2>Odoo 16-17</h2>
+<p>A partir de Odoo 16, la sección de API Keys fue renombrada y ya no requiere Developer Mode.</p>
+<p class="ruta">Navega a: <b>Icono de perfil (arriba a la derecha)</b><span class="fl"> → </span><b>My Profile</b><span class="fl"> → </span><b>pestaña Account Security</b></p>
+<ol><li>Haz clic en "New API Key"</li><li>Ingresa un nombre para tu clave (ej: "Gmail Extension")</li><li>Haz clic en el botón de confirmación</li><li>Copia la clave generada inmediatamente — no se puede recuperar después</li></ol>
+<p>Las API keys en Odoo 16-17 son permanentes — nunca expiran.</p>
+<h3>Odoo 16</h3>
+<figure class="ancha"><img src="06-v16-account-security.png" alt="Pestaña Account Security mostrando la sección API Keys en Odoo 16"><figcaption>Pestaña Account Security mostrando la sección API Keys en Odoo 16</figcaption></figure>
+<figure class="ancha"><img src="08-v16-wizard-name.png" alt="Asistente de creación de API Key en Odoo 16"><figcaption>Asistente de creación de API Key en Odoo 16</figcaption></figure>
+<figure class="ancha"><img src="10-v16-key-result.png" alt="API key generada en Odoo 16"><figcaption>API key generada en Odoo 16</figcaption></figure>
+

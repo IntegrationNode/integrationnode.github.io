@@ -1,0 +1,26 @@
+/* Tabla de funciones de Precios: Gratis y Plus, Team en una nota (TablaB, TablaBMovil). */
+.tabla-precios { width: 100%; margin-top: 56px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+/* Se pega bajo la barra flotante (52 px a 12 px del borde), como la de la Comparativa (ficha 14). */
+.tabla-precios thead { position: sticky; top: 64px; z-index: 1; background: var(--color-fondo); }
+.tabla-precios th, .tabla-precios td { font-weight: var(--tipo-peso-normal); }
+.tabla-precios__esquina { padding: 0; }
+.tabla-precios__plan { width: 190px; padding: 0 0 20px; text-align: center; vertical-align: bottom; }
+.tabla-precios__nombre { display: block; font-size: var(--tipo-tamano-21); font-weight: var(--tipo-peso-titulo); color: var(--color-tinta); }
+.tabla-precios__precio { display: block; margin-top: 4px; font-size: var(--tipo-tamano-14); color: var(--color-tinta); }
+.tabla-precios__precio--destacado { color: var(--color-acento); }
+.tabla-precios .tabla-precios__grupo { text-align: left; padding: 32px 0 12px; font-size: var(--tipo-tamano-21); font-weight: var(--tipo-peso-titulo); letter-spacing: 0; }
+.tabla-precios tbody:first-of-type .tabla-precios__grupo { padding-top: 28px; }
+.tabla-precios th[scope="row"] { text-align: left; padding: 14px 16px 14px 0; border-top: 1px solid var(--color-linea); font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); color: var(--color-tinta); }
+.tabla-precios td { text-align: center; padding: 14px 0; border-top: 1px solid var(--color-linea); }
+.tabla-precios__si { display: inline-flex; color: var(--color-acento); }
+.tabla-precios__no { display: inline-flex; color: var(--color-gris-2); }
+.tabla-precios__texto { font-size: var(--tipo-tamano-17); color: var(--color-tinta); }
+.tabla-precios__texto--fuerte { font-weight: var(--tipo-peso-titulo); }
+.tabla-precios__nota { margin: 32px 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
+.tabla-precios__enlace { font-size: var(--tipo-tamano-14); }
+@media (max-width: 760px) {
+  .tabla-precios__plan { width: 60px; }
+  .tabla-precios__precio { display: none; }
+  .tabla-precios__nombre { font-size: var(--tipo-tamano-17); }
+  .tabla-precios .tabla-precios__grupo { font-size: var(--tipo-tamano-19); }
+}

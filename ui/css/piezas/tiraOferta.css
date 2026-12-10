@@ -1,0 +1,19 @@
+/* Tira de la oferta bajo la barra de producto (franja A: FranjaA, FranjaAPrecios, FranjaAMovil). La crea
+   offers-web.js en el navegador (.offer-banner y sus hijos); su lugar bajo la barra lo cambia la spec 123. */
+.offer-banner { background: var(--color-fondo-2); }
+.offer-banner__inner { max-width: var(--ancho-barra); margin: 0 auto; padding: 16px 22px; text-align: center; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-tinta); text-wrap: balance; }
+.offer-banner__label { font-weight: var(--tipo-peso-titulo); }
+.offer-banner__until { white-space: nowrap; }
+.offer-banner__cta {
+  display: inline-flex; align-items: center; margin-left: 4px; font-size: var(--tipo-tamano-14); color: var(--color-acento);
+  text-decoration: underline; text-decoration-color: transparent;
+  transition: color var(--movimiento-duracion-320) var(--movimiento-curva-apple), text-decoration-color var(--movimiento-duracion-320) var(--movimiento-curva-apple);
+}
+.offer-banner__cta:hover { color: var(--color-acento-hover); text-decoration-color: currentColor; }
+/* El «›» del enlace (offers-web.js solo pone el texto): la misma flecha que ICON.chevronDer, como máscara. */
+.offer-banner__cta::after {
+  content: ''; flex: none; width: 8px; height: 12px; margin-left: 6px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1.5L6 6l-4.5 4.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1.5L6 6l-4.5 4.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat;
+}
+@media (max-width: 760px) { .offer-banner__inner { padding: 12px 20px; } }

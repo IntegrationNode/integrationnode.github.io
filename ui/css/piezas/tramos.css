@@ -1,0 +1,75 @@
+/* Tabla de tramos (Equipos: «Pagas por asiento»; ShopifyPlanesB: una fila por plan y lo que incluyen todos). */
+.tramos__cabeza { text-align: center; }
+.tramos__titular { margin: 0 auto; font-size: var(--tipo-tamano-display); line-height: 1.05; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.02em; text-wrap: balance; }
+.tramos__subtitulo { margin: 24px auto 0; max-width: 54ch; font-size: var(--tipo-tamano-subtitulo); line-height: 1.4; text-align: center; text-wrap: balance; }
+.tramos__tarjeta { margin-top: 56px; background: var(--color-fondo); border-radius: var(--radio-tarjeta); padding: 16px 40px 32px; }
+.tramos__fila { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--color-linea); }
+.tramos__fila--cabeza { padding: 16px 0; border-top: 0; font-size: var(--tipo-tamano-14); color: var(--color-gris); }
+.tramos__nombre { display: flex; flex-direction: column; gap: 4px; }
+.tramos__h3 { margin: 0; font-size: var(--tipo-tamano-21); font-weight: var(--tipo-peso-titulo); letter-spacing: 0; }
+.tramos__nota { font-size: var(--tipo-tamano-14); color: var(--color-tinta-2); }
+.tramos__celda { display: flex; flex-direction: column; gap: 4px; }
+.tramos__importe { white-space: nowrap; }
+.tramos__cifra { font-size: var(--tipo-tamano-28); font-weight: var(--tipo-peso-titulo); font-variant-numeric: tabular-nums; letter-spacing: -0.005em; }
+.tramos__unidad { font-size: var(--tipo-tamano-17); font-weight: var(--tipo-peso-normal); color: var(--color-gris); letter-spacing: 0; }
+.tramos__lineas { margin: 0; padding-top: 20px; border-top: 1px solid var(--color-linea); font-size: var(--tipo-tamano-14); line-height: 1.6; color: var(--color-gris); }
+.tramos__accion { margin-top: 40px; text-align: center; }
+
+/* Con selector (ShopifyPlanesB). */
+.tramos--periodo .periodo-caja + .tramos__tarjeta { margin-top: 32px; }
+.tramos--periodo .tramos__tarjeta { padding: 8px 40px 32px; }
+.tramos--periodo .tramos__fila { grid-template-columns: 1.25fr 1.1fr 1fr; gap: 24px; align-items: center; }
+.tramos--periodo .tramos__fila--cabeza { align-items: baseline; }
+.tramos--periodo .tramos__nombre { display: block; }
+.tramos--periodo .tramos__h3 { display: flex; align-items: baseline; flex-wrap: wrap; }
+.tramos__insignia { margin-left: 10px; font-size: var(--tipo-tamano-14); font-weight: var(--tipo-peso-titulo); color: var(--color-tinta-2); letter-spacing: 0; }
+.tramos__descripcion { margin: 4px 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
+.tramos__alcance { margin: 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.tramos--periodo .tramos__importe { display: contents; }
+.tramos__precio .relevo > * { align-self: center; }
+.tramos__cifra--grande { font-size: var(--tipo-tamano-40); color: var(--color-tinta); line-height: 1; white-space: nowrap; }
+.tramos__fila--destacada .tramos__cifra--grande { color: var(--color-acento); }
+.tramos__ancla { font-size: var(--tipo-tamano-19); font-weight: var(--tipo-peso-normal); color: var(--color-gris); letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; text-decoration-thickness: 1px; }
+.tramos__extra { margin: 8px 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); font-weight: var(--tipo-peso-titulo); }
+.tramos__pie { padding-top: 24px; border-top: 1px solid var(--color-linea); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.tramos__nota-accion { margin: 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
+.tramos__incluye { margin-top: 24px; background: var(--color-fondo); border-radius: var(--radio-tarjeta); padding: 40px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; align-items: start; }
+.tramos__incluye-texto { margin: 12px 0 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.tramos__lista { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.tramos__lista li { display: flex; gap: 10px; break-inside: avoid; margin-bottom: 12px; }
+.tramos__lista .i-check { flex: none; margin-top: 2px; color: var(--color-tinta); }
+.tramos .tramos__enlaces { margin-top: 32px; }
+
+/* Selector Mensual / Anual (ficha 13, como en Precios): la pastilla se desliza y las cifras se relevan. */
+.tramos:has(input[value="anual"]:checked) .periodo__pastilla { translate: 100% 0; }
+.tramos:has(input[value="anual"]:checked) .relevo__anual { visibility: visible; opacity: 1; }
+.tramos:has(input[value="anual"]:checked) .relevo__mensual { visibility: hidden; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .tramos .periodo__pastilla { transition: translate var(--movimiento-duracion-320) var(--movimiento-curva-apple); }
+  .tramos .relevo__mensual, .tramos .relevo__anual { transition: opacity var(--movimiento-duracion-320) var(--movimiento-curva-suave) var(--movimiento-duracion-100), translate var(--movimiento-duracion-320) var(--movimiento-curva-suave) var(--movimiento-duracion-100), visibility 0s var(--movimiento-curva-lineal) var(--movimiento-duracion-100); }
+  .tramos:has(input[value="anual"]:checked) .relevo__mensual { translate: 0 -8px; transition: opacity var(--movimiento-duracion-140) var(--movimiento-curva-lineal), translate var(--movimiento-duracion-140) var(--movimiento-curva-apple), visibility 0s var(--movimiento-curva-lineal) var(--movimiento-duracion-140); }
+  .tramos:not(:has(input[value="anual"]:checked)) .relevo__anual { translate: 0 8px; transition: opacity var(--movimiento-duracion-140) var(--movimiento-curva-lineal), translate var(--movimiento-duracion-140) var(--movimiento-curva-apple), visibility 0s var(--movimiento-curva-lineal) var(--movimiento-duracion-140); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tramos .relevo__mensual, .tramos .relevo__anual { transition: opacity var(--movimiento-duracion-160) var(--movimiento-curva-lineal) var(--movimiento-duracion-100), visibility 0s var(--movimiento-curva-lineal) var(--movimiento-duracion-100); }
+  .tramos:has(input[value="anual"]:checked) .relevo__mensual, .tramos:not(:has(input[value="anual"]:checked)) .relevo__anual { transition: opacity var(--movimiento-duracion-100) var(--movimiento-curva-lineal), visibility 0s var(--movimiento-curva-lineal) var(--movimiento-duracion-100); }
+}
+
+@media (max-width: 760px) {
+  .tramos__tarjeta, .tramos--periodo .tramos__tarjeta { padding: 8px 24px 24px; }
+  .tramos__fila, .tramos--periodo .tramos__fila { grid-template-columns: 1fr 1fr; row-gap: 12px; column-gap: 16px; }
+  .tramos__nombre { grid-column: 1 / -1; }
+  .tramos__fila--cabeza { font-size: var(--tipo-tamano-12); }
+  .tramos__fila--cabeza > :first-child { display: none; }
+  .tramos__cifra { font-size: var(--tipo-tamano-24); }
+  .tramos__unidad { font-size: var(--tipo-tamano-14); }
+  .tramos__cifra--grande { font-size: var(--tipo-tamano-28); }
+  .tramos__cifra--grande .tramos__unidad { font-size: var(--tipo-tamano-17); }
+  .tramos__ancla { font-size: var(--tipo-tamano-17); }
+  .tramos--periodo .tramos__fila--cabeza { display: none; }
+  .tramos--periodo .tramos__fila--cabeza + .tramos__fila { border-top: 0; }
+  .tramos__lineas .seg { white-space: normal; }
+  .tramos__incluye { grid-template-columns: 1fr; gap: 24px; padding: 32px; }
+  .tramos__lista { columns: 1; }
+  .tramos__titular { font-size: var(--tipo-tamano-40); }
+}

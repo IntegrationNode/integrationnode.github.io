@@ -16,6 +16,7 @@
 @keyframes mv-t { from { opacity: 0; translate: 0 16px; } }
 @keyframes mv-b { from { opacity: 0; translate: 0 32px; } }
 @keyframes mv-c { from { opacity: 0; translate: 24px 0; } }
+@keyframes mv-sube { from { opacity: 0; translate: 0 32px; } }
 
 /* 1) Disparadores de CSS */
 @supports (animation-trigger: --t play-forwards) and (timeline-trigger: --t view()) {
@@ -29,7 +30,10 @@
     /* Fichas 1 y 2: el panel llega a su sitio. */
     .mv-panel { animation: mv-panel var(--movimiento-duracion-900) var(--movimiento-curva-llegada) var(--movimiento-duracion-250) both; animation-trigger: --escenario play-once; }
     /* Fichas 4, 5, 6 y 15: textos, bloques y capturas que entran al llegar. */
-    .mv-t, .mv-b, .mv-c { timeline-trigger: --e view() entry 20% exit 100%; }
+    .mv-t, .mv-b, .mv-c, .mv-sube { timeline-trigger: --e view() entry 20% exit 100%; }
+    /* Ficha 15: la captura del producto en las tarjetas del hub sube tras 160 ms (la segunda, 240 ms). */
+    .mv-sube { animation: mv-sube var(--movimiento-duracion-800) var(--movimiento-curva-llegada) var(--movimiento-duracion-160) both; animation-trigger: --e play-once; }
+    .mv-sube.mv-d2 { animation-delay: var(--movimiento-duracion-240); }
     .mv-t { animation: mv-t var(--movimiento-duracion-600) var(--movimiento-curva-suave) both; animation-trigger: --e play-once; }
     .mv-b { animation: mv-b var(--movimiento-duracion-700) var(--movimiento-curva-suave) both; animation-trigger: --e play-once; }
     .mv-c { animation: mv-c var(--movimiento-duracion-800) var(--movimiento-curva-llegada) var(--movimiento-duracion-160) both; animation-trigger: --e play-once; }
@@ -51,7 +55,9 @@
 
 /* 2) Respaldo con IntersectionObserver (solo si js/movimiento.js ha puesto .mv-io). */
 @media (prefers-reduced-motion: no-preference) {
-  .mv-io :is(.mv-t, .mv-b, .mv-c):not(.mv-dentro) { opacity: 0; }
+  .mv-io :is(.mv-t, .mv-b, .mv-c, .mv-sube):not(.mv-dentro) { opacity: 0; }
+  .mv-io .mv-sube.mv-dentro { animation: mv-sube var(--movimiento-duracion-800) var(--movimiento-curva-llegada) var(--movimiento-duracion-160) both; }
+  .mv-io .mv-sube.mv-d2.mv-dentro { animation-delay: var(--movimiento-duracion-240); }
   .mv-io .mv-t.mv-dentro { animation: mv-t var(--movimiento-duracion-600) var(--movimiento-curva-suave) both; }
   .mv-io .mv-b.mv-dentro { animation: mv-b var(--movimiento-duracion-700) var(--movimiento-curva-suave) both; }
   .mv-io .mv-c.mv-dentro { animation: mv-c var(--movimiento-duracion-800) var(--movimiento-curva-llegada) var(--movimiento-duracion-160) both; }

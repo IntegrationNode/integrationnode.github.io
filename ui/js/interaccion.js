@@ -93,6 +93,7 @@
     var origen = null;
     document.querySelectorAll('[data-visor]').forEach(function (b) {
       b.addEventListener('click', function () {
+        if (!ESCRITORIO.matches) return; // en móvil la captura ya ocupa el ancho: no se amplía
         var img = b.querySelector('img');
         if (!img) return;
         origen = b;
@@ -103,7 +104,7 @@
         var copia = dialogo.querySelector('img');
         if (copia && !REDUCIR.matches) {
           var escala = img.getBoundingClientRect().width / Math.max(1, copia.getBoundingClientRect().width);
-          dialogo.style.setProperty('--escala-entrada', String(Math.min(1, escala)));
+          dialogo.style.setProperty('--visor-escala', String(Math.min(1, escala)));
         }
       });
     });
@@ -124,6 +125,9 @@
       var campos = function () {
         return Array.prototype.slice.call(f.querySelectorAll('input, select, textarea')).filter(function (c) { return c.willValidate; });
       };
+      // Grupos de casillas obligatorios: <fieldset data-obligatorio data-error="…"> con al menos una marcada.
+      var grupos = function () { return Array.prototype.slice.call(f.querySelectorAll('fieldset[data-obligatorio]')); };
+      var grupoBien = function (g) { return !!g.querySelector('input:checked'); };
       function error(c, mostrar) {
         var p = document.getElementById(c.getAttribute('aria-describedby') || '');
         if (mostrar) {
@@ -139,6 +143,11 @@
         if (f.getAttribute('data-estado') === 'enviando') return;
         var malos = campos().filter(function (c) { return !c.checkValidity(); });
         campos().forEach(function (c) { error(c, malos.indexOf(c) !== -1); });
+        grupos().forEach(function (g) {
+          var bien = grupoBien(g);
+          error(g, !bien);
+          if (!bien) malos.unshift(g.querySelector('input') || g);
+        });
         if (malos.length) {
           f.setAttribute('data-estado', 'faltan');
           malos[0].focus();
@@ -150,9 +159,13 @@
       f.addEventListener('input', function (e) {
         var c = e.target;
         if (c.getAttribute('aria-invalid') === 'true' && c.checkValidity()) error(c, false);
+        var g = c.closest('fieldset[data-obligatorio]');
+        if (g && g.getAttribute('aria-invalid') === 'true' && grupoBien(g)) error(g, false);
         if (f.getAttribute('data-estado') === 'faltan' && !f.querySelector('[aria-invalid="true"]')) f.removeAttribute('data-estado');
       });
       new MutationObserver(function () {
+        var enviando = f.getAttribute('data-estado') === 'enviando';
+        f.querySelectorAll('button[type="submit"], button:not([type])').forEach(function (b) { b.disabled = enviando; });
         if (f.getAttribute('data-estado') !== 'gracias') return;
         var gracias = document.getElementById(f.getAttribute('data-gracias') || '');
         var terminar = function () {

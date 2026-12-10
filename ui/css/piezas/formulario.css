@@ -1,0 +1,106 @@
+/* Formularios (encuesta de desinstalación A: sobre la página, motivos en filas con casilla) y sus estados
+   por data-estado en el <form> (fichas 34 a 38). */
+.formulario__intro { margin: 32px 0 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.formulario__form { margin-top: 48px; }
+.formulario__form > * + * { margin-top: 48px; }
+.formulario__grupo { min-width: 0; margin-inline: 0; margin-bottom: 0; padding: 0; border: 0; }
+.formulario__campo[hidden], .formulario__grupo[hidden] { display: none; }
+.formulario__etiqueta { display: block; margin: 0 0 20px; padding: 0; font-size: var(--tipo-tamano-21); line-height: 1.19; font-weight: var(--tipo-peso-titulo); letter-spacing: 0; color: var(--color-tinta); }
+.formulario__ast { font-weight: var(--tipo-peso-normal); color: var(--color-gris); }
+.formulario__opciones { display: flex; flex-direction: column; gap: 10px; }
+.formulario__otro .formulario__opcion { margin-top: 10px; }
+
+/* Motivo en fila con casilla (ficha 34). */
+.formulario__opcion { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 14px 18px; border: 1px solid var(--color-linea); border-radius: var(--radio-captura); background: var(--color-fondo); font-size: var(--tipo-tamano-17); line-height: 1.35; cursor: pointer; transition: border-color var(--movimiento-duracion-200) var(--movimiento-curva-lineal), box-shadow var(--movimiento-duracion-200) var(--movimiento-curva-lineal); }
+.formulario__opcion:hover { border-color: var(--color-gris-2); }
+.formulario__opcion input, .formulario__pildora input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.formulario__casilla { flex: none; box-sizing: border-box; display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--color-gris-2); border-radius: var(--radio-casilla); background: var(--color-fondo); color: var(--color-sobre-acento); transition: background-color var(--movimiento-duracion-150) var(--movimiento-curva-lineal), border-color var(--movimiento-duracion-150) var(--movimiento-curva-lineal), scale var(--movimiento-duracion-100) var(--movimiento-curva-pulsacion); }
+.formulario__casilla path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.formulario__opcion:has(input:checked) { border-color: var(--color-acento); box-shadow: var(--sombra-anillo-acento); }
+.formulario__opcion:has(input:checked) .formulario__casilla { background: var(--color-acento); border-color: var(--color-acento); }
+.formulario__opcion:has(input:checked) .formulario__casilla path { stroke-dashoffset: 0; }
+.formulario__opcion:has(input:focus-visible), .formulario__pildora:has(input:focus-visible) { outline: 3px solid var(--color-acento); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .formulario__casilla path { transition: stroke-dashoffset var(--movimiento-duracion-120) var(--movimiento-curva-lineal); }
+  .formulario__opcion:has(input:checked) .formulario__casilla path { transition: stroke-dashoffset var(--movimiento-duracion-240) var(--movimiento-curva-llegada) var(--movimiento-duracion-40); }
+  .formulario__opcion:active .formulario__casilla { scale: 0.9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .formulario__casilla path { stroke-dashoffset: 0; opacity: 0; transition: opacity var(--movimiento-duracion-150) var(--movimiento-curva-lineal); }
+  .formulario__opcion:has(input:checked) .formulario__casilla path { opacity: 1; }
+}
+
+/* «Otro»: el campo se abre bajo la fila empujando lo que sigue (ficha 35). */
+.formulario__otro-campo { display: none; margin-top: 10px; }
+.formulario__otro:has(input[type="checkbox"]:checked) .formulario__otro-campo { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .formulario__otro-campo { overflow: clip; overflow-clip-margin: 6px; height: 0; opacity: 0; transition: height var(--movimiento-duracion-160) var(--movimiento-curva-apple), opacity var(--movimiento-duracion-160) var(--movimiento-curva-lineal), display var(--movimiento-duracion-160) allow-discrete; }
+  .formulario__otro:has(input[type="checkbox"]:checked) .formulario__otro-campo { height: auto; opacity: 1; transition: height var(--movimiento-duracion-240) var(--movimiento-curva-apple), opacity var(--movimiento-duracion-200) var(--movimiento-curva-lineal) var(--movimiento-duracion-80), display var(--movimiento-duracion-240) allow-discrete; }
+  @starting-style { .formulario__otro:has(input[type="checkbox"]:checked) .formulario__otro-campo { height: 0; opacity: 0; } }
+}
+
+/* Campos de texto. */
+.campo { box-sizing: border-box; display: block; width: 100%; padding: 14px 16px; border: 1px solid var(--color-gris-2); border-radius: var(--radio-captura); background: var(--color-fondo); font: inherit; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); letter-spacing: -0.01em; color: var(--color-tinta); caret-color: var(--color-acento); outline: none; transition: border-color var(--movimiento-duracion-200) var(--movimiento-curva-lineal), box-shadow var(--movimiento-duracion-200) var(--movimiento-curva-lineal); }
+.campo::placeholder { color: var(--color-gris); }
+.campo--area { min-height: 132px; resize: vertical; }
+.campo--corto { max-width: 340px; }
+.campo:focus { border-color: var(--color-acento); box-shadow: var(--sombra-anillo-acento); }
+.campo[aria-invalid="true"] { border-color: var(--color-error); box-shadow: var(--sombra-anillo-error); }
+
+/* Píldoras (una sola respuesta). */
+.formulario__pildoras { display: flex; flex-wrap: wrap; gap: 10px; }
+.formulario__pildora { position: relative; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: 1px solid var(--color-gris-2); border-radius: var(--radio-pildora); background: var(--color-fondo); font-size: var(--tipo-tamano-17); line-height: 1.2; cursor: pointer; transition: border-color var(--movimiento-duracion-200) var(--movimiento-curva-lineal), box-shadow var(--movimiento-duracion-200) var(--movimiento-curva-lineal), color var(--movimiento-duracion-200) var(--movimiento-curva-lineal); }
+.formulario__marca { display: none; }
+.formulario__pildora:has(input:checked) { border-color: var(--color-acento); box-shadow: var(--sombra-anillo-acento); color: var(--color-acento); }
+.formulario__pildora:has(input:checked) .formulario__marca { display: block; }
+
+/* Errores (ficha 36): el mensaje se funde y cae 4 px; se va con un fundido al corregir el campo. */
+.campo__error, .formulario__red { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-error); }
+.campo__error::before, .formulario__red::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 2px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='M8 4.2v4.6' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.4' r='0.95'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='M8 4.2v4.6' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.4' r='0.95'/%3E%3C/svg%3E") center / contain no-repeat; }
+.campo__error[hidden], .formulario__red[hidden] { display: none; }
+.formulario__form[data-estado="error"] .formulario__red { display: flex; margin-top: 16px; }
+@media (prefers-reduced-motion: no-preference) {
+  .campo__error, .formulario__red { transition: opacity var(--movimiento-duracion-200) var(--movimiento-curva-lineal), translate var(--movimiento-duracion-200) var(--movimiento-curva-apple), display var(--movimiento-duracion-200) allow-discrete; }
+  .campo__error[hidden], .formulario__red[hidden] { opacity: 0; transition: opacity var(--movimiento-duracion-160) var(--movimiento-curva-lineal), display var(--movimiento-duracion-160) allow-discrete; }
+  @starting-style { .campo__error:not([hidden]), .formulario__form[data-estado="error"] .formulario__red { opacity: 0; translate: 0 -4px; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campo__error, .formulario__red { transition: opacity var(--movimiento-duracion-200) var(--movimiento-curva-lineal), display var(--movimiento-duracion-200) allow-discrete; }
+  @starting-style { .campo__error:not([hidden]), .formulario__form[data-estado="error"] .formulario__red { opacity: 0; } }
+}
+
+/* Enviar y enviando (ficha 37): el contenido del botón se funde y la rueda gira mientras dura la espera. */
+.formulario__enviar { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding-left: 28px; padding-right: 28px; }
+.formulario__enviar[disabled] { cursor: progress; }
+.formulario__enviando { display: none; align-items: center; gap: 10px; }
+.formulario__form[data-estado="enviando"] .formulario__enviar-texto { display: none; }
+.formulario__form[data-estado="enviando"] .formulario__enviando { display: inline-flex; }
+@keyframes formulario-giro { to { rotate: 360deg; } }
+@keyframes formulario-funde { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .formulario__form[data-estado="enviando"] .formulario__enviando { animation: formulario-funde var(--movimiento-duracion-160) var(--movimiento-curva-lineal); }
+  .formulario__giro { animation: formulario-giro var(--movimiento-duracion-900) var(--movimiento-curva-lineal) infinite; }
+}
+@media (max-width: 760px) { .formulario__enviar { width: 100%; } }
+
+/* Gracias (ficha 38): el formulario se funde y en su lugar sube «Gracias»; el círculo y la marca se dibujan.
+   Se ve con data-estado="gracias" y también cuando el script ya ha quitado el <form>. */
+.formulario__gracias { display: none; flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 56px; }
+.formulario:has(.formulario__form[data-estado="gracias"]) .formulario__gracias, .formulario:not(:has(.formulario__form)) .formulario__gracias { display: flex; }
+.formulario:has(.formulario__form[data-estado="gracias"]) .formulario__intro, .formulario__form[data-estado="gracias"] { display: none; }
+.formulario__gracias-texto { margin: 0; font-size: var(--tipo-tamano-28); line-height: 1.14; font-weight: var(--tipo-peso-titulo); letter-spacing: 0; text-wrap: balance; }
+.formulario__gracias-icono path, .formulario__gracias-icono circle { stroke-dasharray: 1; }
+@keyframes formulario-dibuja { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes formulario-sube { from { opacity: 0; translate: 0 8px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .formulario__form { transition: opacity var(--movimiento-duracion-240) var(--movimiento-curva-apple), display var(--movimiento-duracion-240) allow-discrete; }
+  .formulario__form[data-estado="gracias"] { opacity: 0; }
+  .formulario__gracias { animation: formulario-sube var(--movimiento-duracion-400) var(--movimiento-curva-suave) var(--movimiento-duracion-240) both; }
+  .formulario__circulo { animation: formulario-dibuja var(--movimiento-duracion-600) var(--movimiento-curva-llegada) calc(var(--movimiento-duracion-240) + var(--movimiento-duracion-60)) both; }
+  .formulario__tilde { animation: formulario-dibuja var(--movimiento-duracion-300) var(--movimiento-curva-llegada) calc(var(--movimiento-duracion-240) + var(--movimiento-duracion-500)) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .formulario__form { transition: opacity var(--movimiento-duracion-200) var(--movimiento-curva-lineal), display var(--movimiento-duracion-200) allow-discrete; }
+  .formulario__form[data-estado="gracias"] { opacity: 0; }
+  .formulario__gracias { animation: formulario-funde var(--movimiento-duracion-200) var(--movimiento-curva-lineal) var(--movimiento-duracion-200) both; }
+}

@@ -14,7 +14,7 @@
       document.querySelectorAll(selector).forEach(function (el) { io.observe(el); });
     }
     unaVez('.mv-escenario', 0.25);
-    unaVez('.mv-t, .mv-b, .mv-c', 0.2);
+    unaVez('.mv-t, .mv-b, .mv-c, .mv-sube', 0.2);
     // Barra flotante (ficha 3): visible mientras el botón del hero está por encima de la ventana.
     var barra = document.querySelector('.mv-barra');
     var ancla = document.querySelector('[data-umbral-barra]');
