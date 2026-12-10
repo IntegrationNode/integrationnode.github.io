@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "title": "Integración de Odoo para Gmail · IntegrationNode",
+    "description": "Tu Odoo, junto a cada correo. Integración de Odoo para Gmail: se conecta en 30 segundos con la URL de tu Odoo."
+  },
+  "nav": {
+    "brand": "IntegrationNode",
+    "gmail": "Gmail",
+    "shopify": "Shopify",
+    "outlook": "Outlook",
+    "services": "Servicios",
+    "lang": "ES",
+    "product": "Integración con Gmail",
+    "features": "Funciones",
+    "pricing": "Precios",
+    "guide": "Guía de usuario",
+    "blog": "Blog",
+    "install": "Instalar gratis",
+    "menuOpen": "Abrir el menú",
+    "sections": "Secciones de Integración con Gmail"
+  },
+  "hero": {
+    "title": "Tu Odoo, junto a cada correo.",
+    "subtitle": "Integración de Odoo para Gmail. Se conecta en 30 segundos con la URL de tu Odoo: sin clave API, sin código.",
+    "install": "Instalar gratis",
+    "how": "Ver cómo funciona",
+    "compat": [
+      "Odoo 14 a 20 · Community y Enterprise",
+      "Odoo.sh, servidor propio u Odoo Online (plan Custom)"
+    ],
+    "price": [
+      "Plan gratuito · Plus, {price} al mes",
+      "Para Chrome en ordenador"
+    ],
+    "featured": "Destacada en Chrome Web Store",
+    "imgAlt": "Gmail con el panel de Odoo a la derecha del correo: contacto, oportunidades y tareas",
+    "imgAltMobile": "El panel de Odoo en Gmail: contacto, oportunidades y tareas"
+  },
+  "features": {
+    "title": "Lo que sabe Odoo, sin salir del correo.",
+    "who": {
+      "title": "Sabes con quién hablas.",
+      "body": "Al abrir un correo, el panel muestra el contacto y su empresa en Odoo. Lo registras en Odoo con un clic, con adjuntos e historial.",
+      "alt": "Contacto de Odoo en el panel con el botón Registrar correo"
+    },
+    "opps": {
+      "title": "Sus oportunidades, con importe y etapa.",
+      "body": "Ves lo que tienes abierto con ese contacto y creas una oportunidad nueva sin ir a Odoo.",
+      "alt": "Oportunidades del contacto en el panel"
+    },
+    "tasks": {
+      "title": "Tareas y tickets, sin buscarlos.",
+      "body": "Proyectos y soporte del mismo contacto, en el mismo panel. Con Plus, buscas en todos y ves cada registro.",
+      "alt": "Tareas del contacto en el panel"
+    }
+  },
+  "steps": {
+    "title": "En marcha en dos minutos.",
+    "items": [
+      [
+        "Instala",
+        "Añade la extensión desde Chrome Web Store, en Chrome para ordenador."
+      ],
+      [
+        "Conecta",
+        "Abre Gmail y escribe la URL de tu Odoo, o pulsa «Autodetectar Odoo». Si ya tienes la sesión iniciada en Odoo, no hace falta nada más."
+      ],
+      [
+        "Trabaja",
+        "Abre un correo: el panel muestra al contacto y todo lo que tiene en Odoo."
+      ]
+    ],
+    "install": "Instalar gratis",
+    "alt": "El formulario de conexión de la extensión: solo pide la URL de tu Odoo"
+  },
+  "privacy": {
+    "title": "Tus correos y tu Odoo no pasan por nosotros.",
+    "body": "La extensión habla directamente con tu Odoo, con tu propio usuario: ves y cambias solo lo que Odoo ya te deja.",
+    "link": "Cómo tratamos tus datos"
+  },
+  "reviews": {
+    "title": "Lo dicen quienes la usan.",
+    "stats": "{users} usuarios en {countries} países.",
+    "stars": "5 de 5 estrellas",
+    "items": [
+      [
+        "Desde que descubrí la integración Odoo - Gmail trabajo de manera mucho más cómoda, ágil y sin duplicidades, ya que puedo registrar los mails que no entran directamente en Odoo sin pérdidas de tiempo.",
+        "Julian Rodriguez",
+        "junio de 2026"
+      ],
+      [
+        "Resuelve muchísimas cosas en nuestro flujo de trabajo con tanto correo.",
+        "Perry Caplan",
+        "abril de 2026"
+      ],
+      [
+        "Hasta ahora funciona perfectamente. Instalada hace una semana.",
+        "Herbert Denk",
+        "julio de 2026"
+      ]
+    ]
+  },
+  "pricing": {
+    "title": "Empieza gratis. Pasa a Plus cuando lo necesites.",
+    "monthly": "Mensual",
+    "annual": "Anual · 20 % menos",
+    "free": {
+      "name": "Gratis",
+      "price": "$0",
+      "per": "/mes",
+      "note": "Sin tarjeta y sin límite de tiempo.",
+      "cta": "Instalar gratis",
+      "items": [
+        "Ver contactos e info de empresa",
+        "Crear oportunidades, tareas y tickets",
+        "Registrar correos en Odoo",
+        "Ver 5 registros por sección"
+      ]
+    },
+    "plus": {
+      "name": "Plus",
+      "price": "$19",
+      "per": "/mes",
+      "annualPrice": "$182,40",
+      "annualPer": "/año",
+      "note": "O $182,40 al año, un 20 % menos. Impuestos no incluidos.",
+      "cta": "Probar Plus 14 días",
+      "items": [
+        "Todo lo del plan Gratis",
+        "Búsqueda en tiempo real en oportunidades, tareas y tickets",
+        "Todos los registros de cada sección, por páginas",
+        "Soporte multiempresa",
+        "Avisos de Odoo organizados en Gmail"
+      ],
+      "trial": "Activas la prueba desde el panel en Gmail. Pide tarjeta: si cancelas antes de los 14 días, no se cobra nada."
+    },
+    "save": "Ahorra {pct}%",
+    "compare": "Ver la comparación completa",
+    "teams": "Ver los planes para equipos"
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "items": [
+      [
+        "¿Funciona con Odoo Online?",
+        "Sí, con el plan Custom de Odoo Online, y también con Odoo.sh y con servidores propios, de la versión 14 a la 20, Community y Enterprise."
+      ],
+      [
+        "¿En qué se diferencia del plugin oficial de Odoo?",
+        "El plugin oficial es un complemento de Google Workspace. Hasta Odoo 19.1, en un Odoo propio exige cambiar su código; desde 19.2 acepta cualquier dominio si tu Odoo es accesible desde internet. La extensión trabaja desde tu navegador, también con un Odoo de tu red interna, y añade presupuestos, pedidos e información financiera al panel."
+      ],
+      [
+        "¿Necesito una clave API?",
+        "No. Basta la URL de tu Odoo y tu sesión. La clave API solo hace falta para el registro automático de Plus, que está en beta privada."
+      ],
+      [
+        "¿Por qué Chrome avisa de que puede leer mis datos?",
+        "Para mostrar el panel en Gmail y hablar con tu Odoo, la extensión necesita acceso a Gmail y a odoo.com, y Chrome lo avisa siempre que una extensión pide ese acceso. Si tu Odoo tiene dominio propio, al conectar te pide acceso solo a ese dominio."
+      ],
+      [
+        "¿Sirve para todo el equipo?",
+        "Sí. Cada persona instala la extensión. Con el plan Team, desde 3 personas, pagáis Plus con una sola factura, y el precio por persona baja un 20 % desde 5 y un 28 % desde 10."
+      ],
+      [
+        "¿Puedo cancelar Plus cuando quiera?",
+        "Sí. Sigues con Plus hasta el final del periodo pagado y después vuelves al plan gratuito."
+      ],
+      [
+        "¿Y si uso Outlook?",
+        "Estamos evaluando una versión para Outlook. Apúntate a la lista de espera y te avisamos."
+      ]
+    ]
+  },
+  "close": {
+    "title": "Tu Odoo, junto a cada correo.",
+    "install": "Instalar gratis",
+    "pricing": "Ver los precios",
+    "line": [
+      "Plan gratuito",
+      "Para Chrome en ordenador"
+    ]
+  },
+  "footer": {
+    "legal": "No afiliado con Odoo S.A. ni Google LLC. Odoo es una marca registrada de Odoo S.A.",
+    "products": "Productos",
+    "gmail": "Integración con Gmail",
+    "shopify": "Integración con Shopify",
+    "outlook": "Outlook (lista de espera)",
+    "gmailCol": "Gmail",
+    "pricing": "Precios",
+    "guide": "Guía de usuario",
+    "changelog": "Historial de cambios",
+    "brandCol": "IntegrationNode",
+    "compare": "Comparación",
+    "blog": "Blog",
+    "privacy": "Privacidad",
+    "copy": "© 2026 IntegrationNode"
+  },
+  "site2": {
+    "title": "Página de prueba del segundo sitio",
+    "body": "Este sitio comparte la barra de IntegrationNode y el pie con la web de Gmail."
+  },
+  "privacyPage": {
+    "title": "Privacidad",
+    "body": "La extensión habla directamente con tu Odoo: tus correos y tus datos no pasan por nuestros servidores."
+  }
+}

@@ -1,0 +1,54 @@
+/* Precios (Precios elegida; Estados del precio: ancla A, tarjeta B) y selector Mensual / Anual solo CSS (ficha 13). */
+.seccion.planes { padding-bottom: 0; }
+.periodo-caja { margin-top: 40px; display: flex; justify-content: center; }
+.periodo { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 3px; border: 0; border-radius: var(--radio-pildora); background: var(--color-fondo-selector); min-inline-size: 0; }
+.periodo input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.periodo label { position: relative; z-index: 1; padding: 8px 18px; border-radius: var(--radio-pildora); font-size: var(--tipo-tamano-14); line-height: 20px; text-align: center; white-space: nowrap; color: var(--color-tinta-2); cursor: pointer; transition: color var(--movimiento-duracion-320) var(--movimiento-curva-apple); }
+.periodo input:checked + label { color: var(--color-tinta); }
+.periodo input:focus-visible + label { outline: 3px solid var(--color-acento); outline-offset: 2px; }
+.periodo__pastilla { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: var(--radio-pildora); background: var(--color-fondo); box-shadow: var(--sombra-pastilla); }
+.planes:has(#p-a:checked) .periodo__pastilla { translate: 100% 0; }
+.planes__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap: 24px; margin-top: 32px; }
+.planes--portada .planes__rejilla { margin-top: 56px; }
+.plan { grid-row: span 4; display: grid; grid-template-rows: subgrid; gap: 20px; background: var(--color-fondo); border-radius: var(--radio-tarjeta); padding: 40px; margin-bottom: 24px; }
+.plan h3 { margin: 0; font-size: var(--tipo-tamano-21); font-weight: var(--tipo-peso-titulo); }
+.cifra-fila { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 4px; }
+.cifra { font-size: var(--tipo-tamano-precio); font-weight: var(--tipo-peso-titulo); letter-spacing: -0.005em; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+.plan--plus .cifra { color: var(--color-acento); }
+.cifra .period { font-size: var(--tipo-tamano-17); font-weight: var(--tipo-peso-normal); color: var(--color-gris); letter-spacing: 0; }
+.price-anchor { font-size: var(--tipo-tamano-21); font-weight: var(--tipo-peso-normal); color: var(--color-gris); letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price-anchor[hidden] { display: none; }
+.plan__nota { margin: 4px 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
+.plan__nota--ahorro { margin-top: 12px; }
+.plan__nota--ahorro:not(:has(.save-badge:not([hidden]))) { display: none; }
+.plan__nota--ahorro:not(:has(.save-badge:not([hidden]))) + .plan__nota, .plan > div > .plan__nota:first-child, .cifra-fila + .plan__nota:not(.plan__nota--ahorro) { margin-top: 10px; }
+.save-badge { color: var(--color-tinta); font-weight: var(--tipo-peso-titulo); }
+.save-badge[hidden] { display: none; }
+.plan__prueba { margin-top: 20px; }
+.plan__cta { justify-self: start; align-self: start; }
+.plan__lista { list-style: none; margin: 0; padding: 20px 0 0; border-top: 1px solid var(--color-linea); display: flex; flex-direction: column; gap: 12px; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.plan__lista li { display: flex; gap: 10px; }
+.plan__lista .i-check { flex: none; margin-top: 2px; color: var(--color-tinta); }
+.plan--plus .i-check { color: var(--color-acento); }
+.relevo { display: grid; }
+.relevo > * { grid-area: 1 / 1; }
+.relevo__anual { visibility: hidden; opacity: 0; }
+.planes:has(#p-a:checked) .relevo__anual { visibility: visible; opacity: 1; }
+.planes:has(#p-a:checked) .relevo__mensual { visibility: hidden; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .periodo__pastilla { transition: translate var(--movimiento-duracion-320) var(--movimiento-curva-apple); }
+  .relevo__mensual, .relevo__anual { transition: opacity var(--movimiento-duracion-320) var(--movimiento-curva-suave) var(--movimiento-duracion-100), translate var(--movimiento-duracion-320) var(--movimiento-curva-suave) var(--movimiento-duracion-100), visibility 0s var(--movimiento-curva-lineal) var(--movimiento-duracion-100); }
+  .planes:has(#p-a:checked) .relevo__mensual { translate: 0 -8px; transition: opacity var(--movimiento-duracion-140) var(--movimiento-curva-lineal), translate var(--movimiento-duracion-140) var(--movimiento-curva-apple), visibility 0s var(--movimiento-curva-lineal) var(--movimiento-duracion-140); }
+  .planes:not(:has(#p-a:checked)) .relevo__anual { translate: 0 8px; transition: opacity var(--movimiento-duracion-140) var(--movimiento-curva-lineal), translate var(--movimiento-duracion-140) var(--movimiento-curva-apple), visibility 0s var(--movimiento-curva-lineal) var(--movimiento-duracion-140); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .relevo__mensual, .relevo__anual { transition: opacity var(--movimiento-duracion-160) var(--movimiento-curva-lineal) var(--movimiento-duracion-100), visibility 0s var(--movimiento-curva-lineal) var(--movimiento-duracion-100); }
+  .planes:has(#p-a:checked) .relevo__mensual, .planes:not(:has(#p-a:checked)) .relevo__anual { transition: opacity var(--movimiento-duracion-100) var(--movimiento-curva-lineal), visibility 0s var(--movimiento-curva-lineal) var(--movimiento-duracion-100); }
+}
+.planes__enlaces { margin: 8px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; font-size: var(--tipo-tamano-17); }
+
+/* Etiqueta de la oferta en la tarjeta de Plus (tarjeta B); la crea offers-web.js en producción. */
+.offer-tag { margin-top: 16px; padding: 12px 16px; border-radius: var(--radio-captura); background: var(--color-fondo-2); }
+.offer-tag__badge { margin: 0; font-size: var(--tipo-tamano-14); font-weight: var(--tipo-peso-titulo); color: var(--color-tinta); }
+.offer-tag__label { color: var(--color-acento); }
+.offer-tag__note { margin: 4px 0 0; font-size: var(--tipo-tamano-12); color: var(--color-gris); }

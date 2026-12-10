@@ -1,0 +1,19 @@
+/* Pasos (Portada elegida; móvil C5B: pasos, imagen, botón). */
+.pasos { display: flex; gap: 48px 80px; align-items: center; margin-top: 56px; }
+.pasos__txt { flex: 1 1 0; min-width: 0; }
+.pasos__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 32px; }
+.pasos__lista li { display: flex; gap: 20px; align-items: baseline; }
+.pasos__num { flex: none; width: 20px; font-size: var(--tipo-tamano-21); line-height: 1.19; font-weight: var(--tipo-peso-titulo); color: var(--color-gris-2); }
+.pasos__lista h3 { margin: 0; font-size: var(--tipo-tamano-21); line-height: 1.19; font-weight: var(--tipo-peso-titulo); }
+.pasos__lista p { margin: 8px 0 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); max-width: 40ch; }
+.pasos__boton { margin: 40px 0 0 40px; }
+.pasos__img { flex: 0 1 auto; }
+.pasos__img .captura { width: 320px; }
+@media (max-width: 760px) {
+  .pasos { flex-direction: column; align-items: stretch; }
+  .pasos__txt { display: contents; }
+  .pasos__lista { order: 1; }
+  .pasos__img { order: 2; }
+  .pasos__img .captura { margin: 0 auto; }
+  .pasos__boton { order: 3; align-self: flex-start; margin: 8px 0 0; }
+}

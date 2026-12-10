@@ -1,0 +1,26 @@
+/* Hero (Portada elegida) y su escenario: en escritorio la ventana de Gmail con el panel; en móvil, solo el panel. */
+.hero { padding: var(--seccion-hero) var(--seccion-margen) 0; text-align: center; }
+.hero__titulo { margin: 0 auto; font-size: var(--tipo-tamano-display); line-height: 1.05; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.02em; text-wrap: balance; }
+.hero__sub { margin: 28px auto 0; max-width: 54ch; font-size: var(--tipo-tamano-subtitulo); line-height: 1.4; text-wrap: balance; }
+.hero__acciones { margin-top: 40px; }
+.hero__lineas { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-tinta-2); }
+.hero__lineas p { margin: 0; max-width: 100%; }
+.hero__destacada { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; color: var(--color-tinta); text-decoration: none; font-size: var(--tipo-tamano-14); }
+.hero__destacada svg { flex: none; color: var(--color-acento); }
+
+.escenario { max-width: var(--ancho-contenido); margin: 72px auto 0; height: 600px; background: var(--color-fondo-2); border-radius: var(--radio-tarjeta) var(--radio-tarjeta) 0 0; overflow: hidden; position: relative; }
+.escenario__ventana {
+  position: absolute; left: 50%; top: 56px; transform: translateX(-50%); width: 1000px; height: 544px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 72px), transparent); mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 72px), transparent);
+}
+.escenario__img { width: 1000px; max-width: none; border-radius: var(--radio-captura) var(--radio-captura) 0 0; box-shadow: var(--sombra-captura); }
+.escenario__tapa { position: absolute; left: 762px; top: 44px; right: 0; bottom: 0; background: var(--color-fondo-gmail); }
+.escenario__panel { position: absolute; left: 773px; top: 44px; right: 0; bottom: 0; overflow: hidden; }
+.escenario__panel img { width: 1000px; max-width: none; margin: -44px 0 0 -773px; }
+@media (max-width: 760px) {
+  .escenario { margin: 72px calc(-1 * var(--seccion-margen)) 0; max-width: none; height: 420px; border-radius: 0; }
+  .escenario__ventana { top: 32px; width: 320px; height: 388px;
+    -webkit-mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 64px), transparent); mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 64px), transparent); }
+  .escenario__img { width: 320px; background: var(--color-fondo); }
+  .escenario__tapa, .escenario__panel { display: none; }
+}

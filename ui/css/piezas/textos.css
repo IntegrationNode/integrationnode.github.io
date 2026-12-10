@@ -1,0 +1,33 @@
+/* Bloque negro, reseñas, preguntas (ficha 7) y cierre (Portada elegida). */
+.negro__titulo { color: var(--color-sobre-negro); }
+.negro__texto { color: var(--color-gris-oscuro); }
+.negro__enlace { margin: 24px 0 0; font-size: var(--tipo-tamano-17); }
+
+.resenas__datos { margin: 16px 0 0; text-align: center; font-size: var(--tipo-tamano-17); color: var(--color-gris); }
+.resenas { display: flex; flex-wrap: wrap; gap: 40px 48px; margin-top: 56px; }
+.resena { flex: 1 1 280px; margin: 0; border-top: 1px solid var(--color-linea); padding-top: 24px; }
+.resena__estrellas { display: flex; gap: 3px; color: var(--color-tinta); }
+.resena blockquote { margin: 16px 0 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.resena figcaption { margin-top: 14px; font-size: var(--tipo-tamano-14); color: var(--color-gris); }
+
+.faq { margin-top: 56px; }
+.faq__item + .faq__item { border-top: 1px solid var(--color-linea); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq__q { margin: 0; font-size: var(--tipo-tamano-24); line-height: 1.17; font-weight: var(--tipo-peso-titulo); letter-spacing: 0; }
+.faq .mas { flex: none; color: var(--color-tinta); transition: transform var(--movimiento-duracion-320) var(--movimiento-curva-apple); }
+.faq__item[open] .mas { transform: rotate(45deg); }
+.faq__item > p { margin: 0 0 28px; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.faq__item::details-content { block-size: 0; overflow: hidden; transition: block-size var(--movimiento-duracion-240) var(--movimiento-curva-apple), content-visibility var(--movimiento-duracion-240) allow-discrete; }
+.faq__item[open]::details-content { block-size: auto; transition-duration: var(--movimiento-duracion-400); }
+.faq__item > p { opacity: 0; transition: opacity var(--movimiento-duracion-160) var(--movimiento-curva-lineal); }
+.faq__item[open] > p { opacity: 1; transition: opacity var(--movimiento-duracion-300) var(--movimiento-curva-lineal) var(--movimiento-duracion-100); }
+@starting-style { .faq__item[open] > p { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .faq__item::details-content { transition: none; }
+  .faq__item > p, .faq__item[open] > p { transition: opacity var(--movimiento-duracion-200) var(--movimiento-curva-lineal); }
+}
+@media (max-width: 760px) { .faq__q { font-size: var(--tipo-tamano-19); line-height: 1.25; } }
+
+.cierre__acciones { margin-top: 32px; }
+.cierre__linea { margin: 20px 0 0; font-size: var(--tipo-tamano-14); color: var(--color-gris); }

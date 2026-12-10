@@ -31,8 +31,6 @@ body {
   margin: 0;
   font-family: Inter, 'Inter respaldo', var(--tipo-familia);
   font-optical-sizing: auto;
-  font-size: var(--tipo-tamano-17);
-  line-height: var(--tipo-interlineado-cuerpo);
   letter-spacing: var(--tipo-espaciado-cuerpo);
   color: var(--color-tinta);
   background: var(--color-fondo);

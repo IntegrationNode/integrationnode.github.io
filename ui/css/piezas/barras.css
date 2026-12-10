@@ -1,0 +1,35 @@
+/* Barra global y barra de producto (Portada elegida), barra flotante (ficha 3) y enlaces de las barras (ficha 11). */
+.cabecera { position: relative; z-index: 2; }
+.nav-global { background: var(--color-barra-global); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+.nav-global__in { max-width: var(--ancho-barra); margin: 0 auto; padding: 0 22px; height: var(--alto-barra-global); display: flex; align-items: center; gap: 32px; font-size: var(--tipo-tamano-12); }
+.nav-global a { color: var(--color-tinta); text-decoration: none; }
+.nav-global__marca { font-weight: var(--tipo-peso-titulo); font-size: var(--tipo-tamano-14); letter-spacing: -0.01em; }
+.nav-global__enlace, .nav-producto__enlace { opacity: 0.8; transition: opacity var(--movimiento-duracion-320) var(--movimiento-curva-apple); }
+.nav-global__enlace:hover, .nav-producto__enlace:hover, .nav-producto__enlace.actual { opacity: 1; }
+.nav-global__idioma { display: flex; align-items: center; gap: 4px; margin-left: auto; background: none; border: 0; padding: 0; font: inherit; color: var(--color-tinta); cursor: pointer; }
+.nav-global__menu, .nav-producto__secciones { align-items: center; justify-content: center; height: var(--alto-barra-global); background: none; border: 0; padding: 0; cursor: pointer; color: var(--color-tinta); }
+.nav-global__menu { width: 44px; margin-right: -12px; margin-left: auto; }
+.nav-producto__secciones { width: 32px; }
+.nav-producto { background: var(--color-barra-producto); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--color-borde-barra); }
+.nav-producto__in { max-width: var(--ancho-barra); margin: 0 auto; padding: 0 22px; height: var(--alto-barra-producto); display: flex; align-items: center; gap: 24px; }
+.nav-producto a:not(.boton) { color: var(--color-tinta); text-decoration: none; }
+.nav-producto__nombre, .barra-flotante__nombre { font-weight: var(--tipo-peso-titulo); font-size: var(--tipo-tamano-19); letter-spacing: 0; margin-right: auto; white-space: nowrap; }
+.nav-producto__enlace { font-size: var(--tipo-tamano-12); }
+.barra-flotante {
+  position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 10;
+  box-sizing: border-box; width: min(var(--ancho-barra), calc(100% - 24px)); height: var(--alto-barra-producto); padding: 0 12px 0 22px;
+  display: flex; align-items: center; gap: 12px;
+  background: var(--color-barra-flotante); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid var(--color-borde-flotante); border-radius: var(--radio-barra-flotante); box-shadow: var(--sombra-flotante);
+}
+.barra-flotante__nombre { color: var(--color-tinta); text-decoration: none; }
+
+/* Menús (☰, ⌄ e idioma): comportamiento nativo ya; su dibujo definitivo llega con «Estados que faltaban». */
+.menu-idioma, .menu-secciones { margin: 0; padding: var(--espacio-8) 0; border: 0; border-radius: var(--radio-captura); background: var(--color-fondo); box-shadow: var(--sombra-flotante); }
+.menu-idioma ul, .menu-secciones ul, .menu-global ul { list-style: none; margin: 0; padding: 0; }
+.menu-idioma a, .menu-secciones a { display: block; padding: var(--espacio-8) var(--espacio-20); color: var(--color-tinta); text-decoration: none; font-size: var(--tipo-tamano-14); }
+.menu-global { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; padding: var(--espacio-48) var(--espacio-40); box-sizing: border-box; background: var(--color-fondo-menu); }
+.menu-global a { display: block; padding: var(--espacio-8) 0; color: var(--color-tinta); text-decoration: none; font-size: var(--tipo-tamano-28); font-weight: var(--tipo-peso-titulo); }
+.menu-global__idiomas a { font-size: var(--tipo-tamano-17); font-weight: var(--tipo-peso-normal); }
+.menu-global__cerrar { position: absolute; top: 0; right: 12px; width: 44px; height: 44px; border: 0; background: none; font-size: var(--tipo-tamano-24); color: var(--color-tinta); cursor: pointer; }
+.menu-global::backdrop { background: var(--color-velo); }

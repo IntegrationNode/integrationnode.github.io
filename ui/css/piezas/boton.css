@@ -1,0 +1,33 @@
+/* Botón en píldora (fichas 8 y 9) y enlace con «›» (ficha 10). */
+.boton {
+  display: inline-block; border: 1px solid var(--color-acento); border-radius: var(--radio-pildora);
+  text-decoration: none; text-align: center; font: inherit; cursor: pointer;
+  transition: background-color var(--movimiento-duracion-320) var(--movimiento-curva-apple), border-color var(--movimiento-duracion-320) var(--movimiento-curva-apple), scale var(--movimiento-duracion-100) var(--movimiento-curva-pulsacion);
+}
+.boton--normal { font-size: var(--tipo-tamano-17); line-height: 20px; padding: 11px 21px; }
+.boton--pequeno { font-size: var(--tipo-tamano-12); line-height: 16px; padding: 5px 11px; }
+.boton--nowrap { white-space: nowrap; }
+.boton--relleno, .boton--relleno:hover { background: var(--color-acento); color: var(--color-sobre-acento); }
+.boton--relleno:hover { background: var(--color-acento-hover); border-color: var(--color-acento-hover); }
+.boton--relleno:active { background: var(--color-acento-activo); border-color: var(--color-acento-activo); }
+.boton--linea, .boton--linea:hover { color: var(--color-acento); background: transparent; }
+.boton--tinta, .boton--tinta:hover { color: var(--color-tinta); border-color: var(--color-tinta); background: transparent; }
+.boton--linea:hover, .boton--tinta:hover { background: var(--color-acento-tinte); }
+.boton--linea:active, .boton--tinta:active { background: var(--color-acento-tinte-2); }
+@media (prefers-reduced-motion: no-preference) { .boton:active { scale: 0.97; } }
+
+.enlace {
+  display: inline-flex; align-items: center; text-decoration: underline; text-decoration-color: transparent;
+  transition: color var(--movimiento-duracion-320) var(--movimiento-curva-apple), text-decoration-color var(--movimiento-duracion-320) var(--movimiento-curva-apple);
+}
+.enlace:hover { color: var(--color-acento-hover); text-decoration-color: currentColor; }
+.enlace .i-chev { flex: none; margin-left: 6px; }
+.enlace--sobre-negro, .enlace--sobre-negro:hover { color: var(--color-acento-sobre-negro); }
+
+.acciones { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 28px; }
+.acciones__enlace { font-size: var(--tipo-tamano-17); padding: 12px 0; }
+.lineas .seg { white-space: nowrap; }
+@media (max-width: 760px) {
+  .lineas--apiladas .seg { display: block; }
+  .lineas--apiladas .punto { display: none; }
+}
