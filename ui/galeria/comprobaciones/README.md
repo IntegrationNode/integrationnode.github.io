@@ -11,6 +11,7 @@ los ficheros con `ctx.route('http://sitio.test/**', …)` desde una copia de la 
 | `maquetacion.js` | posición y tamaño de cada texto contra la portada aprobada (`docs/web/stack-prueba/medicion/ref/` del repo de la extensión) | coincide salvo imágenes |
 | `movimiento.js` | US3: con disparadores, sin ellos (respaldo), con «reducir movimiento» y sin JS | sin contenido oculto tras recorrer; respaldo solo sin disparadores; barra flotante entra y sale |
 | `interaccion/pagina.html` | `js/interaccion.js`: ☰ con y sin `command`, panel de idiomas, ⌄, validación y «gracias» | todo correcto en los dos caminos |
+| `estados-faltan/` (`comparar.js`, `formularios.js`, `axe.js`; los tableros, de `gen.py` de `docs/web/maquetas/paginas/estados-faltan/`) | menús, botón corto y formularios contra los tableros de «Estados que faltaban» | menús y desplegable como sus tableros; barra sin desborde a 390 px en los 8 idiomas y Shopify; formularios del mismo tamaño que sus tableros salvo las notas [FALTA] de estos; axe limpio salvo el falso positivo del botón corto |
 
 Fidelidad de la portada (SC-002), con `comparar.py` de `docs/web/stack-prueba/medicion/`: 0,68 % hasta Precios y
 0,48 % entera en escritorio; 0,63 % y 0,41 % en móvil.

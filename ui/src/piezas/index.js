@@ -22,4 +22,4 @@ export { lecturaIndice } from './lecturaIndice.js';
 export { lecturaArticulo, capturasAmpliables } from './lecturaArticulo.js';
 export { lecturaGuia } from './lecturaGuia.js';
 export { productoHub, productosHub } from './productoHub.js';
-export { formulario } from './formulario.js';
+export { formulario, paginaGracias } from './formulario.js';

@@ -41,6 +41,10 @@
         var foco = d.querySelector('[data-panel-contenido]:not([hidden]) a, [data-panel-contenido]:not([hidden]) button');
         if (foco) foco.focus();
       });
+      // Al cerrar, la próxima vez abre por el primer panel (el menú, no los idiomas).
+      d.addEventListener('close', function () {
+        d.querySelectorAll('[data-panel-contenido]').forEach(function (p, i) { p.hidden = i !== 0; });
+      });
     });
     ESCRITORIO.addEventListener('change', function (e) {
       if (!e.matches) return;
@@ -129,7 +133,8 @@
       var grupos = function () { return Array.prototype.slice.call(f.querySelectorAll('fieldset[data-obligatorio]')); };
       var grupoBien = function (g) { return !!g.querySelector('input:checked'); };
       function error(c, mostrar) {
-        var p = document.getElementById(c.getAttribute('aria-describedby') || '');
+        // El mensaje de error es el primer id de aria-describedby (detrás puede ir una pista).
+        var p = document.getElementById((c.getAttribute('aria-describedby') || '').split(/\s+/)[0]);
         if (mostrar) {
           c.setAttribute('aria-invalid', 'true');
           if (p) { p.textContent = c.getAttribute('data-error') || c.validationMessage; p.hidden = false; }

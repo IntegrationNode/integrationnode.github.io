@@ -4,7 +4,10 @@
     "abrir": "Abrir el menú",
     "cerrar": "Cerrar el menú",
     "secciones": "Secciones",
-    "precios": "Precios"
+    "precios": "Precios",
+    "volver": "Volver al menú",
+    "idioma": "Idioma",
+    "menu": "Menú"
   },
   "pie": {
     "legal": "No afiliado con Odoo S.A.",

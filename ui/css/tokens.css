@@ -83,11 +83,13 @@
   --sombra-cabecera-tabla: 0 10px 14px -12px rgba(0, 0, 0, 0.18);
   --sombra-anillo-acento: inset 0 0 0 1px #4F46E5;
   --sombra-anillo-error: inset 0 0 0 1px #E30000;
+  --sombra-radio-elegido: inset 0 0 0 4px #FFFFFF;
   --ancho-barra: 1024px;
   --ancho-contenido: 1120px;
   --ancho-precios: 920px;
   --ancho-texto: 690px;
   --ancho-menu-idioma: 208px;
+  --ancho-formulario: 560px;
   --alto-barra-global: 44px;
   --alto-barra-producto: 52px;
   --alto-boton: 44px;

@@ -18,16 +18,29 @@ test('barraGlobal: enlaces hechos, idioma con popover y ☰ con diálogo modal',
   const h = s(P.barraGlobal({
     marca: enl('IntegrationNode', '/'), productos: [{ ...enl('Gmail', '/gmail-odoo/'), actual: true }, enl(MALO)],
     servicios: enl('Servicios', '/services/?src=gmail'),
-    idioma: { texto: 'ES', etiqueta: 'Español', opciones: [{ idioma: 'es', texto: 'Español', href: '/es/', actual: true }, { idioma: 'de', texto: 'Deutsch', href: '/de/' }] },
-    menu: { abrir: 'Abrir el menú', cerrar: 'Cerrar el menú' },
+    idioma: { texto: 'ES', etiqueta: 'Idioma: Español', nombre: 'Español', opciones: [{ idioma: 'es', texto: 'Español', href: '/es/', actual: true }, { idioma: 'de', texto: 'Deutsch', href: '/de/' }] },
+    menu: { abrir: 'Abrir el menú', cerrar: 'Cerrar el menú', volver: 'Volver al menú', etiqueta: 'Menú' },
   }));
   sinMalo(h);
   assert.match(h, /aria-current="page">Gmail/);
   assert.match(h, /href="\/services\/\?src=gmail"/);
-  assert.match(h, /popovertarget="ui-idiomas"/);
+  assert.match(h, /popovertarget="ui-idiomas" aria-label="Idioma: Español"/);
   assert.match(h, /commandfor="ui-menu" command="show-modal"[^>]*aria-label="Abrir el menú"/);
-  assert.match(h, /<dialog id="ui-menu"/);
+  assert.match(h, /<dialog id="ui-menu" class="menu-global" aria-label="Menú">/);
   assert.match(h, /hreflang="de" lang="de"/);
+  // ☰: dos capas en el mismo diálogo; «Idioma» lleva a la segunda y «‹» vuelve (interaccion.js, data-panel).
+  assert.match(h, /data-panel-contenido="menu">[^]*<button type="button" data-panel="idiomas" aria-label="Idioma: Español">[^]*<span>Español<\/span>/);
+  assert.match(h, /data-panel-contenido="idiomas" hidden>[^]*data-panel="menu" aria-label="Volver al menú"/);
+  assert.equal((h.match(/command="close" aria-label="Cerrar el menú"/g) || []).length, 2, 'la × está en las dos capas');
+  assert.match(h, /lang="es" aria-current="true">Español<svg class="i-check"/, 'el idioma actual lleva la marca');
+});
+
+test('barraProducto: en móvil, botón con texto corto; textContent (lo que lee offers-web.js) es solo el largo', () => {
+  const h = s(P.barraProducto({ nombre: 'Integration mit Gmail', href: '/', secciones: [{ ...enl('Preise', '#preise'), actual: true }], accion: { texto: 'Kostenlos installieren', corto: 'Installieren', href: 'https://cws' }, etiquetaSecciones: 'Bereiche' }));
+  const a = h.match(/<a [^>]*btn-primary[^>]*>.*?<\/a>/)[0];
+  assert.match(a, /class="boton boton--relleno boton--pequeno boton--nowrap btn-primary boton--corto" data-corto="Installieren"/);
+  assert.equal(a.replace(/<[^>]+>/g, ''), 'Kostenlos installieren');
+  assert.match(h, /<div id="ui-secciones" class="menu-secciones" popover><ul><li><a href="#preise" aria-current="page">Preise/);
 });
 
 test('barraProducto: contrato de offers-web.js (.nav-links .btn-primary) y ⌄ solo en la normal', () => {

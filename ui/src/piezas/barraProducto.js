@@ -5,17 +5,27 @@ import { ICON } from '../icons.js';
 import { boton } from './boton.js';
 
 /**
- * barraProducto({ nombre, href, secciones: [{ texto, href, actual }], accion: { texto, href }, etiquetaSecciones })
- * El ⌄ de secciones en móvil solo está en la barra normal (la flotante no lo lleva).
+ * barraProducto({ nombre, href, secciones: [{ texto, href, actual }], accion: { texto, corto, href }, etiquetaSecciones,
+ *                 idSecciones = 'ui-secciones' })
+ * El ⌄ de secciones en móvil solo está en la barra normal (la flotante no lo lleva): abre un panel bajo la
+ * barra (MenuSeccionesMovil). En móvil el botón usa el texto corto (BarraA, aprobada el 10-dic): el largo va
+ * en un <span> que el CSS oculta y el corto en `data-corto`, pintado con ::after. Así `textContent` del botón
+ * (lo que lee offers-web.js) es solo el largo y el nombre accesible es lo que se ve en cada tamaño.
+ * `idSecciones` solo cambia si una página lleva varias barras (la galería).
  */
-export function barraProducto({ nombre, href, secciones, accion, etiquetaSecciones }) {
+export function barraProducto({ nombre, href, secciones, accion, etiquetaSecciones, idSecciones = 'ui-secciones' }) {
   return html`<nav class="nav-producto" aria-label="${nombre}"><div class="nav-producto__in nav-links">
 <a class="nav-producto__nombre" href="${href}">${nombre}</a>
 ${secciones.map((s) => html`<a class="${cls('nav-producto__enlace solo-escritorio', s.actual && 'actual')}" href="${s.href}"${attrs({ 'aria-current': s.actual ? 'page' : false })}>${s.texto}</a>`)}
-<button type="button" class="nav-producto__secciones solo-movil" popovertarget="ui-secciones" aria-label="${etiquetaSecciones}" data-interaccion>${ICON.chevronAbajo}</button>
-<div id="ui-secciones" class="menu-secciones" popover><ul>${secciones.map((s) => html`<li><a href="${s.href}">${s.texto}</a></li>`)}</ul></div>
-${boton({ ...accion, tamano: 'pequeno', clase: 'boton--nowrap btn-primary' })}
+<button type="button" class="nav-producto__secciones solo-movil" popovertarget="${idSecciones}" aria-label="${etiquetaSecciones}" data-interaccion>${ICON.chevronAbajo}</button>
+<div id="${idSecciones}" class="menu-secciones" popover><ul>${secciones.map((s) => html`<li><a href="${s.href}"${attrs({ 'aria-current': s.actual ? 'page' : false })}>${s.texto}</a></li>`)}</ul></div>
+${accionBarra(accion)}
 </div></nav>`;
+}
+
+function accionBarra({ texto, corto, href }) {
+  if (!corto) return boton({ texto, href, tamano: 'pequeno', clase: 'boton--nowrap btn-primary' });
+  return boton({ texto: html`<span class="boton__largo">${texto}</span>`, href, tamano: 'pequeno', clase: 'boton--nowrap btn-primary boton--corto', extra: { 'data-corto': corto } });
 }
 
 /** Barra flotante: aparece al bajar, cuando el botón principal del hero (data-umbral-barra) sale de la vista. */

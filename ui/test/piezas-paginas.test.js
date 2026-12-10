@@ -15,7 +15,7 @@ const { lecturaIndice } = await importar('src/piezas/lecturaIndice.js');
 const { lecturaArticulo, capturasAmpliables } = await importar('src/piezas/lecturaArticulo.js');
 const { lecturaGuia } = await importar('src/piezas/lecturaGuia.js');
 const { productosHub } = await importar('src/piezas/productoHub.js');
-const { formulario } = await importar('src/piezas/formulario.js');
+const { formulario, paginaGracias } = await importar('src/piezas/formulario.js');
 
 const ESCAPADO = '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;';
 const sinMalo = (h) => { assert.ok(!h.includes(MALO), 'hay HTML sin escapar'); assert.ok(h.includes(ESCAPADO), 'no aparece el texto escapado'); };
@@ -211,8 +211,9 @@ test('formulario: marcado de R13 (novalidate, data-*, aria-describedby y un erro
   assert.match(h, /<div class="formulario__campo" hidden>\s*<label for="version"/, 'las preguntas sin datos de la extensión salen ocultas');
   assert.match(h, /<fieldset class="formulario__grupo" id="usage" hidden>/);
   assert.match(h, /<button type="submit" class="[^"]*formulario__enviar"><span class="formulario__enviar-texto">Enviar<\/span>/);
-  assert.match(h, /<p class="formulario__red" role="status" aria-live="polite" hidden>No se pudo enviar.<\/p>/);
-  assert.match(h, /<div class="formulario__gracias" role="status" hidden>/);
+  assert.match(h, /<p class="formulario__red" role="status" aria-live="polite" hidden><span>No se pudo enviar.<\/span><\/p>/);
+  assert.match(h, /<div class="formulario__gracias" id="survey-gracias" role="status" hidden>/);
+  assert.match(form, /data-gracias="survey-gracias"/);
 });
 
 test('formulario: los estados fijos de la galería (faltan, enviando, error, gracias) y los valores elegidos', () => {
@@ -223,11 +224,57 @@ test('formulario: los estados fijos de la galería (faltan, enviando, error, gra
   assert.match(faltan, /<p class="campo__error" id="improve-error">Cuéntanos qué mejorar.<\/p>/);
   assert.match(encuesta({ estado: 'enviando' }), /formulario__enviar" disabled>/);
   assert.ok(!encuesta({ estado: 'error' }).includes('aria-live="polite" hidden'), 'con error de red, el aviso se ve');
-  assert.match(encuesta({ estado: 'gracias' }), /<div class="formulario__gracias" role="status">/);
+  assert.match(encuesta({ estado: 'gracias' }), /<div class="formulario__gracias" id="survey-gracias" role="status">/);
   const elegidas = encuesta({ valores: { reason: ['caro', '__other_option__'], otro: 'Outlook', improve: `Que ${MALO}` } });
   assert.match(elegidas, /value="caro" id="reasons-1" checked>/);
   assert.match(elegidas, /value="__other_option__" id="reasons-otro" checked>/);
   assert.match(elegidas, /value="Outlook"/);
   assert.ok(elegidas.includes(`>Que ${ESCAPADO}</textarea>`));
   assert.throws(() => encuesta({ estado: 'otro' }), /Estado desconocido/);
+});
+
+test('formulario: variantes de Servicios, Outlook y la guía (pista, tarjetas, píldoras obligatorias, nota y sin «Gracias»)', () => {
+  const contacto = String(formulario({
+    id: 'cf', variante: 'contacto', graciasCentrado: true,
+    campos: [
+      { tipo: 'texto', id: 'cf-email', nombre: 'email', etiqueta: 'Correo', obligatorio: true, tipoInput: 'email', autocompletar: 'email', error: 'Escribe un correo.', pista: `Ej. ${MALO}` },
+      { tipo: 'area', id: 'cf-need', nombre: 'need', etiqueta: '¿Qué necesitas?', obligatorio: true, filas: 5, error: 'Cuéntanos.' },
+    ],
+    enviar: { texto: 'Enviar', enviando: 'Enviando…' }, errorRed: raw('Escríbenos a <a href="mailto:x@y">x@y</a>.'),
+    gracias: { titulo: 'Gracias', texto: 'Te respondemos en breve.' }, estado: 'gracias',
+  }));
+  sinMalo(contacto);
+  assert.match(contacto, /<div class="formulario formulario--contacto">/);
+  const email = etiqueta(contacto, /<input type="email"[^>]*>/);
+  assert.match(email, /autocomplete="email"/);
+  assert.match(email, /aria-describedby="cf-email-error cf-email-pista"/, 'el error va primero: interaccion.js escribe en el primer id');
+  assert.match(contacto, /<p class="campo__error" id="cf-email-error" hidden><\/p>\n<p class="formulario__pista" id="cf-email-pista">/, 'el error, encima de la pista');
+  assert.match(etiqueta(contacto, /<textarea[^>]*>/), /rows="5"/);
+  assert.match(contacto, /<a href="mailto:x@y">x@y<\/a>/);
+  assert.match(contacto, /formulario__gracias formulario__gracias--centro" id="cf-gracias" role="status"><svg[^]*<p class="formulario__gracias-texto">Gracias<\/p><p class="formulario__gracias-detalle">Te respondemos en breve.<\/p>/);
+
+  const lista = (o = {}) => String(formulario({
+    id: 'wl', variante: 'lista',
+    campos: [
+      { tipo: 'tarjetas', id: 'wl-use', nombre: 'outlook_use', etiqueta: 'How do you use Outlook?', obligatorio: true, error: 'Choose one.', opciones: [{ valor: 'web', texto: 'In the browser', detalle: 'Outlook on the web' }, { valor: 'both', texto: 'Both' }] },
+      { tipo: 'pildoras', id: 'wl-size', nombre: 'team_size', etiqueta: 'How many?', obligatorio: true, error: 'Choose how many.', sinMarca: true, opciones: [{ valor: '1', texto: 'Just me' }] },
+    ],
+    enviar: { texto: 'Join the waitlist', enviando: 'Sending…' }, errorRed: 'Try again.', nota: 'We use your email only for this.', ...o,
+  }));
+  const h = lista({ estado: 'faltan', errores: { 'wl-use': true, 'wl-size': true } });
+  for (const id of ['wl-use', 'wl-size']) {
+    const g = etiqueta(h, new RegExp(`<fieldset class="formulario__grupo" id="${id}"[^>]*>`));
+    for (const a of [`aria-describedby="${id}-error"`, 'aria-invalid="true"', 'data-obligatorio']) assert.ok(g.includes(a), `a ${id} le falta ${a}`);
+  }
+  assert.match(h, /<label class="formulario__tarjeta"><input type="radio" name="outlook_use" value="web" id="wl-use-0"><span class="formulario__radio" aria-hidden="true"><\/span><span class="formulario__tarjeta-texto">In the browser<small>Outlook on the web<\/small>/);
+  assert.doesNotMatch(h, /formulario__marca/, 'las píldoras de Outlook no llevan marca');
+  assert.match(h, /<p class="formulario__nota">We use your email only for this.<\/p>/);
+  assert.doesNotMatch(h, /formulario__gracias|data-gracias/, 'sin «Gracias»: la página lleva a otra');
+  assert.throws(() => lista({ estado: 'gracias' }), /no tiene «Gracias»/);
+  assert.throws(() => lista({ variante: 'otra' }), /Variante desconocida/);
+
+  const pagina = String(paginaGracias({ titulo: "You're on the list", texto: MALO, accion: enl('See the Gmail extension', '/gmail-odoo/') }));
+  sinMalo(pagina);
+  assert.match(pagina, /<h1 class="gracias-pagina__titulo">You&#39;re on the list<\/h1>/);
+  assert.match(pagina, /<a href="\/gmail-odoo\/" class="boton boton--relleno boton--normal">See the Gmail extension<\/a>/);
 });

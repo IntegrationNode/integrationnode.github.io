@@ -15,8 +15,8 @@ export function cabeceraGmail(ctx, { flotante = true } = {}) {
       { texto: t('nav.outlook'), href: urlDe('outlook', '', idioma, { src: 'menu' }) },
     ],
     servicios: { texto: t('nav.services'), href: urlDe('hub', 'services/', idioma, { src: 'gmail' }) },
-    idioma: { texto: t('nav.lang'), etiqueta: NOMBRES[idioma], opciones: ctx.idiomas.map((l) => ({ idioma: l, texto: NOMBRES[l], href: ctx.enlaceIdioma(l), actual: l === idioma })) },
-    menu: { abrir: t('nav.menuOpen'), cerrar: t('nav.menuOpen') },
+    idioma: { texto: t('nav.lang'), etiqueta: t('nav.langLabel'), nombre: t('nav.langName'), opciones: ctx.idiomas.map((l) => ({ idioma: l, texto: NOMBRES[l], href: ctx.enlaceIdioma(l), actual: l === idioma })) },
+    menu: { abrir: t('nav.menuOpen'), cerrar: t('nav.menuClose'), volver: t('nav.menuBack'), etiqueta: t('nav.menu') },
   });
   const producto = barraProducto({
     nombre: t('nav.product'), href: ctx.enlace('portada.html'), etiquetaSecciones: t('nav.sections'),
@@ -24,7 +24,7 @@ export function cabeceraGmail(ctx, { flotante = true } = {}) {
       { texto: t('nav.features'), href: '#funciones' }, { texto: t('nav.pricing'), href: '#precios' },
       { texto: t('nav.guide'), href: urlDe('gmail', 'user-guide.html', idioma) }, { texto: t('nav.blog'), href: urlDe('gmail', 'blog.html', idioma) },
     ],
-    accion: { texto: t('nav.install'), href: CWS },
+    accion: { texto: t('nav.install'), corto: t('nav.installShort'), href: CWS },
   });
   const barra = flotante ? barraFlotante({ nombre: t('nav.product'), href: '#', secundario: { texto: t('nav.pricing'), href: '#precios' }, accion: { texto: t('nav.install'), href: CWS } }) : '';
   return cabecera({ global, producto, flotante: barra });

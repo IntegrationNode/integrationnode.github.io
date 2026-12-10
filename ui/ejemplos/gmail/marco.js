@@ -15,8 +15,8 @@ export function marco(ctx, { sitio, producto }) {
       { texto: 'Outlook', href: urlDe('outlook', '', idioma, { src: 'menu' }) },
     ],
     servicios: { texto: t('nav.servicios'), href: urlDe('hub', 'services/', idioma, { src }) },
-    idioma: { texto: idioma.toUpperCase(), etiqueta: NOMBRES[idioma], opciones: ctx.idiomas.map((l) => ({ idioma: l, texto: NOMBRES[l], href: ctx.enlaceIdioma(l), actual: l === idioma })) },
-    menu: { abrir: t('nav.abrir'), cerrar: t('nav.cerrar') },
+    idioma: { texto: idioma.toUpperCase(), etiqueta: `${t('nav.idioma')}: ${NOMBRES[idioma]}`, nombre: NOMBRES[idioma], opciones: ctx.idiomas.map((l) => ({ idioma: l, texto: NOMBRES[l], href: ctx.enlaceIdioma(l), actual: l === idioma })) },
+    menu: { abrir: t('nav.abrir'), cerrar: t('nav.cerrar'), volver: t('nav.volver'), etiqueta: t('nav.menu') },
   });
   const barra = producto ? barraProducto({ ...producto, etiquetaSecciones: t('nav.secciones') }) : '';
   const p = pie({

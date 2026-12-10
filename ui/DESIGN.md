@@ -46,8 +46,8 @@ aprobados y el tablero del canvas con el que se compara (`contracts/piezas.md` d
 
 | Pieza | Cuándo | Tablero |
 |---|---|---|
-| `barraGlobal` | en todas las páginas de los tres sitios, arriba | Portada elegida |
-| `barraProducto`, `barraFlotante` | bajo la global en las páginas de un producto; la flotante aparece al pasar el botón del hero | Portada elegida, CabeceraFlotante |
+| `barraGlobal` | en todas las páginas de los tres sitios, arriba; en móvil, ☰ a pantalla completa con una capa de idiomas; en escritorio, el idioma en un desplegable bajo «ES» | Portada elegida, MenuGlobalMovil, MenuIdiomaMovil, IdiomaA |
+| `barraProducto`, `barraFlotante` | bajo la global en las páginas de un producto; la flotante aparece al pasar el botón del hero. En móvil, ⌄ abre las secciones bajo la barra y el botón usa su texto corto (`accion.corto`) | Portada elegida, CabeceraFlotante, MenuSeccionesMovil, BarraA |
 | `boton`, `enlace`, `segmentos` | acciones (píldora rellena o de línea, normal o pequeña), enlaces con «›», frases con «·» | Portada elegida |
 | `hero` (+ `escenarioGmail`) | arranque de una portada | Portada elegida, ShopifyHeroB |
 | `tarjetas` | funciones: una ancha y medias, con capturas flotando | Portada elegida (D4A) |
@@ -59,7 +59,7 @@ aprobados y el tablero del canvas con el que se compara (`contracts/piezas.md` d
 | `preguntas`, `cierre`, `pie` | final de las páginas | Portada elegida |
 | `lecturaIndice`, `lecturaArticulo`, `lecturaGuia` | blog, artículos, guía | LecturaBlogB, LecturaArticuloB, LecturaGuiaA |
 | `productoHub` | productos en la portada del hub | HubProdB, HubTitA |
-| `formulario` | encuesta, lista de espera, informe de conector | Encuesta (Des*), «Estados que faltaban» |
+| `formulario`, `paginaGracias` | encuesta (`encuesta`), Servicios (`contacto`), lista de espera de Outlook (`lista`, con su «Gracias» en una página aparte), informe de conector en la guía (`guia`) | Encuesta (Des*), Serv*, Out*, Con* |
 
 ### Contratos con los scripts de cada sitio
 

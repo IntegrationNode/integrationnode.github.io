@@ -17,7 +17,13 @@
     "blog": "Blog",
     "install": "Instalar gratis",
     "menuOpen": "Abrir el menú",
-    "sections": "Secciones de Integración con Gmail"
+    "sections": "Secciones de Integración con Gmail",
+    "installShort": "Instalar",
+    "menu": "Menú",
+    "menuClose": "Cerrar el menú",
+    "menuBack": "Volver al menú",
+    "langLabel": "Idioma: Español",
+    "langName": "Español"
   },
   "hero": {
     "title": "Tu Odoo, junto a cada correo.",

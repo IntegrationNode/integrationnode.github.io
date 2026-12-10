@@ -1,5 +1,6 @@
 /* Formularios (encuesta de desinstalación A: sobre la página, motivos en filas con casilla) y sus estados
-   por data-estado en el <form> (fichas 34 a 38). */
+   por data-estado en el <form> (fichas 34 a 38). Variantes de «Estados que faltaban»: contacto (Servicios),
+   lista (lista de espera de Outlook) y guia («Informa de tu conector»), con el mismo patrón. */
 .formulario__intro { margin: 32px 0 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
 .formulario__form { margin-top: 48px; }
 .formulario__form > * + * { margin-top: 48px; }
@@ -8,6 +9,33 @@
 .formulario__etiqueta { display: block; margin: 0 0 20px; padding: 0; font-size: var(--tipo-tamano-21); line-height: 1.19; font-weight: var(--tipo-peso-titulo); letter-spacing: 0; color: var(--color-tinta); }
 .formulario__ast { font-weight: var(--tipo-peso-normal); color: var(--color-gris); }
 .formulario__opciones { display: flex; flex-direction: column; gap: 10px; }
+
+/* Variantes: tamaño de las etiquetas y aire entre campos. Fuera de la encuesta no se marca lo obligatorio
+   (todo lo es, y lo dice `required`). */
+.formulario--contacto, .formulario--lista { max-width: var(--ancho-formulario); margin-inline: auto; text-align: left; }
+.formulario--contacto .formulario__form, .formulario--lista .formulario__form { margin-top: var(--espacio-56); }
+.formulario--guia .formulario__form { margin-top: var(--espacio-40); }
+.formulario--contacto .formulario__form > * + *, .formulario--guia .formulario__form > * + * { margin-top: var(--espacio-24); }
+.formulario--lista .formulario__form > * + * { margin-top: var(--espacio-32); }
+.formulario--contacto .formulario__envio, .formulario--guia .formulario__envio { margin-top: var(--espacio-48); }
+.formulario--contacto .formulario__etiqueta { margin-bottom: var(--espacio-8); font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); }
+.formulario--lista .formulario__etiqueta, .formulario--guia .formulario__etiqueta { margin-bottom: var(--espacio-12); font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.formulario:not(.formulario--encuesta) .formulario__ast { display: none; }
+.formulario__pista { margin: var(--espacio-8) 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
+.formulario__nota { margin: var(--espacio-16) 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
+.formulario__nota a { color: var(--color-acento); }
+.formulario__red a { color: inherit; text-decoration: underline; }
+
+/* Una respuesta entre tarjetas con título y explicación (lista de espera de Outlook). */
+.formulario__tarjeta { position: relative; box-sizing: border-box; display: flex; align-items: flex-start; gap: 14px; padding: var(--espacio-16); border: 1px solid var(--color-gris-2); border-radius: var(--radio-captura); background: var(--color-fondo); cursor: pointer; transition: border-color var(--movimiento-duracion-200) var(--movimiento-curva-lineal), box-shadow var(--movimiento-duracion-200) var(--movimiento-curva-lineal); }
+.formulario__tarjeta:hover { border-color: var(--color-tinta); }
+.formulario__tarjeta input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.formulario__radio { flex: none; box-sizing: border-box; width: 20px; height: 20px; margin-top: 1px; border: 1.5px solid var(--color-gris-2); border-radius: var(--radio-pildora); background: var(--color-fondo); transition: background-color var(--movimiento-duracion-150) var(--movimiento-curva-lineal), border-color var(--movimiento-duracion-150) var(--movimiento-curva-lineal), box-shadow var(--movimiento-duracion-150) var(--movimiento-curva-lineal); }
+.formulario__tarjeta-texto { display: flex; flex-direction: column; gap: 2px; font-size: var(--tipo-tamano-17); line-height: 1.3; }
+.formulario__tarjeta-texto small { font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
+.formulario__tarjeta:has(input:checked) { border-color: var(--color-acento); box-shadow: var(--sombra-anillo-acento); }
+.formulario__tarjeta:has(input:checked) .formulario__radio { border-color: var(--color-acento); background: var(--color-acento); box-shadow: var(--sombra-radio-elegido); }
+.formulario__tarjeta:has(input:focus-visible) { outline: 3px solid var(--color-acento); outline-offset: 3px; }
 .formulario__otro .formulario__opcion { margin-top: 10px; }
 
 /* Motivo en fila con casilla (ficha 34). */
@@ -89,6 +117,22 @@
 .formulario:has(.formulario__form[data-estado="gracias"]) .formulario__gracias, .formulario:not(:has(.formulario__form)) .formulario__gracias { display: flex; }
 .formulario:has(.formulario__form[data-estado="gracias"]) .formulario__intro, .formulario__form[data-estado="gracias"] { display: none; }
 .formulario__gracias-texto { margin: 0; font-size: var(--tipo-tamano-28); line-height: 1.14; font-weight: var(--tipo-peso-titulo); letter-spacing: 0; text-wrap: balance; }
+.formulario__gracias-textos { display: flex; flex-direction: column; gap: var(--espacio-12); }
+.formulario__gracias-detalle { margin: 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); text-wrap: pretty; }
+.formulario__gracias-detalle a { color: var(--color-acento); }
+.formulario__gracias--centro, .formulario__gracias--centro .formulario__gracias-textos { align-items: center; text-align: center; }
+
+/* Página de «Gracias» de un formulario que lleva a otra página (OutGracias). */
+.gracias-pagina { min-height: 420px; padding: var(--seccion-hero) var(--seccion-margen) var(--seccion-vertical); text-align: center; }
+.gracias-pagina__in { max-width: var(--ancho-texto); margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.gracias-pagina__titulo { margin: var(--espacio-24) 0 0; font-size: var(--tipo-tamano-40); line-height: 1.1; font-weight: var(--tipo-peso-titulo); letter-spacing: var(--tipo-espaciado-40); text-wrap: balance; }
+.gracias-pagina__texto { margin: var(--espacio-20) auto 0; max-width: 46ch; font-size: var(--tipo-tamano-subtitulo); line-height: 1.4; text-wrap: balance; }
+.gracias-pagina__accion { margin-top: var(--espacio-40); }
+.gracias-pagina .formulario__gracias-icono path, .gracias-pagina .formulario__gracias-icono circle { stroke-dasharray: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .gracias-pagina .formulario__circulo { animation: formulario-dibuja var(--movimiento-duracion-600) var(--movimiento-curva-llegada) var(--movimiento-duracion-200) both; }
+  .gracias-pagina .formulario__tilde { animation: formulario-dibuja var(--movimiento-duracion-300) var(--movimiento-curva-llegada) var(--movimiento-duracion-700) both; }
+}
 .formulario__gracias-icono path, .formulario__gracias-icono circle { stroke-dasharray: 1; }
 @keyframes formulario-dibuja { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes formulario-sube { from { opacity: 0; translate: 0 8px; } }

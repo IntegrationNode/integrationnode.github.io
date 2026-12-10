@@ -6,7 +6,7 @@
 .nav-global__marca { font-weight: var(--tipo-peso-titulo); font-size: var(--tipo-tamano-14); letter-spacing: -0.01em; }
 .nav-global__enlace, .nav-producto__enlace { opacity: 0.8; transition: opacity var(--movimiento-duracion-320) var(--movimiento-curva-apple); }
 .nav-global__enlace:hover, .nav-producto__enlace:hover, .nav-producto__enlace.actual { opacity: 1; }
-.nav-global__idioma { display: flex; align-items: center; gap: 4px; margin-left: auto; background: none; border: 0; padding: 0; font: inherit; color: var(--color-tinta); cursor: pointer; }
+.nav-global__idioma { display: flex; align-items: center; gap: 4px; margin-left: auto; height: var(--alto-barra-global); background: none; border: 0; padding: 0; font: inherit; color: var(--color-tinta); cursor: pointer; }
 .nav-global__menu, .nav-producto__secciones { align-items: center; justify-content: center; height: var(--alto-barra-global); background: none; border: 0; padding: 0; cursor: pointer; color: var(--color-tinta); }
 .nav-global__menu { width: 44px; margin-right: -12px; margin-left: auto; }
 .nav-producto__secciones { width: 32px; }
@@ -24,12 +24,75 @@
 }
 .barra-flotante__nombre { color: var(--color-tinta); text-decoration: none; }
 
-/* Menús (☰, ⌄ e idioma): comportamiento nativo ya; su dibujo definitivo llega con «Estados que faltaban». */
-.menu-idioma, .menu-secciones { margin: 0; padding: var(--espacio-8) 0; border: 0; border-radius: var(--radio-captura); background: var(--color-fondo); box-shadow: var(--sombra-flotante); }
+/* Barra de producto en móvil (BarraA): huecos de 8, flecha de 44 px y el botón con su texto corto. */
+@media (max-width: 760px) {
+  .nav-producto__in { gap: var(--espacio-8); }
+  .nav-producto__secciones { width: 44px; flex: none; }
+  .nav-producto .btn-primary { flex: none; }
+  .boton--corto .boton__largo { display: none; }
+  .boton--corto::after { content: attr(data-corto); }
+}
+
+/* Idioma en escritorio (IdiomaA): desplegable de 208 px pegado a «ES», con la sombra del sistema. */
+.nav-global__idioma { anchor-name: --ui-idioma; }
+.nav-global__idioma svg { transition: rotate var(--movimiento-duracion-320) var(--movimiento-curva-apple); }
+.nav-global__idioma:has(+ :popover-open) { opacity: 1; }
+.nav-global__idioma:has(+ :popover-open) svg { rotate: 180deg; }
+.menu-idioma {
+  box-sizing: content-box; width: var(--ancho-menu-idioma); margin: 0; padding: var(--espacio-8); border: 0;
+  border-radius: var(--radio-captura); background: var(--color-fondo); box-shadow: var(--sombra-captura);
+  position: absolute; inset: auto; top: calc(var(--alto-barra-global) - var(--espacio-4)); right: max(10px, calc((100% - var(--ancho-barra)) / 2 + 10px));
+}
+@supports (position-anchor: --x) {
+  .menu-idioma { position: fixed; position-anchor: --ui-idioma; top: calc(anchor(bottom) - var(--espacio-4)); right: calc(anchor(right) - var(--espacio-12)); }
+}
 .menu-idioma ul, .menu-secciones ul, .menu-global ul { list-style: none; margin: 0; padding: 0; }
-.menu-idioma a, .menu-secciones a { display: block; padding: var(--espacio-8) var(--espacio-20); color: var(--color-tinta); text-decoration: none; font-size: var(--tipo-tamano-14); }
-.menu-global { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; padding: var(--espacio-48) var(--espacio-40); box-sizing: border-box; background: var(--color-fondo-menu); }
-.menu-global a { display: block; padding: var(--espacio-8) 0; color: var(--color-tinta); text-decoration: none; font-size: var(--tipo-tamano-28); font-weight: var(--tipo-peso-titulo); }
-.menu-global__idiomas a { font-size: var(--tipo-tamano-17); font-weight: var(--tipo-peso-normal); }
-.menu-global__cerrar { position: absolute; top: 0; right: 12px; width: 44px; height: 44px; border: 0; background: none; font-size: var(--tipo-tamano-24); color: var(--color-tinta); cursor: pointer; }
-.menu-global::backdrop { background: var(--color-velo); }
+.menu-idioma a { display: flex; align-items: center; justify-content: space-between; gap: var(--espacio-16); padding: var(--espacio-8) var(--espacio-12); border-radius: var(--radio-fila); color: var(--color-tinta); text-decoration: none; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); }
+.menu-idioma a:hover { background: var(--color-fondo-2); }
+.menu-idioma a[aria-current], .menu-global__lista--idiomas a, .menu-secciones a[aria-current] { font-weight: var(--tipo-peso-titulo); }
+.menu-idioma .i-check { width: 16px; height: 16px; flex: none; }
+
+/* ⌄ de secciones en móvil (MenuSeccionesMovil): un panel blanco baja bajo las dos barras y vela la página
+   hacia abajo (con una sombra, que no recibe clics: el clic en el velo cierra el panel). */
+.nav-producto { anchor-name: --ui-barra-producto; }
+.nav-producto__secciones svg { transition: rotate var(--movimiento-duracion-320) var(--movimiento-curva-apple); }
+.nav-producto__secciones:has(+ :popover-open) svg { rotate: 180deg; }
+.menu-secciones {
+  box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: var(--espacio-4) 22px var(--espacio-12); border: 0;
+  border-bottom: 1px solid var(--color-linea); background: var(--color-fondo); box-shadow: 0 100vh 0 100vh var(--color-velo);
+  position: absolute; inset: auto 0; top: calc(var(--alto-barra-global) + var(--alto-barra-producto) + 1px);
+}
+@supports (position-anchor: --x) {
+  .menu-secciones { position: fixed; position-anchor: --ui-barra-producto; top: anchor(bottom); }
+}
+.menu-secciones li + li { border-top: 1px solid var(--color-linea); }
+.menu-secciones a { display: block; padding: var(--espacio-12) 0; color: var(--color-tinta); text-decoration: none; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+
+/* ☰ en móvil (MenuGlobalMovil, MenuIdiomaMovil): capa a pantalla completa en el gris de la barra, sin cajas;
+   «Idioma» abre una segunda capa con los ocho idiomas y «‹» vuelve. */
+.menu-global { box-sizing: border-box; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-fondo-menu); color: var(--color-tinta); }
+.menu-global::backdrop { background: var(--color-fondo-menu); }
+.menu-global__capa[hidden] { display: none; }
+.menu-global__cabeza { height: var(--alto-barra-global); padding: 0 22px; display: flex; align-items: center; justify-content: space-between; }
+.menu-global__marca { color: var(--color-tinta); text-decoration: none; font-weight: var(--tipo-peso-titulo); font-size: var(--tipo-tamano-14); letter-spacing: -0.01em; }
+.menu-global__boton { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--color-tinta); cursor: pointer; }
+.menu-global__cerrar { margin-right: -12px; margin-left: auto; }
+.menu-global__volver { margin-left: -14px; }
+.menu-global .menu-global__lista { padding: var(--espacio-16) 22px 0; }
+.menu-global__lista a { display: flex; align-items: center; justify-content: space-between; gap: var(--espacio-16); padding: var(--espacio-8) 0; color: var(--color-tinta); text-decoration: none; font-size: var(--tipo-tamano-28); line-height: 1.14; font-weight: var(--tipo-peso-titulo); letter-spacing: var(--tipo-espaciado-28); }
+.menu-global__lista .i-check { width: 22px; height: 22px; flex: none; }
+.menu-global__idioma { margin: var(--espacio-32) 22px 0; padding-top: var(--espacio-8); border-top: 1px solid var(--color-linea); }
+.menu-global__idioma button { display: flex; align-items: center; gap: var(--espacio-12); width: 100%; height: 52px; padding: 0; border: 0; background: none; font: inherit; font-size: var(--tipo-tamano-17); color: var(--color-tinta); text-align: left; cursor: pointer; }
+.menu-global__idioma span { flex: 1; }
+.menu-global__idioma .i-chev { width: 8px; height: 14px; color: var(--color-gris); }
+
+/* Movimiento de los menús: entran en 320 ms con la curva de Apple; con «reducir movimiento», de golpe. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-global, .menu-idioma, .menu-secciones { transition: opacity var(--movimiento-duracion-320) var(--movimiento-curva-apple), translate var(--movimiento-duracion-320) var(--movimiento-curva-apple), display var(--movimiento-duracion-320) allow-discrete, overlay var(--movimiento-duracion-320) allow-discrete; }
+  .menu-global:not([open]), .menu-idioma:not(:popover-open) { opacity: 0; }
+  .menu-secciones:not(:popover-open) { opacity: 0; translate: 0 -8px; }
+  @starting-style {
+    .menu-global[open], .menu-idioma:popover-open { opacity: 0; }
+    .menu-secciones:popover-open { opacity: 0; translate: 0 -8px; }
+  }
+}
