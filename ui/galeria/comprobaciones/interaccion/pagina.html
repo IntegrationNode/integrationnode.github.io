@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><script defer src="interaccion.js"></script></head><body>
+<button type="button" id="abrir" commandfor="menu" command="show-modal">☰</button>
+<dialog id="menu"><a id="enlace-menu" href="#seccion">Sección</a><button type="button" data-panel="idiomas">Idioma</button>
+<ul data-panel-contenido="menu"><li><a href="#x">Gmail</a></li></ul><ul data-panel-contenido="idiomas" hidden><li><a id="de" href="#de">Deutsch</a></li></ul></dialog>
+<button popovertarget="secs" id="abrir-secs">⌄</button><div id="secs" popover><a id="enlace-secs" href="#features">Funciones</a></div>
+<form data-formulario data-gracias="gracias" id="f">
+<label for="nombre">Nombre</label><input id="nombre" name="nombre" required data-error="Escribe tu nombre." aria-describedby="nombre-error"><p id="nombre-error" hidden></p>
+<label for="correo">Correo</label><input id="correo" name="correo" type="email" required data-error="Escribe un correo válido." aria-describedby="correo-error"><p id="correo-error" hidden></p>
+<button id="enviar">Enviar</button></form><p id="gracias" hidden>Gracias</p>
+<div id="seccion" style="height:2000px">x</div><div id="features">f</div>
+</body></html>

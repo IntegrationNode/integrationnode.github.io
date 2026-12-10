@@ -21,7 +21,7 @@
 @supports (animation-trigger: --t play-forwards) and (timeline-trigger: --t view()) {
   /* Ficha 3: la referencia es el final del hero (data-umbral-barra), la misma que observa el respaldo. */
   :root { trigger-scope: --barra; }
-  [data-umbral-barra] { timeline-trigger: --barra view() exit 100% exit 100%; }
+  [data-umbral-barra] { timeline-trigger: --barra view() cover 0% exit 100%; }
   .mv-escenario { timeline-trigger: --escenario view() entry 25% exit 100%; }
   .mv-barra { visibility: visible; }
   @media (prefers-reduced-motion: no-preference) {

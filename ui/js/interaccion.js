@@ -1,4 +1,176 @@
-/* Comportamiento de las piezas interactivas (research R13). Se completa con las piezas que lo usan. */
+/* Comportamiento de las piezas interactivas (research R13). Script clásico, sin dependencias: solo hace lo
+   que el navegador no hace solo. Lo carga `documento` en las páginas con alguna pieza marcada con
+   data-interaccion. Fuentes: los tableros de «Estados que faltaban» y las fichas 30-38. */
 (function () {
   'use strict';
+
+  var REDUCIR = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var ESCRITORIO = window.matchMedia('(min-width: 761px)');
+
+  function cerrarAlPulsarEnlace(contenedor, cerrar) {
+    contenedor.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href]');
+      if (a && contenedor.contains(a)) cerrar();
+    });
+  }
+
+  /* Diálogos modales abiertos con commandfor/command="show-modal" (☰ global). Si el navegador no tiene
+     `command` (iOS 18 y anteriores), se abren con showModal(). Se cierran al pulsar un enlace de dentro y
+     al pasar a escritorio (un modal oculto con CSS dejaría la página inerte). */
+  function dialogos() {
+    var conComando = 'command' in HTMLButtonElement.prototype;
+    document.querySelectorAll('button[commandfor]').forEach(function (b) {
+      var d = document.getElementById(b.getAttribute('commandfor'));
+      if (!d || d.tagName !== 'DIALOG' || conComando) return;
+      b.addEventListener('click', function () {
+        var orden = b.getAttribute('command');
+        if (orden === 'show-modal' && !d.open) d.showModal();
+        else if (orden === 'close' && d.open) d.close();
+      });
+    });
+    document.querySelectorAll('dialog').forEach(function (d) {
+      if (d.hasAttribute('data-visor-dialogo')) return;
+      cerrarAlPulsarEnlace(d, function () { if (d.open) d.close(); });
+      // Panel de idiomas dentro del ☰: botones con data-panel="<id>" muestran ese panel y ocultan los demás.
+      d.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-panel]');
+        if (!b) return;
+        d.querySelectorAll('[data-panel-contenido]').forEach(function (p) {
+          p.hidden = p.getAttribute('data-panel-contenido') !== b.getAttribute('data-panel');
+        });
+        var foco = d.querySelector('[data-panel-contenido]:not([hidden]) a, [data-panel-contenido]:not([hidden]) button');
+        if (foco) foco.focus();
+      });
+    });
+    ESCRITORIO.addEventListener('change', function (e) {
+      if (!e.matches) return;
+      document.querySelectorAll('dialog[open]:not([data-visor-dialogo])').forEach(function (d) { d.close(); });
+    });
+  }
+
+  /* Desplegables no modales (popover: ⌄ de secciones, idioma): el navegador da Esc, clic fuera y foco; aquí
+     solo se cierran al pulsar una de sus entradas (./#features está en el ⌄). */
+  function desplegables() {
+    document.querySelectorAll('[popover]').forEach(function (p) {
+      cerrarAlPulsarEnlace(p, function () { if (p.hidePopover) p.hidePopover(); });
+    });
+  }
+
+  /* Índice lateral de la guía (ficha 30): la sección activa es la última cuyo título ha pasado bajo la
+     barra; el script marca el enlace (aria-current) y pone --fila en el <nav> para que el CSS deslice la
+     marca. «Navegación rápida» (ficha 32): se cierra al elegir una entrada. */
+  function indice() {
+    document.querySelectorAll('[data-indice]').forEach(function (nav) {
+      var enlaces = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+      var secciones = enlaces.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+      var pendiente = false;
+      function marcar() {
+        pendiente = false;
+        var activa = 0;
+        secciones.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 120) activa = i; });
+        enlaces.forEach(function (a, i) {
+          if (i === activa) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+        });
+        nav.style.setProperty('--fila', String(activa));
+      }
+      var io = new IntersectionObserver(function () {
+        if (!pendiente) { pendiente = true; requestAnimationFrame(marcar); }
+      }, { rootMargin: '-96px 0px -40% 0px' });
+      secciones.forEach(function (s) { if (s) io.observe(s); });
+      marcar();
+    });
+    document.querySelectorAll('details[data-navegacion]').forEach(function (d) {
+      cerrarAlPulsarEnlace(d, function () { d.open = false; });
+    });
+  }
+
+  /* Visor de capturas (ficha 33): un <dialog data-visor-dialogo> por página; cada [data-visor] abre en él una
+     copia de su imagen, creciendo desde su tamaño en el texto. Se cierra con un clic en cualquier sitio o
+     Esc, y la página no se desplaza mientras está abierto. */
+  function visor() {
+    var dialogo = document.querySelector('dialog[data-visor-dialogo]');
+    if (!dialogo) return;
+    var origen = null;
+    document.querySelectorAll('[data-visor]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var img = b.querySelector('img');
+        if (!img) return;
+        origen = b;
+        var fuente = img.closest('picture') || img;
+        dialogo.replaceChildren(fuente.cloneNode(true));
+        document.documentElement.style.overflow = 'hidden';
+        dialogo.showModal();
+        var copia = dialogo.querySelector('img');
+        if (copia && !REDUCIR.matches) {
+          var escala = img.getBoundingClientRect().width / Math.max(1, copia.getBoundingClientRect().width);
+          dialogo.style.setProperty('--escala-entrada', String(Math.min(1, escala)));
+        }
+      });
+    });
+    dialogo.addEventListener('click', function () { dialogo.close(); });
+    dialogo.addEventListener('close', function () {
+      document.documentElement.style.overflow = '';
+      if (origen) origen.focus();
+    });
+  }
+
+  /* Formularios (fichas 34-38, R13): validación al enviar con mensajes propios, un error se quita en cuanto
+     su campo queda bien, y data-estado en el <form>. El envío lo hace la página: escucha
+     `formulario:valido` (cancelable), pone data-estado="enviando" al empezar y "error" o "gracias" al acabar.
+     Con "gracias", el formulario se quita al terminar su fundido y la vista va al mensaje (data-gracias). */
+  function formularios() {
+    document.querySelectorAll('form[data-formulario]').forEach(function (f) {
+      f.setAttribute('novalidate', '');
+      var campos = function () {
+        return Array.prototype.slice.call(f.querySelectorAll('input, select, textarea')).filter(function (c) { return c.willValidate; });
+      };
+      function error(c, mostrar) {
+        var p = document.getElementById(c.getAttribute('aria-describedby') || '');
+        if (mostrar) {
+          c.setAttribute('aria-invalid', 'true');
+          if (p) { p.textContent = c.getAttribute('data-error') || c.validationMessage; p.hidden = false; }
+        } else {
+          c.removeAttribute('aria-invalid');
+          if (p) { p.hidden = true; p.textContent = ''; }
+        }
+      }
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (f.getAttribute('data-estado') === 'enviando') return;
+        var malos = campos().filter(function (c) { return !c.checkValidity(); });
+        campos().forEach(function (c) { error(c, malos.indexOf(c) !== -1); });
+        if (malos.length) {
+          f.setAttribute('data-estado', 'faltan');
+          malos[0].focus();
+          return;
+        }
+        f.removeAttribute('data-estado');
+        f.dispatchEvent(new CustomEvent('formulario:valido', { cancelable: true, bubbles: true, detail: { datos: new FormData(f) } }));
+      });
+      f.addEventListener('input', function (e) {
+        var c = e.target;
+        if (c.getAttribute('aria-invalid') === 'true' && c.checkValidity()) error(c, false);
+        if (f.getAttribute('data-estado') === 'faltan' && !f.querySelector('[aria-invalid="true"]')) f.removeAttribute('data-estado');
+      });
+      new MutationObserver(function () {
+        if (f.getAttribute('data-estado') !== 'gracias') return;
+        var gracias = document.getElementById(f.getAttribute('data-gracias') || '');
+        var terminar = function () {
+          f.hidden = true;
+          if (!gracias) return;
+          gracias.hidden = false;
+          gracias.setAttribute('tabindex', '-1');
+          gracias.focus({ preventScroll: true });
+          gracias.scrollIntoView({ block: 'center', behavior: REDUCIR.matches ? 'auto' : 'smooth' });
+        };
+        var animaciones = f.getAnimations ? f.getAnimations() : [];
+        if (REDUCIR.matches || !animaciones.length) terminar();
+        else Promise.all(animaciones.map(function (a) { return a.finished; })).then(terminar, terminar);
+      }).observe(f, { attributes: true, attributeFilter: ['data-estado'] });
+    });
+  }
+
+  function iniciar() { dialogos(); desplegables(); indice(); visor(); formularios(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+  else iniciar();
 })();
