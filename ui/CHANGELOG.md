@@ -9,6 +9,21 @@ Versiones con [SemVer](https://semver.org/lang/es/), etiquetadas `ui-vX.Y.Z` en 
 
 Cada sitio fija la versión en su `package.json` (la URL del `.tgz` del release) y la sube cuando quiere.
 
+## 1.1.0 (sin publicar)
+
+Para que un sitio use el build sin cambiar de aspecto y migre al sistema página a página (spec 122). Nada de lo
+que ya se usa cambia: la galería y los ejemplos salen byte a byte igual que con la 1.0.0.
+
+- `construirSitio({ documento })`: función del sitio que arma el HTML completo de sus páginas. Recibe lo mismo
+  que el `documento` del paquete más `ctx` y `mod` (el módulo de la página); la página escribe sus scripts.
+  Una página con `export const sistema = true` usa el del paquete.
+- Los recursos del sistema (`assets/ui/`) solo se escriben si alguna página usa el `documento` del paquete.
+- `construirSitio({ comunes })` y `export const comunes` en la página: rutas cuyo último commit también cuenta
+  para el `lastmod` del sitemap (las del sitio, para todas; las de la página, solo para ella).
+- `lastmod` de una página sin commit (o sin git): la fecha de hoy en UTC. Antes la entrada salía sin `lastmod`.
+- `vigilar(raiz, script, { ignorar })`: `(rutaRelativa) => boolean`, llamada en cada cambio del sitio; lo
+  ignorado no relanza el build (lo que el propio build publica fuera de `dist/`).
+
 ## 1.0.0 (sin publicar)
 
 Primera versión (spec 121): tokens medidos contra apple.com, piezas de la portada aprobada de Gmail y de las

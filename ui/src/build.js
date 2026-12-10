@@ -41,6 +41,7 @@ function listar(dir, ext, base = dir) {
 
 // Fecha del último commit que tocó alguno de los ficheros (como generate-sitemap.js); sin git, nada.
 function ultimaFecha(raiz, ficheros) {
+  if (!ficheros.length) return null;
   try {
     const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...ficheros], { cwd: raiz, stdio: ['ignore', 'pipe', 'ignore'] });
     return out.toString().trim() || null;
@@ -83,17 +84,31 @@ function paginasDeContenido(raiz, rutasConJs, plantillas) {
   }));
 }
 
+// lastmod de una página (1.1.0): el commit más reciente entre la página y sus comunes (los del sitio y los
+// suyos); si la página aún no tiene commit (o no hay git), la fecha de hoy en UTC.
+function lastmodDe(raiz, ficheros, comunes) {
+  const propia = ultimaFecha(raiz, ficheros);
+  if (!propia) return new Date().toISOString().slice(0, 10);
+  const deComunes = ultimaFecha(raiz, comunes);
+  return deComunes && deComunes > propia ? deComunes : propia;
+}
+
 /**
  * construirSitio({ raiz, salida = 'dist', baseUrl, idiomas, idiomaPorDefecto = 'en', css, scripts, cabecera,
- *                  variables, plantillas, avisar })
+ *                  variables, plantillas, documento, comunes, avisar })
  * Páginas: <raiz>/paginas/**\/*.js con export ruta, meta(t, ctx), cuerpo(ctx) y opcionales plantilla,
- * idiomas, indexar, scripts, precios, prioridad, frecuencia.
+ * idiomas, indexar, scripts, precios, prioridad, frecuencia, sistema, comunes.
+ *
+ * documento (1.1.0): función del sitio que arma el HTML completo de sus páginas; recibe lo mismo que el
+ * documento del paquete más ctx y mod. Una página con `export const sistema = true` usa el del paquete. Los
+ * recursos del sistema (assets/ui/) solo se escriben si alguna página usa el documento del paquete.
+ * comunes (1.1.0): rutas cuyo último commit también cuenta para el lastmod de cada página.
  */
 export async function construirSitio(config) {
   const t0 = performance.now();
   const {
     raiz, baseUrl, idiomas, idiomaPorDefecto = 'en', salida = 'dist', css = [], scripts = [], cabecera = '',
-    variables = {}, plantillas = {}, avisar = console.warn,
+    variables = {}, plantillas = {}, avisar = console.warn, documento: documentoDelSitio = null, comunes = [],
   } = config;
   if (!idiomas?.includes(idiomaPorDefecto)) throw new Error(`[build] idiomas no incluye el idioma por defecto «${idiomaPorDefecto}»`);
 
@@ -104,31 +119,43 @@ export async function construirSitio(config) {
     throw new Error(`[build] La salida «${salida}» es la raíz del sitio o la contiene: elige otra carpeta (p. ej. dist)`);
   }
   rmSync(dist, { recursive: true, force: true });
-  mkdirSync(join(dist, 'assets', 'ui'), { recursive: true });
+  mkdirSync(dist, { recursive: true });
 
   const url = new URL(baseUrl);
   const camino = url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`;
   const origen = url.origin;
 
-  // Recursos del sistema, con huella, en assets/ui/.
-  const recursos = {};
-  const emitir = (clave, nombre, contenido) => {
-    const h = `${basename(nombre, extname(nombre))}.${huella(contenido)}${extname(nombre)}`;
-    writeFileSync(join(dist, 'assets', 'ui', h), contenido);
-    recursos[clave] = `${camino}assets/ui/${h}`;
-  };
-  const fuentes = {};
-  for (const f of ['inter-latin.woff2', 'inter-latin-ext.woff2']) {
-    emitir(f, f, readFileSync(join(UI, 'fuentes', f)));
-    fuentes[f] = recursos[f];
+  // Páginas: las de paginas/ y las de lectura que solo tienen contenido/.
+  const conJs = [];
+  for (const f of listar(join(dirRaiz, 'paginas'), '.js').sort()) {
+    const fichero = join(dirRaiz, 'paginas', f);
+    conJs.push({ fichero, mod: await import(`${pathToFileURL(fichero).href}?v=${Date.now()}`) });
   }
-  // Las rutas de las fuentes dentro del CSS se resuelven aquí: el CSS va con huella y en otra carpeta.
-  const cssTexto = [...cssDelSistema(), ...css.map((f) => join(dirRaiz, f))]
-    .map((f) => readFileSync(f, 'utf8')).join('\n')
-    .replace(/url\((['"]?)\.\.\/fuentes\/([\w.-]+)\1\)/g, (m, q, f) => (fuentes[f] ? `url('${fuentes[f]}')` : m));
-  emitir('css', 'sitio.css', minCss(cssTexto));
-  emitir('movimiento', 'movimiento.js', readFileSync(join(UI, 'js', 'movimiento.js')));
-  emitir('interaccion', 'interaccion.js', readFileSync(join(UI, 'js', 'interaccion.js')));
+  const paginas = [...conJs, ...paginasDeContenido(dirRaiz, new Set(conJs.map((p) => p.mod.ruta)), plantillas)];
+  const usaSistema = (mod) => !documentoDelSitio || mod.sistema === true;
+
+  // Recursos del sistema, con huella, en assets/ui/: solo si alguna página usa el documento del paquete.
+  const recursos = {};
+  const fuentes = {};
+  if (paginas.some(({ mod }) => usaSistema(mod))) {
+    mkdirSync(join(dist, 'assets', 'ui'), { recursive: true });
+    const emitir = (clave, nombre, contenido) => {
+      const h = `${basename(nombre, extname(nombre))}.${huella(contenido)}${extname(nombre)}`;
+      writeFileSync(join(dist, 'assets', 'ui', h), contenido);
+      recursos[clave] = `${camino}assets/ui/${h}`;
+    };
+    for (const f of ['inter-latin.woff2', 'inter-latin-ext.woff2']) {
+      emitir(f, f, readFileSync(join(UI, 'fuentes', f)));
+      fuentes[f] = recursos[f];
+    }
+    // Las rutas de las fuentes dentro del CSS se resuelven aquí: el CSS va con huella y en otra carpeta.
+    const cssTexto = [...cssDelSistema(), ...css.map((f) => join(dirRaiz, f))]
+      .map((f) => readFileSync(f, 'utf8')).join('\n')
+      .replace(/url\((['"]?)\.\.\/fuentes\/([\w.-]+)\1\)/g, (m, q, f) => (fuentes[f] ? `url('${fuentes[f]}')` : m));
+    emitir('css', 'sitio.css', minCss(cssTexto));
+    emitir('movimiento', 'movimiento.js', readFileSync(join(UI, 'js', 'movimiento.js')));
+    emitir('interaccion', 'interaccion.js', readFileSync(join(UI, 'js', 'interaccion.js')));
+  }
 
   // Scripts del sitio: a la raíz de la salida con su nombre de hoy y sin huella (offers-web.js resuelve
   // offers/v1.json desde su propia URL; social-proof.js calcula su prefijo ../).
@@ -141,14 +168,6 @@ export async function construirSitio(config) {
     origen: join(dirRaiz, 'imagenes'), salida: join(dist, 'img'), cache: join(dirRaiz, '.cache', 'img'), base: camino, avisar,
   });
   const dicc = Object.fromEntries(idiomas.map((l) => [l, cargarIdioma(join(dirRaiz, 'locales'), l)]));
-
-  // Páginas: las de paginas/ y las de lectura que solo tienen contenido/.
-  const conJs = [];
-  for (const f of listar(join(dirRaiz, 'paginas'), '.js').sort()) {
-    const fichero = join(dirRaiz, 'paginas', f);
-    conJs.push({ fichero, mod: await import(`${pathToFileURL(fichero).href}?v=${Date.now()}`) });
-  }
-  const paginas = [...conJs, ...paginasDeContenido(dirRaiz, new Set(conJs.map((p) => p.mod.ruta)), plantillas)];
 
   const enlace = (lang, ruta) => `${camino}${lang === idiomaPorDefecto ? '' : `${lang}/`}${ruta}`;
   const absoluta = (lang, ruta) => `${origen}${enlace(lang, deCarpeta(ruta))}`;
@@ -178,19 +197,26 @@ export async function construirSitio(config) {
       const cuerpo = String(mod.cuerpo(ctx));
       const out = join(dist, lang === idiomaPorDefecto ? '' : lang, ruta);
       mkdirSync(dirname(out), { recursive: true });
-      writeFileSync(out, String(documento({
+      const datos = {
         idioma: lang, pagina, meta, alternos, xDefault,
         canonical: absoluta(lang, ruta),
         indexar: mod.indexar !== false,
         cabecera, precios: !!mod.precios,
         recursos: { css: recursos.css, fuente: fuentes['inter-latin.woff2'], movimiento: recursos.movimiento, interaccion: recursos.interaccion },
-        scripts: (mod.scripts || []).map((s) => {
-          if (!scripts.includes(s)) throw new Error(`[build] ${ruta}: el script «${s}» no está en los scripts del sitio`);
-          return `${camino}${s}`;
-        }),
         interaccion: cuerpo.includes('data-interaccion'),
         cuerpo: raw(cuerpo),
-      })));
+      };
+      const html = usaSistema(mod)
+        ? documento({
+          ...datos,
+          scripts: (mod.scripts || []).map((s) => {
+            if (!scripts.includes(s)) throw new Error(`[build] ${ruta}: el script «${s}» no está en los scripts del sitio`);
+            return `${camino}${s}`;
+          }),
+        })
+        // Con el documento del sitio, la página declara y escribe sus scripts.
+        : documentoDelSitio({ ...datos, scripts: mod.scripts || [], ctx, mod });
+      writeFileSync(out, String(html));
     }
 
     if (mod.indexar !== false) {
@@ -198,7 +224,7 @@ export async function construirSitio(config) {
         .filter((f) => f && existsSync(f));
       entradasSitemap.push({
         alternos, xDefault, prioridad: mod.prioridad, frecuencia: mod.frecuencia,
-        lastmod: ficheros.length ? ultimaFecha(dirRaiz, ficheros) : null,
+        lastmod: lastmodDe(dirRaiz, ficheros, [...comunes, ...(mod.comunes || [])]),
       });
     }
   }
@@ -226,9 +252,10 @@ function sitemap(entradas) {
 /**
  * Modo de desarrollo (FR-018): vigila el sitio y el paquete y vuelve a lanzar el build del sitio en un
  * proceso nuevo (así las páginas se importan de nuevo sin trucos de caché). No sirve nada.
- * Devuelve una función para parar.
+ * ignorar (1.1.0): (rutaRelativa) => boolean, llamada en cada cambio del sitio: lo ignorado no relanza el
+ * build (p. ej. lo que el propio build publica fuera de dist/). Devuelve una función para parar.
  */
-export function vigilar(raiz, script, { alTerminar } = {}) {
+export function vigilar(raiz, script, { alTerminar, ignorar } = {}) {
   let cola = null;
   let enMarcha = false;
   let otra = false;
@@ -242,12 +269,13 @@ export function vigilar(raiz, script, { alTerminar } = {}) {
       if (otra) { otra = false; lanzar(); }
     });
   };
-  const alCambiar = (_, f) => {
+  const alCambiar = (delSitio) => (_, f) => {
     if (!f || /(^|[/\\])(dist|\.cache|node_modules|\.git)([/\\]|$)/.test(f)) return;
+    if (delSitio && ignorar?.(f.split(sep).join('/'))) return;
     clearTimeout(cola);
     cola = setTimeout(lanzar, 80);
   };
-  const vigilantes = [raiz, UI].map((dir) => watch(dir, { recursive: true }, alCambiar));
+  const vigilantes = [[raiz, true], [UI, false]].map(([dir, delSitio]) => watch(dir, { recursive: true }, alCambiar(delSitio)));
   console.log(`[dev] Vigilando ${relative(process.cwd(), raiz) || '.'} y @integrationnode/ui`);
   lanzar();
   return () => { clearTimeout(cola); vigilantes.forEach((w) => w.close()); };

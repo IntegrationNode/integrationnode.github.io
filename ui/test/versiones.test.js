@@ -30,17 +30,18 @@ const css = (sitio) => {
 test('una versión nueva solo llega al sitio que la adopta', { timeout: 120000 }, () => {
   const tmp = mkdtempSync(join(tmpdir(), 'ui-versiones-'));
   try {
-    // 1.0.0 tal cual
+    // la versión actual, tal cual
     const v1 = join(tmp, npm(['pack', '--pack-destination', tmp, '--silent'], UI));
-    // 1.1.0 con el gris de fondo cambiado (copia del paquete)
-    const copia = join(tmp, 'ui-1.1.0');
+    // la menor siguiente, con el gris de fondo cambiado (copia del paquete; otro nombre de .tgz)
+    const copia = join(tmp, 'ui-siguiente');
     cpSync(UI, copia, { recursive: true, filter: (f) => !/node_modules|[/\\](dist|\.cache)([/\\]|$)/.test(f) });
     const tokens = JSON.parse(readFileSync(join(copia, 'tokens', 'tokens.json'), 'utf8'));
     tokens.color['fondo-2'].$value = '#EEEEF0';
     writeFileSync(join(copia, 'tokens', 'tokens.json'), JSON.stringify(tokens, null, 2));
     execFileSync(process.execPath, [join(copia, 'scripts', 'tokens.js')]);
     const pkg = JSON.parse(readFileSync(join(copia, 'package.json'), 'utf8'));
-    pkg.version = '1.1.0';
+    const [mayor, menor] = pkg.version.split('.').map(Number);
+    pkg.version = `${mayor}.${menor + 1}.0`;
     writeFileSync(join(copia, 'package.json'), JSON.stringify(pkg, null, 2));
     const v2 = join(tmp, npm(['pack', '--pack-destination', tmp, '--silent'], copia));
 
@@ -57,8 +58,8 @@ test('una versión nueva solo llega al sitio que la adopta', { timeout: 120000 }
 
     instalar(v2, gmail);
     construir(hub); construir(gmail);
-    assert.match(css(gmail), /--color-fondo-2:#EEEEF0/, 'gmail adopta 1.1.0');
-    assert.equal(css(hub), hubAntes, 'el hub, en 1.0.0, queda idéntico');
+    assert.match(css(gmail), /--color-fondo-2:#EEEEF0/, 'gmail adopta la versión nueva');
+    assert.equal(css(hub), hubAntes, 'el hub, en la versión anterior, queda idéntico');
     assert.equal(css(gmail).replace('--color-fondo-2:#EEEEF0', '--color-fondo-2:#F5F5F7'), gmailAntes, 'en gmail no cambia nada más que ese valor');
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 });

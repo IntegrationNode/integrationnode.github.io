@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import http from 'node:http';
 import https from 'node:https';
 import net from 'node:net';
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { sitioTemporal, pagina, importar, UI } from './ayuda/sitio.js';
 
 const { construirSitio, vigilar } = await importar('src/build.js');
@@ -140,6 +142,112 @@ test('vigilar() reconstruye al cambiar un locale (FR-018)', async () => {
         },
       });
     });
+    assert.match(readFileSync(join(raiz, 'dist', 'es', 'index.html'), 'utf8'), /<title>Portada<\/title>/);
+  } finally { parar?.(); borrar(); }
+});
+
+// 1.1.0 (spec 122): documento del sitio, sitio mixto, comunes para el lastmod, vigilar con ignorar.
+const documentoPropio = `export default (o) => '<!DOCTYPE html><html lang="' + o.idioma + '"><head><title>' + o.meta.titulo
+  + '</title></head><body data-propio="' + o.mod.ruta + '" data-ctx="' + o.ctx.idioma + '" data-css="' + (o.recursos.css || '') + '">'
+  + o.cuerpo + (o.scripts || []).join(',') + '</body></html>';`;
+const conDocumento = async (raiz, extra = {}) => {
+  const { default: documento } = await import(pathToFileURL(join(raiz, 'documento.js')).href);
+  return config(raiz, { documento, ...extra });
+};
+
+test('un sitio con documento propio: sus páginas salen con su HTML y sin assets/ui/ (1.1.0)', async () => {
+  const { raiz, borrar } = sitioBase({ 'documento.js': documentoPropio });
+  try {
+    await construirSitio(await conDocumento(raiz));
+    const es = readFileSync(join(raiz, 'dist', 'es', 'pricing.html'), 'utf8');
+    assert.match(es, /^<!DOCTYPE html><html lang="es"><head><title>Inicio<\/title>/);
+    assert.match(es, /data-propio="pricing.html" data-ctx="es" data-css=""/);
+    assert.match(es, /<h1>Inicio<\/h1><\/main>regional-pricing.js<\/body>/, 'la página escribe sus scripts como los declara');
+    assert.ok(!existsSync(join(raiz, 'dist', 'assets', 'ui')), 'sin páginas del sistema no hay recursos del sistema');
+    assert.ok(existsSync(join(raiz, 'dist', 'sitemap.xml')));
+  } finally { borrar(); }
+});
+
+test('un sitio mixto: la página con sistema = true usa el documento del paquete (1.1.0)', async () => {
+  const { raiz, borrar } = sitioBase({
+    'documento.js': documentoPropio,
+    'paginas/blog/articulo.js': pagina({ ruta: 'blog/articulo.html', extra: 'export const sistema = true;' }),
+  });
+  try {
+    await construirSitio(await conDocumento(raiz));
+    const nueva = readFileSync(join(raiz, 'dist', 'blog', 'articulo.html'), 'utf8');
+    assert.match(nueva, /href="\/gmail-odoo\/assets\/ui\/sitio\.[0-9a-f]{8}\.css"/);
+    assert.doesNotMatch(nueva, /data-propio/);
+    assert.match(readFileSync(join(raiz, 'dist', 'index.html'), 'utf8'), /data-propio="index.html"/);
+    assert.ok(readdirSync(join(raiz, 'dist', 'assets', 'ui')).some((f) => /^sitio\.[0-9a-f]{8}\.css$/.test(f)));
+  } finally { borrar(); }
+});
+
+const git = (raiz, args, fecha) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], {
+  cwd: raiz, stdio: 'ignore', env: { ...process.env, GIT_COMMITTER_DATE: `${fecha}T12:00:00Z`, GIT_AUTHOR_DATE: `${fecha}T12:00:00Z` },
+});
+const lastmods = (raiz) => Object.fromEntries([...readFileSync(join(raiz, 'dist', 'sitemap.xml'), 'utf8')
+  .matchAll(/<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1].replace('https://integrationnode.com/gmail-odoo/', '/'), m[2]]));
+
+test('comunes del sitio y de la página mueven el lastmod; sin commit, la fecha de hoy (1.1.0)', async () => {
+  const { raiz, borrar } = sitioBase({
+    'sitio/cabecera.js': 'export const a = 1;',
+    'datos/resenas.json': '[]',
+    'paginas/index.js': pagina({ ruta: 'index.html', extra: "export const comunes = ['datos/resenas.json'];" }),
+  });
+  try {
+    git(raiz, ['init', '-q'], '2026-01-01');
+    git(raiz, ['add', 'paginas', 'locales', 'regional-pricing.js'], '2026-01-01');
+    git(raiz, ['commit', '-q', '-m', 'paginas'], '2026-01-01');
+    git(raiz, ['add', 'sitio'], '2026-03-01');
+    git(raiz, ['commit', '-q', '-m', 'sitio'], '2026-03-01');
+    git(raiz, ['add', 'datos'], '2026-05-01');
+    git(raiz, ['commit', '-q', '-m', 'datos'], '2026-05-01');
+    writeFileSync(join(raiz, 'paginas', 'nueva.js'), pagina({ ruta: 'nueva.html' }));
+
+    await construirSitio(config(raiz, { comunes: ['sitio/'] }));
+    const lm = lastmods(raiz);
+    assert.equal(lm['/'], '2026-05-01', 'los comunes de la página cuentan para ella');
+    assert.equal(lm['/es/'], '2026-05-01');
+    assert.equal(lm['/pricing.html'], '2026-03-01', 'los comunes del sitio cuentan para todas');
+    assert.equal(lm['/blog/articulo.html'], '2026-03-01');
+    assert.equal(lm['/nueva.html'], new Date().toISOString().slice(0, 10), 'una página sin commit lleva la fecha de hoy');
+
+    await construirSitio(config(raiz));
+    assert.equal(lastmods(raiz)['/pricing.html'], '2026-01-01', 'sin comunes, la fecha de la página');
+  } finally { borrar(); }
+});
+
+test('vigilar() con ignorar: lo ignorado no relanza el build y lo demás sí (1.1.0)', async () => {
+  const { raiz, borrar } = sitioBase();
+  const script = join(raiz, 'build.js');
+  writeFileSync(script, `import { construirSitio } from ${JSON.stringify(new URL('../src/build.js', import.meta.url).href)};
+    await construirSitio({ raiz: ${JSON.stringify(raiz)}, baseUrl: 'https://integrationnode.com/gmail-odoo/', idiomas: ['en','es','de'], scripts: ['regional-pricing.js'], avisar: () => {} });`);
+  let builds = 0;
+  const vistas = [];
+  let parar;
+  try {
+    await new Promise((resolver, rechazar) => {
+      const limite = setTimeout(() => rechazar(new Error(`no terminó (builds: ${builds})`)), 20000);
+      parar = vigilar(raiz, script, {
+        ignorar: (f) => { vistas.push(f); return f === 'publicado.html' || f === 'es' || f.startsWith('es/'); },
+        alTerminar: (codigo) => {
+          builds++;
+          if (codigo !== 0) { clearTimeout(limite); rechazar(new Error(`build con código ${codigo}`)); return; }
+          if (builds === 1) {
+            mkdirSync(join(raiz, 'es'), { recursive: true });
+            writeFileSync(join(raiz, 'publicado.html'), 'x');
+            writeFileSync(join(raiz, 'es', 'index.html'), 'x');
+            setTimeout(() => {
+              if (builds !== 1) { clearTimeout(limite); rechazar(new Error('lo ignorado relanzó el build')); return; }
+              writeFileSync(join(raiz, 'locales', 'es.json'), JSON.stringify(locale('Portada')));
+            }, 800);
+          }
+          if (builds === 2) { clearTimeout(limite); resolver(); }
+        },
+      });
+    });
+    assert.ok(vistas.includes('publicado.html'), 'ignorar recibe la ruta relativa');
     assert.match(readFileSync(join(raiz, 'dist', 'es', 'index.html'), 'utf8'), /<title>Portada<\/title>/);
   } finally { parar?.(); borrar(); }
 });

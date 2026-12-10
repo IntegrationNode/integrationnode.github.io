@@ -1,6 +1,6 @@
 {
   "name": "@integrationnode/ui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Sistema de diseño de la web de IntegrationNode: tokens, piezas, movimiento y build de los sitios",
   "type": "module",
   "license": "UNLICENSED",
