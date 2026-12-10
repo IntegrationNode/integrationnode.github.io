@@ -1,0 +1,75 @@
+/* Movimiento (FR-011, R7). Estado por defecto = visible (FR-012). Dos caminos con los mismos valores:
+   1) disparadores de CSS ligados al desplazamiento, dentro de @supports (Chrome 145+): solo las fichas que
+      dependen del desplazamiento (1-6, 15);
+   2) respaldo: js/movimiento.js pone .mv-io en <html> y .mv-dentro / .mv-visible con IntersectionObserver.
+   Las fichas de estado (7-13, 16, 30-38: abrir, pulsar, enviar) van en el CSS de su pieza, para todos.
+   Clases por función; el número de ficha, en el comentario. */
+
+/* Ficha 3: la barra flotante es una copia de la barra de producto y solo aparece al bajar. */
+.mv-barra { visibility: hidden; }
+
+@keyframes mv-barra { from { opacity: 0; translate: 0 -12px; visibility: hidden; } to { opacity: 1; translate: 0 0; visibility: visible; } }
+@keyframes mv-barra-r { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+@keyframes mv-panel { from { translate: 240px 0; } }
+@keyframes mv-panel-movil { from { translate: 0 140px; opacity: 0; } }
+@keyframes mv-funde { from { opacity: 0; } }
+@keyframes mv-t { from { opacity: 0; translate: 0 16px; } }
+@keyframes mv-b { from { opacity: 0; translate: 0 32px; } }
+@keyframes mv-c { from { opacity: 0; translate: 24px 0; } }
+
+/* 1) Disparadores de CSS */
+@supports (animation-trigger: --t play-forwards) and (timeline-trigger: --t view()) {
+  /* Ficha 3: la referencia es el final del hero (data-umbral-barra), la misma que observa el respaldo. */
+  :root { trigger-scope: --barra; }
+  [data-umbral-barra] { timeline-trigger: --barra view() exit 100% exit 100%; }
+  .mv-escenario { timeline-trigger: --escenario view() entry 25% exit 100%; }
+  .mv-barra { visibility: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mv-barra { animation: mv-barra var(--movimiento-duracion-320) var(--movimiento-curva-ease) both; animation-trigger: --barra play-backwards play-forwards; }
+    /* Fichas 1 y 2: el panel llega a su sitio. */
+    .mv-panel { animation: mv-panel var(--movimiento-duracion-900) var(--movimiento-curva-llegada) var(--movimiento-duracion-250) both; animation-trigger: --escenario play-once; }
+    /* Fichas 4, 5, 6 y 15: textos, bloques y capturas que entran al llegar. */
+    .mv-t, .mv-b, .mv-c { timeline-trigger: --e view() entry 20% exit 100%; }
+    .mv-t { animation: mv-t var(--movimiento-duracion-600) var(--movimiento-curva-suave) both; animation-trigger: --e play-once; }
+    .mv-b { animation: mv-b var(--movimiento-duracion-700) var(--movimiento-curva-suave) both; animation-trigger: --e play-once; }
+    .mv-c { animation: mv-c var(--movimiento-duracion-800) var(--movimiento-curva-llegada) var(--movimiento-duracion-160) both; animation-trigger: --e play-once; }
+    .mv-d1 { animation-delay: var(--movimiento-duracion-80); }
+    .mv-d2 { animation-delay: var(--movimiento-duracion-160); }
+    .mv-d3 { animation-delay: var(--movimiento-duracion-240); }
+    @media (max-width: 760px) {
+      .mv-panel-movil { animation: mv-panel-movil var(--movimiento-duracion-900) var(--movimiento-curva-llegada) var(--movimiento-duracion-250) both; animation-trigger: --escenario play-once; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mv-barra { animation: mv-barra-r var(--movimiento-duracion-200) var(--movimiento-curva-lineal) both; animation-trigger: --barra play-backwards play-forwards; }
+    .mv-panel { animation: mv-funde var(--movimiento-duracion-400) var(--movimiento-curva-lineal) var(--movimiento-duracion-250) both; animation-trigger: --escenario play-once; }
+    @media (max-width: 760px) {
+      .mv-panel-movil { animation: mv-funde var(--movimiento-duracion-400) var(--movimiento-curva-lineal) var(--movimiento-duracion-250) both; animation-trigger: --escenario play-once; }
+    }
+  }
+}
+
+/* 2) Respaldo con IntersectionObserver (solo si js/movimiento.js ha puesto .mv-io). */
+@media (prefers-reduced-motion: no-preference) {
+  .mv-io :is(.mv-t, .mv-b, .mv-c):not(.mv-dentro) { opacity: 0; }
+  .mv-io .mv-t.mv-dentro { animation: mv-t var(--movimiento-duracion-600) var(--movimiento-curva-suave) both; }
+  .mv-io .mv-b.mv-dentro { animation: mv-b var(--movimiento-duracion-700) var(--movimiento-curva-suave) both; }
+  .mv-io .mv-c.mv-dentro { animation: mv-c var(--movimiento-duracion-800) var(--movimiento-curva-llegada) var(--movimiento-duracion-160) both; }
+  .mv-io .mv-d1.mv-dentro { animation-delay: var(--movimiento-duracion-80); }
+  .mv-io .mv-d2.mv-dentro { animation-delay: var(--movimiento-duracion-160); }
+  .mv-io .mv-d3.mv-dentro { animation-delay: var(--movimiento-duracion-240); }
+  .mv-io .mv-escenario:not(.mv-dentro) .mv-panel { translate: 240px 0; }
+  .mv-io .mv-dentro .mv-panel { animation: mv-panel var(--movimiento-duracion-900) var(--movimiento-curva-llegada) var(--movimiento-duracion-250) both; }
+  .mv-io .mv-barra { opacity: 0; translate: 0 -12px; transition: opacity var(--movimiento-duracion-240) var(--movimiento-curva-ease), translate var(--movimiento-duracion-240) var(--movimiento-curva-ease), visibility 0s var(--movimiento-duracion-240); }
+  .mv-io .mv-barra.mv-visible { visibility: visible; opacity: 1; translate: none; transition: opacity var(--movimiento-duracion-320) var(--movimiento-curva-ease), translate var(--movimiento-duracion-320) var(--movimiento-curva-ease), visibility 0s; }
+  @media (max-width: 760px) {
+    .mv-io .mv-escenario:not(.mv-dentro) .mv-panel-movil { opacity: 0; }
+    .mv-io .mv-dentro .mv-panel-movil { animation: mv-panel-movil var(--movimiento-duracion-900) var(--movimiento-curva-llegada) var(--movimiento-duracion-250) both; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mv-io .mv-escenario:not(.mv-dentro) :is(.mv-panel, .mv-panel-movil) { opacity: 0; }
+  .mv-io .mv-dentro :is(.mv-panel, .mv-panel-movil) { animation: mv-funde var(--movimiento-duracion-400) var(--movimiento-curva-lineal) var(--movimiento-duracion-250) both; }
+  .mv-io .mv-barra { opacity: 0; transition: opacity var(--movimiento-duracion-200) var(--movimiento-curva-lineal), visibility 0s var(--movimiento-duracion-200); }
+  .mv-io .mv-barra.mv-visible { visibility: visible; opacity: 1; transition: opacity var(--movimiento-duracion-200) var(--movimiento-curva-lineal); }
+}

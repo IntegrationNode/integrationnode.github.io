@@ -1,0 +1,57 @@
+/* Base: fuente autoalojada (R6), documento, enlaces, foco, selección y utilidades. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fuentes/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fuentes/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Respaldo con las métricas de Inter, para que el cambio de fuente no mueva la maquetación. */
+@font-face {
+  font-family: 'Inter respaldo';
+  src: local('Arial');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+}
+:root { interpolate-size: allow-keywords; }
+html { scroll-padding-top: calc(var(--alto-barra-producto) + var(--espacio-12)); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  font-family: Inter, 'Inter respaldo', var(--tipo-familia);
+  font-optical-sizing: auto;
+  font-size: var(--tipo-tamano-17);
+  line-height: var(--tipo-interlineado-cuerpo);
+  letter-spacing: var(--tipo-espaciado-cuerpo);
+  color: var(--color-tinta);
+  background: var(--color-fondo);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a {
+  color: var(--color-acento);
+  text-underline-offset: 4px;
+  transition: color var(--movimiento-duracion-320) var(--movimiento-curva-apple);
+}
+::selection { background: var(--color-seleccion); color: var(--color-tinta); }
+:focus-visible { outline: 3px solid var(--color-acento); outline-offset: 3px; border-radius: var(--radio-fila); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.solo-movil { display: none !important; }
+@media (max-width: 760px) {
+  .solo-escritorio { display: none !important; }
+  .solo-movil { display: revert !important; }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@integrationnode/ui",
+  "version": "1.0.0",
+  "description": "Sistema de diseño de la web de IntegrationNode: tokens, piezas, movimiento y build de los sitios",
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": {
+    "./html": "./src/html.js",
+    "./build": "./src/build.js",
+    "./piezas": "./src/piezas/index.js",
+    "./imagen": "./src/imagen.js",
+    "./sitios": "./src/sitios.js",
+    "./tokens.json": "./tokens/tokens.json",
+    "./css/*": "./css/*",
+    "./js/*": "./js/*",
+    "./fuentes/*": "./fuentes/*"
+  },
+  "files": ["src", "css", "js", "fuentes", "tokens", "DESIGN.md", "CHANGELOG.md", "LICENSE-inter.txt"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "tokens": "node scripts/tokens.js",
+    "galeria": "node galeria/build.js",
+    "ejemplos": "node ejemplos/construir.js"
+  },
+  "dependencies": { "sharp": "^0.35.6" }
+}
