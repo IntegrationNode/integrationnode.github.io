@@ -43,7 +43,7 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   14 px, márgenes de 16 y puntos suspensivos si aun así no cabe), los segmentos de `.lineas` que no caben se parten
   dentro de su caja, la tarjeta de precio y la de tramos con menos relleno y cifras más pequeñas por debajo de 360, las
   tarjetas de comparación sin ancho mínimo, y en la prosa los correos y las palabras largas se parten (guiones en los
-  títulos por debajo de 480 px). Nada cambia a 390 px ni más.
+  títulos y la lista por debajo de 360 px). Nada cambia a 390 px ni más.
 - Títulos sin saltos de nivel: con `precios({ h1 })` el nombre de cada plan es un <h2> (antes <h3>: de h1 a h3); las
   fichas de la prosa aceptan <h3>. Un script que busque `h3` en la tarjeta del plan debe aceptar también `h2`.
 - El índice de la guía marca la sección al desplazarse (antes, con IntersectionObserver, se quedaba en una anterior

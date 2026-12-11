@@ -193,8 +193,8 @@
   .prosa--guia h3 { font-size: var(--tipo-tamano-21); line-height: 1.19; }
 }
 
-/* Móvil estrecho (1.2.0): las palabras largas de los títulos («Datenschutzrichtlinie», «Abonnementverwaltung») se
+/* Por debajo del ancho dibujado (390 px, 1.2.0): las palabras largas de los títulos («Datenschutzrichtlinie», «Abonnementverwaltung») se
    parten con guion en lugar de desbordar a 320 px; el idioma de la página (lang) decide dónde. */
-@media (max-width: 480px) {
+@media (max-width: 359px) {
   .lectura-articulo__titulo, .lectura__h1, .prosa h2, .prosa h3, .prosa li { hyphens: auto; -webkit-hyphens: auto; }
 }
