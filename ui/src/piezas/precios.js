@@ -65,8 +65,8 @@ ${etiquetaOferta(estado?.oferta)}
 </div>`;
 
   return html`<section class="${cls('seccion seccion--gris planes', `planes--${pagina}`)}"${o.id ? html` id="${o.id}"` : ''}><div class="contenedor contenedor--precios">
-${o.h1 ? html`<h1 class="titulo-pagina mv-t">${o.titulo}</h1>` : html`<h2 class="titulo-seccion titulo-seccion--centro mv-t">${o.titulo}</h2>`}
-${o.subtitulo ? html`<p class="subtitulo-seccion mv-t">${o.subtitulo}</p>` : ''}
+${o.h1 ? html`<h1 class="titulo-pagina">${o.titulo}</h1>` : html`<h2 class="titulo-seccion titulo-seccion--centro mv-t">${o.titulo}</h2>`}
+${o.subtitulo ? html`<p class="${cls('subtitulo-seccion', !o.h1 && 'mv-t')}">${o.subtitulo}</p>` : ''}
 ${enPrecios ? html`<div class="periodo-caja mv-t mv-d1"><fieldset class="periodo"><legend class="sr-only">${o.selector.leyenda}</legend>
 <input type="radio" name="periodo" id="p-m" checked><label for="p-m">${o.selector.mensual}</label>
 <input type="radio" name="periodo" id="p-a"><label for="p-a">${o.selector.anual}</label>
