@@ -18,6 +18,12 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   (idioma, página, meta, canonical…) más `ctx` y `mod`: lo propio de cada página en el `<head>` (medición, favicon,
   verificación, preloads). Una cadena sigue valiendo para todas.
 - `meta.robots`: si viene, es la única etiqueta `robots` de la página, en lugar del `noindex` de `indexar: false`.
+- `precios`: en la vista Anual de Precios, los huecos de la oferta del primer año en grande (`data-oferta="cifra"`,
+  `"importe"` y `"ahorro"`, este con `data-plantilla`), fuera de `[data-price]`/`[data-save]`. Los rellena
+  `offers-web.js` del sitio y el CSS solo los enseña con `data-oferta-activa` en la tarjeta (tarjeta B de «Estados del
+  precio»). Estilo de los enlaces que el script pone en la etiqueta de la oferta (`.offer-tag .enlace`).
+- `franjaTeam({ anual, ahorro })`: la franja de Team con sus vistas Mensual y Anual (importe anual por asiento y su
+  tachado) y la insignia del descuento por país, como las tarjetas.
 
 ## 1.1.0 (sin publicar)
 

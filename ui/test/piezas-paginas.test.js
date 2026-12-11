@@ -41,6 +41,18 @@ test('tablaPrecios: tabla real con cabeceras, «incluido» con nombre y el preci
   assert.match(h, /href="team.html"/);
 });
 
+test('franjaTeam con anual: dos vistas con su tachado y la insignia del país del mensual (1.2.0)', () => {
+  const h = String(franjaTeam({
+    nombre: 'Team', texto: 't', precio: { importe: '$19', per: '/asiento/mes', anterior: 'Precio anterior' }, accion: enl('Ver el plan', 'team.html'),
+    anual: { importe: '$182,40', lista: '$182,40', per: '/año', nota: 'Anual, por asiento.' }, ahorro: 'Ahorra {pct}%',
+  }));
+  assert.match(h, /<div class="relevo"><div class="relevo__mensual">/);
+  assert.match(h, /relevo__anual[\s\S]*data-anchor="t1a">182,40<[\s\S]*data-price="t1a" data-price-format="large">182,40</);
+  assert.equal((h.match(/data-save="monthly" hidden>Ahorra \{pct\}%</g) || []).length, 2);
+  assert.match(h, /<p class="franja-team__nota">Anual, por asiento.<\/p>/);
+  assert.doesNotMatch(String(franjaTeam({ nombre: 'Team', texto: 't', precio: { importe: '$19', per: '/m', anterior: 'x' }, accion: enl('Ver') })), /relevo|save-badge/);
+});
+
 test('franjaTeam: importe y ancla de Team para regional-pricing.js; el botón de compra lleva [data-team-checkout]', () => {
   const h = String(franjaTeam({
     nombre: 'Team', texto: MALO, precio: { importe: '$19', per: '/asiento/mes', anterior: 'Precio anterior' }, nota: 'Desde 3 asientos.',

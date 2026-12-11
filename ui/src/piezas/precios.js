@@ -15,8 +15,11 @@ export function dinero(s) {
 
 const ahorro = (texto, pct) => texto.replace('{pct}', pct);
 
-function cifra({ d, clave, ancla, anclaNum, anclaVisible, per, grande = true, anterior }) {
-  return html`<div class="cifra-fila"><s class="price-anchor"${anclaVisible ? '' : raw(' hidden')}><span class="sr-only">${anterior}</span><span class="anchor-currency">${d.pre}</span><span data-plan="plus" data-anchor="${ancla}">${anclaNum}</span>${d.post}</s><span class="cifra">${d.pre}<span${raw(clave === 'monthly' ? ' class="amount"' : '')} data-plan="plus" data-price="${clave}" data-price-format="${grande ? 'large' : 'text'}">${d.num}</span>${d.post}<span class="period"> ${per}</span></span></div>`;
+function cifra({ d, clave, ancla, anclaNum, anclaVisible, per, grande = true, anterior, oferta = false }) {
+  // La oferta del primer año en grande (tarjeta B, 1.2.0): un hueco que rellena offers-web.js y que el CSS solo
+  // enseña con data-oferta-activa en la tarjeta. Fuera de [data-price]: regional-pricing.js no lo toca.
+  const hueco = oferta ? html`<span class="cifra" data-oferta="cifra">${d.pre}<span data-oferta="importe"></span>${d.post}<span class="period"> ${per}</span></span>` : '';
+  return html`<div class="cifra-fila"><s class="price-anchor"${anclaVisible ? '' : raw(' hidden')}><span class="sr-only">${anterior}</span><span class="anchor-currency">${d.pre}</span><span data-plan="plus" data-anchor="${ancla}">${anclaNum}</span>${d.post}</s><span class="cifra">${d.pre}<span${raw(clave === 'monthly' ? ' class="amount"' : '')} data-plan="plus" data-price="${clave}" data-price-format="${grande ? 'large' : 'text'}">${d.num}</span>${d.post}<span class="period"> ${per}</span></span>${hueco}</div>`;
 }
 
 const lista = (items, despues = '') => html`<div><ul class="plan__lista">${items.map((i) => html`<li>${ICON.check}<span>${i}</span></li>`)}</ul>${despues}</div>`;
@@ -53,8 +56,8 @@ ${etiquetaOferta(estado?.oferta)}
 
   const anualConAhorro = !!estado?.pctAnual;
   const anual = html`<div class="price-annual-option">
-${cifra({ d: da, clave: 'annual', ancla: 'annualList', anclaNum: plus.anclaAnual, anclaVisible: true, per: plus.perAnual, anterior: plus.anterior })}
-<p class="plan__nota plan__nota--ahorro"><span class="save-badge" data-save-fallback${anualConAhorro ? raw(' hidden') : ''}>${plus.ahorroAnual}</span><span class="save-badge" data-plan="plus" data-save="annual"${anualConAhorro ? '' : raw(' hidden')}>${anualConAhorro ? ahorro(plus.ahorro, estado.pctAnual) : plus.ahorro}</span></p>
+${cifra({ d: da, clave: 'annual', ancla: 'annualList', anclaNum: plus.anclaAnual, anclaVisible: true, per: plus.perAnual, anterior: plus.anterior, oferta: true })}
+<p class="plan__nota plan__nota--ahorro"><span class="save-badge" data-save-fallback${anualConAhorro ? raw(' hidden') : ''}>${plus.ahorroAnual}</span><span class="save-badge" data-plan="plus" data-save="annual"${anualConAhorro ? '' : raw(' hidden')}>${anualConAhorro ? ahorro(plus.ahorro, estado.pctAnual) : plus.ahorro}</span><span class="save-badge" data-oferta="ahorro" data-plantilla="${plus.ahorro}"></span></p>
 <p class="plan__nota">${plus.impuestos}</p>
 ${etiquetaOferta(estado?.oferta)}
 </div>`;

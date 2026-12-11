@@ -24,7 +24,7 @@ test('anclas: <s class="price-anchor"> con .sr-only y el importe en [data-plan][
 test('insignias: [data-plan][data-save][hidden] con {pct} y su [data-save-fallback] en el mismo padre', () => {
   const h = html('precios');
   assert.match(h, /<span class="save-badge" data-plan="plus" data-save="monthly" hidden>Ahorra \{pct\}%<\/span>/);
-  assert.match(h, /<p class="plan__nota plan__nota--ahorro"><span class="save-badge" data-save-fallback>Ahorra 20%<\/span><span class="save-badge" data-plan="plus" data-save="annual" hidden>Ahorra \{pct\}%<\/span><\/p>/);
+  assert.match(h, /<p class="plan__nota plan__nota--ahorro"><span class="save-badge" data-save-fallback>Ahorra 20%<\/span><span class="save-badge" data-plan="plus" data-save="annual" hidden>Ahorra \{pct\}%<\/span><span class="save-badge" data-oferta="ahorro" data-plantilla="Ahorra \{pct\}%"><\/span><\/p>/);
 });
 
 test('CARD_ANCHOR de offers-web.js solo en Precios (la portada cuenta como home)', () => {
@@ -43,8 +43,15 @@ test('selector Mensual / Anual solo CSS, con leyenda accesible', () => {
   assert.doesNotMatch(h, /<script/);
 });
 
-test('sin huecos annualOffer (llegan con la spec 123)', () => {
-  assert.doesNotMatch(html('precios'), /annualOffer/);
+test('los huecos de la oferta del primer año: solo en la vista Anual de Precios, fuera de [data-price] y [data-save] (1.2.0)', () => {
+  const h = html('precios');
+  const anual = h.slice(h.indexOf('relevo__anual'));
+  assert.match(anual, /<span class="cifra" data-oferta="cifra">\$<span data-oferta="importe"><\/span><span class="period"> \/año<\/span><\/span>/);
+  assert.match(anual, /<span class="save-badge" data-oferta="ahorro" data-plantilla="Ahorra \{pct\}%"><\/span>/);
+  assert.doesNotMatch(h, /data-oferta[^>]*data-(price|save)=|data-(price|save)=[^>]*data-oferta/);
+  assert.equal((h.match(/data-oferta="/g) || []).length, 3);
+  assert.doesNotMatch(html('portada'), /data-oferta/);
+  assert.doesNotMatch(h, /annualOffer/);
 });
 
 test('estado de galería: importes calculados, ancla e insignias visibles', () => {
