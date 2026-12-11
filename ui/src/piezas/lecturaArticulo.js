@@ -15,13 +15,14 @@ export const capturasAmpliables = (fragmento) => raw(String(fragmento).replace(
 
 /**
  * lecturaArticulo({ volver: { texto, href }, titulo, fecha, firma, contenido, visor: { etiqueta }, salida })
- * `contenido` es Raw (raw(ctx.contenido)); `visor.etiqueta`, el nombre accesible del diálogo.
+ * `contenido` es Raw (raw(ctx.contenido)); `visor.etiqueta`, el nombre accesible del diálogo. Sin `fecha` ni `firma`
+ * (el historial, la privacidad) no hay línea de fecha.
  */
 export function lecturaArticulo({ volver, titulo, fecha, firma, contenido, visor, salida }) {
   return html`<main><article class="lectura-articulo"${visor ? raw(' data-interaccion') : ''}>
 ${volver ? html`<a href="${volver.href}" class="enlace lectura__volver">${CHEV_IZQ}${volver.texto}</a>` : ''}
 <h1 class="lectura-articulo__titulo">${titulo}</h1>
-<p class="lectura-articulo__meta">${[fecha, firma].filter(Boolean).join(' · ')}</p>
+${fecha || firma ? html`<p class="lectura-articulo__meta">${[fecha, firma].filter(Boolean).join(' · ')}</p>` : ''}
 <div class="prosa lectura-articulo__prosa">${visor ? capturasAmpliables(contenido) : contenido}</div>
 </article>
 ${salida ? salidaLectura({ ...salida, estrecha: true }) : ''}

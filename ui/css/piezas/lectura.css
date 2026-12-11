@@ -49,6 +49,8 @@
 .prosa h3 { margin: 44px 0 12px; font-size: var(--tipo-tamano-21); line-height: 1.19; font-weight: var(--tipo-peso-titulo); letter-spacing: 0; text-wrap: balance; }
 .prosa h4 { margin: 28px 0 8px; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); font-weight: var(--tipo-peso-titulo); }
 .prosa h2 + h3 { margin-top: 28px; }
+/* La fecha bajo el título de cada versión del historial (Historial, 1.2.0). */
+.prosa .fecha-version { margin: -16px 0 8px; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
 .prosa ul, .prosa ol { margin: 0 0 24px; padding: 0; list-style: none; }
 .prosa li { position: relative; padding-left: 32px; margin-top: 12px; }
 .prosa li:first-child { margin-top: 0; }

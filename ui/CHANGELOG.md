@@ -32,6 +32,8 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   una figura (`claseEscenario: 'escenario--figura'`) y el botón del hero conserva sus atributos (`extra`).
 - `franjaTeam({ anual, ahorro })`: la franja de Team con sus vistas Mensual y Anual (importe anual por asiento y su
   tachado) y la insignia del descuento por país, como las tarjetas.
+- Prosa: los iconos de las notas (`ICON.info` e `ICON.aviso`) y la fecha bajo cada versión del historial
+  (`.fecha-version`). `lecturaArticulo` sin `fecha` ni `firma` no pinta la línea de fecha.
 
 ## 1.1.0 (sin publicar)
 
