@@ -53,6 +53,20 @@ test('franjaTeam con anual: dos vistas con su tachado y la insignia del país de
   assert.doesNotMatch(String(franjaTeam({ nombre: 'Team', texto: 't', precio: { importe: '$19', per: '/m', anterior: 'x' }, accion: enl('Ver') })), /relevo|save-badge/);
 });
 
+test('franjaTeam con anual.ancla: el anual se mide como Plus, con el tachado de lista visible y la insignia anual (1.2.0)', () => {
+  const h = String(franjaTeam({
+    nombre: 'Team', texto: 't', precio: { importe: '$19', per: '/asiento/mes', anterior: 'Precio anterior' }, accion: enl('Ver el plan', 'team.html'),
+    anual: { importe: '$182,40', lista: '$228', ancla: 'annualList', ahorroFijo: 'Ahorra 20 %', per: '/año' }, ahorro: 'Ahorra {pct}%',
+  }));
+  const anual = h.slice(h.indexOf('relevo__anual'));
+  assert.match(anual, /<s class="price-anchor"><span class="sr-only">Precio anterior<\/span><span class="anchor-currency">\$<\/span><span data-plan="team" data-anchor="annualList">228</);
+  assert.match(anual, /data-price="t1a" data-price-format="large">182,40</);
+  assert.match(anual, /<span class="save-badge" data-save-fallback>Ahorra 20 %<\/span><span class="save-badge" data-plan="team" data-save="annual" hidden>Ahorra \{pct\}%</);
+  const mensual = h.slice(0, h.indexOf('relevo__anual'));
+  assert.match(mensual, /<s class="price-anchor" hidden>/);
+  assert.match(mensual, /data-save="monthly" hidden>/);
+});
+
 test('franjaTeam: importe y ancla de Team para regional-pricing.js; el botón de compra lleva [data-team-checkout]', () => {
   const h = String(franjaTeam({
     nombre: 'Team', texto: MALO, precio: { importe: '$19', per: '/asiento/mes', anterior: 'Precio anterior' }, nota: 'Desde 3 asientos.',
