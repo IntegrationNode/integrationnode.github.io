@@ -9,7 +9,7 @@
 .nav-global__idioma { display: flex; align-items: center; gap: 4px; margin-left: auto; height: var(--alto-barra-global); background: none; border: 0; padding: 0; font: inherit; color: var(--color-tinta); cursor: pointer; }
 .nav-global__menu, .nav-producto__secciones { align-items: center; justify-content: center; height: var(--alto-barra-global); background: none; border: 0; padding: 0; cursor: pointer; color: var(--color-tinta); }
 .nav-global__menu { width: 44px; margin-right: -12px; margin-left: auto; }
-.nav-producto__secciones { width: 32px; }
+.nav-producto__secciones { width: 32px; font-size: var(--tipo-tamano-17); } /* solo icono: el tamaño, del sistema (con button{font:inherit} heredaba 16 px) */
 .nav-producto { background: var(--color-barra-producto); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--color-borde-barra); }
 .nav-producto__in { max-width: var(--ancho-barra); margin: 0 auto; padding: 0 22px; height: var(--alto-barra-producto); display: flex; align-items: center; gap: 24px; }
 .nav-producto a:not(.boton) { color: var(--color-tinta); text-decoration: none; }
