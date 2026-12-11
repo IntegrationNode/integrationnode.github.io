@@ -1,6 +1,6 @@
 /* Páginas de lectura: índice del blog (LecturaBlogB), artículo (LecturaArticuloB, capturas a 920 px) y guía
    (LecturaGuiaA con el índice de MovLeerGuiaB), su salida y el texto (.prosa) de los fragmentos. Fichas 30-33. */
-.lectura__h1 { overflow-wrap: anywhere; margin: 0; font-size: var(--tipo-tamano-display); line-height: 1.05; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.02em; }
+.lectura__h1 { overflow-wrap: break-word; margin: 0; font-size: var(--tipo-tamano-display); line-height: 1.05; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.02em; }
 .lectura__fecha { margin: 14px 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
 
 /* Índice del blog */
@@ -37,7 +37,7 @@
 .lectura__volver { font-size: var(--tipo-tamano-14); }
 .lectura__volver + .lectura-articulo__titulo { margin-top: 24px; }
 .lectura__volver .i-chev-izq { flex: none; margin-right: 6px; }
-.lectura-articulo__titulo { overflow-wrap: anywhere; margin: 0; font-size: var(--tipo-tamano-seccion); line-height: 1.07; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.01em; text-wrap: balance; }
+.lectura-articulo__titulo { overflow-wrap: break-word; margin: 0; font-size: var(--tipo-tamano-seccion); line-height: 1.07; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.01em; text-wrap: balance; }
 .lectura-articulo__meta { margin: 20px 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
 .lectura-articulo__prosa { margin-top: 48px; }
 .lectura-articulo__titulo + .lectura-articulo__prosa { margin-top: 24px; }

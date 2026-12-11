@@ -54,7 +54,8 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
 - Revisión de criterio (impeccable): sin desbordes con el descuento por país en ningún ancho: la tabla de tramos con
   columnas `minmax(0, 1fr)` y el precio anterior separado del nuevo (y con la clase `tramos__ancla` también el oculto),
   los segmentos de `.lineas` como cajas que bajan enteras, la franja de Team en dos filas entre 761 y 1024 px, las
-  capturas de 920 px solo desde 968 px de ventana y los títulos de lectura que se parten si una sola palabra no cabe;
+  capturas de 920 px solo desde 968 px de ventana y los títulos de lectura que se parten (`overflow-wrap: break-word`) si una sola palabra no cabe y el
+  sitio no le puso un guion opcional;
   una sola cara de respaldo de Inter (había dos con el mismo nombre). Los planes solo quitan su relleno de abajo si
   los sigue otra sección gris, y las cabeceras fijas de las tablas se pegan bajo lo que de verdad queda fijo
   (`--alto-pegado`: 64 px con barra flotante, 0 sin ella).
