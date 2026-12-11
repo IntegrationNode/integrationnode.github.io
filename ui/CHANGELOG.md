@@ -46,6 +46,11 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   títulos y la lista por debajo de 360 px). Nada cambia a 390 px ni más.
 - Títulos sin saltos de nivel: con `precios({ h1 })` el nombre de cada plan es un <h2> (antes <h3>: de h1 a h3); las
   fichas de la prosa aceptan <h3>. Un script que busque `h3` en la tarjeta del plan debe aceptar también `h2`.
+- Revisión de criterio (web-design-guidelines): `franjaTeam({ nivel })` (2 junto a planes <h2>); los campos de texto con
+  `outline` transparente en lugar de `none` (se ve el foco en colores forzados); al fallar el envío, el foco vuelve al
+  botón y el aviso se reescribe para que se anuncie; el error de un grupo de casillas va también en cada casilla
+  (`aria-describedby`, `aria-invalid`); al volver del panel de idiomas del ☰ el foco va al botón «Idioma»; los giros de
+  las flechas y del «+» quietos con «reducir movimiento»; sin JavaScript, el `<noscript>` deja ver los precios.
 - El índice de la guía marca la sección al desplazarse (antes, con IntersectionObserver, se quedaba en una anterior
   tras un salto largo).
 

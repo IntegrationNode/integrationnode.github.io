@@ -38,7 +38,11 @@
         d.querySelectorAll('[data-panel-contenido]').forEach(function (p) {
           p.hidden = p.getAttribute('data-panel-contenido') !== b.getAttribute('data-panel');
         });
-        var foco = d.querySelector('[data-panel-contenido]:not([hidden]) a, [data-panel-contenido]:not([hidden]) button');
+        // Al volver a un panel, el foco va al botón que llevó al que se deja (el de «Idioma»), no a la marca.
+        var visible = d.querySelector('[data-panel-contenido]:not([hidden])');
+        var origen = b.closest('[data-panel-contenido]');
+        var vuelta = origen && visible && visible.querySelector('[data-panel="' + origen.getAttribute('data-panel-contenido') + '"]');
+        var foco = vuelta || (visible && visible.querySelector('a, button'));
         if (foco) foco.focus();
       });
       // Al cerrar, la próxima vez abre por el primer panel (el menú, no los idiomas).
@@ -166,6 +170,15 @@
         grupos().forEach(function (g) {
           var bien = grupoBien(g);
           error(g, !bien);
+          // El error del grupo, también en cada casilla (los lectores no leen la descripción del <fieldset>).
+          var idError = (g.getAttribute('aria-describedby') || '').split(/\s+/)[0];
+          g.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(function (c) {
+            if (c.closest('.formulario__otro-campo')) return;
+            if (bien) c.removeAttribute('aria-invalid'); else c.setAttribute('aria-invalid', 'true');
+            var d = (c.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (x) { return x && x !== idError; });
+            if (!bien && idError) d.unshift(idError);
+            if (d.length) c.setAttribute('aria-describedby', d.join(' ')); else c.removeAttribute('aria-describedby');
+          });
           if (!bien) malos.unshift(g.querySelector('input') || g);
         });
         if (malos.length) {
@@ -184,12 +197,22 @@
         var campoOtro = o && o.querySelector('.formulario__otro-campo input');
         if (campoOtro && campoOtro.getAttribute('aria-invalid') === 'true' && !malo(campoOtro)) error(campoOtro, false);
         var g = c.closest('fieldset[data-obligatorio]');
-        if (g && g.getAttribute('aria-invalid') === 'true' && grupoBien(g)) error(g, false);
+        if (g && g.getAttribute('aria-invalid') === 'true' && grupoBien(g)) {
+          error(g, false);
+          g.querySelectorAll('input[aria-invalid="true"]').forEach(function (c) { if (!c.closest('.formulario__otro-campo')) c.removeAttribute('aria-invalid'); });
+        }
         if (f.getAttribute('data-estado') === 'faltan' && !f.querySelector('[aria-invalid="true"]')) f.removeAttribute('data-estado');
       });
       new MutationObserver(function () {
         var enviando = f.getAttribute('data-estado') === 'enviando';
-        f.querySelectorAll('button[type="submit"], button:not([type])').forEach(function (b) { b.disabled = enviando; });
+        var botones = f.querySelectorAll('button[type="submit"], button:not([type])');
+        botones.forEach(function (b) { b.disabled = enviando; });
+        if (f.getAttribute('data-estado') === 'error') {
+          // Al desactivarse, el botón perdió el foco: vuelve a él, y el aviso se reescribe para que se anuncie.
+          var red = f.querySelector('.formulario__red');
+          if (red) { var texto = red.innerHTML; red.innerHTML = ''; setTimeout(function () { red.innerHTML = texto; }, 60); }
+          if (botones[0] && (!document.activeElement || document.activeElement === document.body)) botones[0].focus();
+        }
         if (f.getAttribute('data-estado') !== 'gracias') return;
         var gracias = document.getElementById(f.getAttribute('data-gracias') || '');
         var terminar = function () {

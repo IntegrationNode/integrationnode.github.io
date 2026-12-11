@@ -9,7 +9,8 @@ export const jsonLd = (obj) => raw(JSON.stringify(obj).replace(/</g, '\\u003c'))
 // El respaldo del movimiento solo se descarga sin disparadores de desplazamiento (R7).
 const cargaRespaldo = (src) => raw(`<script>if(!(window.CSS&&CSS.supports('animation-trigger: --t play-forwards')&&CSS.supports('timeline-trigger: --t view()'))){var s=document.createElement('script');s.src=${JSON.stringify(src)};document.head.appendChild(s)}</script>`);
 
-const ESTILO_PRECIOS = raw('<style id="regional-pricing-hide">[data-plan][data-price], [data-plan][data-anchor] { opacity: 0; }</style>');
+// Sin JavaScript no hay script de precios que los enseñe: el <noscript> deja ver el precio escrito en el HTML (1.2.0).
+const ESTILO_PRECIOS = raw('<style id="regional-pricing-hide">[data-plan][data-price], [data-plan][data-anchor] { opacity: 0; }</style>\n<noscript><style>[data-plan][data-price], [data-plan][data-anchor] { opacity: 1 !important; }</style></noscript>');
 
 const metas = (prefijo, atributo, o = {}) => Object.entries(o).filter(([, v]) => v != null)
   .map(([k, v]) => html`<meta${attrs({ [atributo]: `${prefijo}:${k}`, content: v })}>`);

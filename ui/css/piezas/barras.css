@@ -103,3 +103,8 @@
   .nav-producto__in { padding-left: var(--espacio-16); padding-right: var(--espacio-16); }
   .nav-producto__nombre, .barra-flotante__nombre { font-size: var(--tipo-tamano-14); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* Los giros de las flechas, como los menús: quietos con «reducir movimiento» (1.2.0). */
+@media (prefers-reduced-motion: reduce) {
+  .nav-global__idioma svg, .nav-producto__secciones svg { transition: none; }
+}

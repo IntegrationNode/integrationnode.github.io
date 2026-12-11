@@ -31,3 +31,7 @@
 
 .cierre__acciones { margin-top: 32px; }
 .cierre__linea { margin: 20px 0 0; font-size: var(--tipo-tamano-14); color: var(--color-gris); }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq .mas { transition: none; }
+}
