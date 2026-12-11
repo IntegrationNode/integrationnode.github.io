@@ -25,6 +25,11 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
 - `precios({ h1, subtitulo })` y `cierre({ subtitulo })`: el título de Precios como título de la página, con el tamaño
   del hero, y los subtítulos de «Precios elegida» (clases `titulo-pagina` y `subtitulo-seccion`).
 - Las líneas apiladas del hero en móvil: un segmento más largo que la pantalla se parte en lugar de desbordar.
+- Rendimiento: la hoja de estilos va antes que la precarga de la fuente; una página puede no precargarla
+  (`export const precargarFuente = false`, cuando su LCP es texto), y mientras llega Inter el texto usa «Inter Respaldo»
+  (Arial con las métricas de Inter), para que el cambio no mueva nada. Los botones heredan la letra de la página.
+- Piezas del plan de equipo de Gmail: `ilustracionEquipo`, `listaConCaptura` y `columnas`; el escenario del hero admite
+  una figura (`claseEscenario: 'escenario--figura'`) y el botón del hero conserva sus atributos (`extra`).
 - `franjaTeam({ anual, ahorro })`: la franja de Team con sus vistas Mensual y Anual (importe anual por asiento y su
   tachado) y la insignia del descuento por país, como las tarjetas.
 

@@ -1,4 +1,14 @@
 /* Base: fuente autoalojada (R6), documento, enlaces, foco, selección y utilidades. */
+/* Respaldo con las métricas de Inter (las de next/font para Inter sobre Arial): mientras Inter no ha llegado, el
+   texto ocupa lo mismo y el cambio de fuente no mueve nada (CLS 0). Spec 123. */
+@font-face {
+  font-family: 'Inter Respaldo';
+  src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
 @font-face {
   font-family: 'Inter';
   font-style: normal;

@@ -30,7 +30,7 @@
   --color-fondo-selector: #E8E8ED;
   --color-barra-indice: rgba(255, 255, 255, 0.92);
   --color-velo-visor: rgba(245, 245, 247, 0.97);
-  --tipo-familia: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --tipo-familia: Inter, 'Inter Respaldo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --tipo-peso-normal: 400;
   --tipo-peso-titulo: 600;
   --tipo-tamano-12: 12px;
