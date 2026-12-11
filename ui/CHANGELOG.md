@@ -56,7 +56,8 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   en la tabla de dos columnas (`tramos--doble`), el precio anterior siempre encima del nuevo, para que ninguna celda
   quede en una línea y la de al lado en dos;
   la franja de Team con `anual.ancla` mide el anual como la tarjeta de Plus (tachado de lista siempre visible e
-  insignia anual con su texto fijo de respaldo), para que las dos, una junto a la otra, digan lo mismo;
+  insignia anual con su texto fijo de respaldo), para que las dos, una junto a la otra, digan lo mismo, y sus dos
+  vistas centradas en el alto que reservan;
   los segmentos de `.lineas` como cajas que bajan enteras, la franja de Team en dos filas entre 761 y 1024 px, las
   capturas de 920 px solo desde 968 px de ventana y los títulos de lectura que se parten (`overflow-wrap: break-word`) si una sola palabra no cabe y el
   sitio no le puso un guion opcional;

@@ -19,3 +19,7 @@
 @media (max-width: 359px) {
   .franja-team { padding: 28px 24px; }
 }
+
+/* Las dos vistas ocupan la misma celda y la reserva es la de la más alta (el anual, con su tachado y su insignia
+   siempre a la vista): cada una se centra en ella, para que el mensual no quede arriba con un hueco debajo (1.2.0). */
+.franja-team .relevo > * { align-self: center; }
