@@ -35,10 +35,12 @@
 /* Artículo */
 .lectura-articulo { box-sizing: border-box; max-width: calc(var(--ancho-texto) + 2 * var(--seccion-margen)); margin: 0 auto; padding: clamp(40px, 5vw, 72px) var(--seccion-margen) var(--seccion-vertical); }
 .lectura__volver { font-size: var(--tipo-tamano-14); }
+.lectura__volver + .lectura-articulo__titulo { margin-top: 24px; }
 .lectura__volver .i-chev-izq { flex: none; margin-right: 6px; }
-.lectura-articulo__titulo { margin: 24px 0 0; font-size: var(--tipo-tamano-seccion); line-height: 1.07; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.01em; text-wrap: balance; }
+.lectura-articulo__titulo { margin: 0; font-size: var(--tipo-tamano-seccion); line-height: 1.07; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.01em; text-wrap: balance; }
 .lectura-articulo__meta { margin: 20px 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
 .lectura-articulo__prosa { margin-top: 48px; }
+.lectura-articulo__titulo + .lectura-articulo__prosa { margin-top: 24px; }
 
 /* Texto de lectura (los fragmentos de contenido/) */
 .prosa { font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); color: var(--color-tinta); }
