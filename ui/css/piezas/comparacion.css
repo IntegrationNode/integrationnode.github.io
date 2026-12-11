@@ -24,8 +24,12 @@
 .cierre__nota { max-width: var(--ancho-texto); margin: 56px auto 0; padding-top: 24px; border-top: 1px solid var(--color-linea); font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
 .cierre__nota .enlace { font-size: var(--tipo-tamano-14); }
 @media (max-width: 760px) {
-  .comparacion { grid-template-columns: 1fr; }
-  .comparacion__tarjeta { grid-row: auto; grid-template-rows: none; padding: 32px; }
+  .comparacion { grid-template-columns: minmax(0, 1fr); }
+  .comparacion__tarjeta { grid-row: auto; grid-template-rows: none; padding: 32px; overflow-wrap: break-word; }
   .negro-dos { grid-template-columns: 1fr; gap: 40px; }
   .negro-dos__frase { font-size: var(--tipo-tamano-24); }
+}
+@media (max-width: 359px) {
+  /* Por debajo del ancho dibujado (390 px, 1.2.0): menos relleno para que quepa el texto de cada tarjeta. */
+  .comparacion__tarjeta { padding: 24px; }
 }

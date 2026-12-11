@@ -37,11 +37,13 @@ const etiquetaOferta = (o) => o ? html`<div class="offer-tag"><p class="offer-ta
  *   estado: { mensual, anual, pctMensual, pctAnual, oferta },
  *   h1, subtitulo })
  * `h1` (1.2.0): el título es el de la página (Precios, «Precios elegida»), con el tamaño del hero; `subtitulo` va debajo.
+ * Con `h1`, el nombre de cada plan es un <h2> (sin saltar de h1 a h3); si no, un <h3> bajo el <h2> de la sección.
  * `notaAnual` lleva {anual} donde va el importe anual («O {anual} al año, un 20 % menos.»).
  */
 export function precios(o) {
   const { pagina, plus, gratis, estado } = o;
   const enPrecios = pagina === 'precios';
+  const nombrePlan = (n) => (o.h1 ? html`<h2>${n}</h2>` : html`<h3>${n}</h3>`);
   const dm = dinero(estado?.mensual || plus.mensual);
   const da = dinero(estado?.anual || plus.anual);
   const lm = dinero(plus.mensual);
@@ -73,13 +75,13 @@ ${enPrecios ? html`<div class="periodo-caja mv-t mv-d1"><fieldset class="periodo
 <span class="periodo__pastilla" aria-hidden="true"></span></fieldset></div>` : ''}
 <div class="planes__rejilla">
 <div class="plan mv-b">
-<h3>${gratis.nombre}</h3>
+${nombrePlan(gratis.nombre)}
 <div><div class="cifra-fila"><span class="cifra cifra--gratis">${gratis.precio}<span class="period"> ${gratis.per}</span></span></div><p class="plan__nota">${gratis.nota}</p></div>
 ${boton({ ...gratis.accion, variante: 'linea', clase: 'plan__cta' })}
 ${lista(gratis.items)}
 </div>
 <div class="${cls('plan plan--plus mv-b mv-d1', enPrecios && 'pricing-card-extended featured')}">
-<h3>${plus.nombre}</h3>
+${nombrePlan(plus.nombre)}
 ${enPrecios ? html`<div class="relevo"><div class="relevo__mensual">${mensual}</div><div class="relevo__anual">${anual}</div></div>` : mensual}
 ${boton({ ...plus.accion, clase: 'plan__cta' })}
 ${lista(plus.items, plus.prueba ? html`<p class="plan__nota plan__prueba">${plus.prueba}</p>` : '')}

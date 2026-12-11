@@ -11,7 +11,7 @@
 .planes__rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); column-gap: 24px; margin-top: 32px; }
 .planes--portada .planes__rejilla { margin-top: 56px; }
 .plan { grid-row: span 4; display: grid; grid-template-rows: subgrid; gap: 20px; background: var(--color-fondo); border-radius: var(--radio-tarjeta); padding: 40px; margin-bottom: 24px; }
-.plan h3 { margin: 0; font-size: var(--tipo-tamano-21); font-weight: var(--tipo-peso-titulo); }
+.plan :is(h2, h3) { margin: 0; font-size: var(--tipo-tamano-21); font-weight: var(--tipo-peso-titulo); }
 .cifra-fila { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 4px; }
 .cifra { font-size: var(--tipo-tamano-precio); font-weight: var(--tipo-peso-titulo); letter-spacing: -0.005em; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
 .plan--plus .cifra { color: var(--color-acento); }
@@ -72,4 +72,10 @@
 @media (max-width: 400px) {
   /* El selector cabe en 320 px en todos los idiomas («Jährlich · 20 % günstiger»): las etiquetas pueden partirse. */
   .periodo label { white-space: normal; padding: 8px 12px; }
+}
+@media (max-width: 359px) {
+  /* Por debajo del ancho dibujado (390): la tarjeta con menos relleno y la cifra de 40 px; «182,40 $ /anno» llegaba a
+     324 px de 320 en italiano (1.2.0). */
+  .plan { padding: 28px 24px; }
+  .cifra { font-size: var(--tipo-tamano-40); }
 }

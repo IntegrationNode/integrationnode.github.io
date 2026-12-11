@@ -97,6 +97,9 @@
   }
 }
 @media (max-width: 359px) {
-  /* Por debajo de 360 px (el diseño se dibujó a 390) el nombre del producto baja a 17 px para que quepan las barras. */
-  .nav-producto__nombre, .barra-flotante__nombre { font-size: var(--tipo-tamano-17); }
+  /* Por debajo de 360 px (el diseño se dibujó a 390) el nombre del producto baja a 14 px y los márgenes a 16 para que
+     quepan nombre, flecha y botón en los 8 idiomas («Integración con Gmail» + «Instalar» llegaba a 324 px de 320); si
+     aun así no cabe, el nombre se corta con puntos suspensivos antes que desbordar. */
+  .nav-producto__in { padding-left: var(--espacio-16); padding-right: var(--espacio-16); }
+  .nav-producto__nombre, .barra-flotante__nombre { font-size: var(--tipo-tamano-14); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 }

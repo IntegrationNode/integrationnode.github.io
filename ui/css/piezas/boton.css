@@ -30,6 +30,9 @@
 @media (max-width: 760px) {
   /* En móvil cada segmento va en su línea, y uno más largo que la pantalla se parte (el alemán: «Odoo.sh, eigener
      Server oder Odoo Online (Custom-Tarif)», spec 123). */
+  /* Fuera de las apiladas, cada segmento sigue bajando entero de línea, pero uno más ancho que la pantalla se parte
+     dentro de su caja (el cierre de Team: «Ab 3 Plätzen · Wenn Sie vor dem Ende kündigen…» llegaba a 481 px, 1.2.0). */
+  .lineas .seg { display: inline-block; max-width: 100%; white-space: normal; }
   .lineas--apiladas .seg { display: block; white-space: normal; }
   .lineas--apiladas .punto { display: none; }
 }

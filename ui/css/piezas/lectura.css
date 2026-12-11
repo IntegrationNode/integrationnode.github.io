@@ -43,7 +43,9 @@
 .lectura-articulo__titulo + .lectura-articulo__prosa { margin-top: 24px; }
 
 /* Texto de lectura (los fragmentos de contenido/) */
-.prosa { font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); color: var(--color-tinta); }
+.prosa { font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); color: var(--color-tinta); overflow-wrap: break-word; }
+/* Un correo o una dirección sin espacios no desborda a 320 px (1.2.0). */
+.prosa a, .prosa code { overflow-wrap: anywhere; }
 .prosa > :first-child { margin-top: 0; }
 .prosa p { margin: 0 0 20px; }
 .prosa .entradilla { margin-bottom: 8px; font-size: var(--tipo-tamano-21); line-height: 1.4; }
@@ -74,6 +76,7 @@
 .prosa .ruta .fl { color: var(--color-gris-2); padding: 0 2px; }
 .prosa .nota { display: flex; gap: 14px; margin: 28px 0 32px; padding: 20px 24px; background: var(--color-fondo-2); border-radius: var(--radio-nota); }
 .prosa .nota > svg { flex: none; margin-top: 1px; }
+.prosa .nota > div { min-width: 0; }
 .prosa .nota p { margin: 0; }
 .prosa .nota p + p { margin-top: 8px; }
 .prosa .nota ol { margin: 12px 0; }
@@ -85,7 +88,8 @@
 .prosa .fichas { display: none; flex-direction: column; margin: 8px 0 24px; }
 .prosa .ficha { border-top: 1px solid var(--color-linea); padding: 16px 0; }
 .prosa .ficha:last-child { border-bottom: 1px solid var(--color-linea); }
-.prosa .ficha h4 { margin: 0; }
+/* El nombre de cada ficha va un nivel bajo el título de su sección (h3 desde la 1.2.0; h4 sigue valiendo). */
+.prosa .ficha :is(h3, h4) { margin: 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); letter-spacing: 0; }
 .prosa .ficha dl { display: grid; grid-template-columns: 104px 1fr; gap: 6px 12px; margin: 8px 0 0; }
 .prosa .ficha dt { font-size: var(--tipo-tamano-14); line-height: 1.6; color: var(--color-gris); }
 .prosa .ficha dd { margin: 0; }
@@ -187,4 +191,10 @@
   .lectura-guia__rejilla { display: block; }
   .prosa--guia h2 { margin-top: 72px; font-size: var(--tipo-tamano-28); line-height: 1.14; letter-spacing: 0; scroll-margin-top: 64px; }
   .prosa--guia h3 { font-size: var(--tipo-tamano-21); line-height: 1.19; }
+}
+
+/* Móvil estrecho (1.2.0): las palabras largas de los títulos («Datenschutzrichtlinie», «Abonnementverwaltung») se
+   parten con guion en lugar de desbordar a 320 px; el idioma de la página (lang) decide dónde. */
+@media (max-width: 480px) {
+  .lectura-articulo__titulo, .lectura__h1, .prosa h2, .prosa h3, .prosa li { hyphens: auto; -webkit-hyphens: auto; }
 }

@@ -73,3 +73,12 @@
   .tramos__lista { columns: 1; }
   .tramos__titular { font-size: var(--tipo-tamano-40); }
 }
+
+/* Por debajo del ancho dibujado (390 px, 1.2.0): las dos columnas de precio caben en 320 px con cifras de 21 px, la unidad debajo si no
+   cabe y la tarjeta con menos relleno («145,92 $ /Jahr» con el precio anterior llegaba a 481 px en alemán). */
+@media (max-width: 359px) {
+  .tramos__tarjeta, .tramos--periodo .tramos__tarjeta { padding: 8px 16px 20px; }
+  .tramos__fila, .tramos--periodo .tramos__fila { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tramos__importe { white-space: normal; }
+  .tramos__cifra, .tramos__cifra--grande { font-size: var(--tipo-tamano-21); }
+}
