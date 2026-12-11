@@ -39,7 +39,7 @@ ${metas('article', 'property', m.article)}
 ${(m.jsonld || []).map((j) => html`<script type="application/ld+json">${jsonLd(j)}</script>`)}
 ${raw(o.cabecera || '')}
 ${o.precios ? ESTILO_PRECIOS : ''}
-<link rel="preload" href="${o.recursos.fuente}" as="font" type="font/woff2" crossorigin>
+${o.precargarFuente === false ? '' : html`<link rel="preload" href="${o.recursos.fuente}" as="font" type="font/woff2" crossorigin>`}
 <link rel="stylesheet" href="${o.recursos.css}">
 ${cargaRespaldo(o.recursos.movimiento)}
 ${o.interaccion ? html`<script defer src="${o.recursos.interaccion}"></script>` : ''}

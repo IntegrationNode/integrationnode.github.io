@@ -14,7 +14,7 @@ export const hero = ({ titulo, subtitulo, accion, secundario, lineas = [], insig
 <h1 class="hero__titulo">${titulo}</h1>
 <p class="hero__sub">${subtitulo}</p>
 <div class="acciones hero__acciones">
-${boton({ ...accion, extra: { 'data-umbral-barra': true } })}
+${boton({ ...accion, extra: { ...accion.extra, 'data-umbral-barra': true } })}
 ${secundario ? enlace({ ...secundario, clase: 'acciones__enlace' }) : ''}
 </div>
 <div class="lineas lineas--apiladas hero__lineas">

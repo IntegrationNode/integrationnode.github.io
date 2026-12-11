@@ -53,3 +53,6 @@ a {
   .solo-escritorio { display: none !important; }
   .solo-movil { display: revert !important; }
 }
+
+/* Los botones heredan la letra de la página: sin esto, Chrome les da 13,33 px y sus iconos lo heredan (spec 123). */
+button { font: inherit; }

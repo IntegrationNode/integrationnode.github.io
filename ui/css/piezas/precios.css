@@ -2,7 +2,7 @@
 .seccion.planes { padding-bottom: 0; }
 .periodo-caja { margin-top: 40px; display: flex; justify-content: center; }
 .periodo { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 3px; border: 0; border-radius: var(--radio-pildora); background: var(--color-fondo-selector); min-inline-size: 0; }
-.periodo input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.periodo input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; appearance: none; border: 0; border-radius: 0; }
 .periodo label { position: relative; z-index: 1; padding: 8px 18px; border-radius: var(--radio-pildora); font-size: var(--tipo-tamano-14); line-height: 20px; text-align: center; white-space: nowrap; color: var(--color-tinta-2); cursor: pointer; transition: color var(--movimiento-duracion-320) var(--movimiento-curva-apple); }
 .periodo input:checked + label { color: var(--color-tinta); }
 .periodo input:focus-visible + label { outline: 3px solid var(--color-acento); outline-offset: 2px; }
@@ -68,4 +68,8 @@
   content: ''; flex: none; width: 8px; height: 12px; margin-left: 6px; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1.5L6 6l-4.5 4.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1.5L6 6l-4.5 4.5' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat;
+}
+@media (max-width: 400px) {
+  /* El selector cabe en 320 px en todos los idiomas («Jährlich · 20 % günstiger»): las etiquetas pueden partirse. */
+  .periodo label { white-space: normal; padding: 8px 12px; }
 }

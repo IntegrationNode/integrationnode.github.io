@@ -23,3 +23,4 @@ export { lecturaArticulo, capturasAmpliables } from './lecturaArticulo.js';
 export { lecturaGuia } from './lecturaGuia.js';
 export { productoHub, productosHub } from './productoHub.js';
 export { formulario, paginaGracias } from './formulario.js';
+export { ilustracionEquipo, listaConCaptura, columnas } from './equipo.js';

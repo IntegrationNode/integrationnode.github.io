@@ -96,3 +96,7 @@
     .menu-secciones:popover-open { opacity: 0; translate: 0 -8px; }
   }
 }
+@media (max-width: 359px) {
+  /* Por debajo de 360 px (el diseño se dibujó a 390) el nombre del producto baja a 17 px para que quepan las barras. */
+  .nav-producto__nombre, .barra-flotante__nombre { font-size: var(--tipo-tamano-17); }
+}

@@ -1,0 +1,48 @@
+/* Plan de equipo de Gmail («Planes para equipos»): la ilustración del portal de asientos y el bloque de lista con
+   captura (1.2.0). */
+.equipo-ilus { margin: 0; width: 460px; max-width: 100%; text-align: left; }
+.equipo-ilus__tarjeta { background: var(--color-fondo); border-radius: var(--radio-captura); box-shadow: var(--sombra-captura); padding: 24px; }
+.equipo-ilus__cabeza { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 16px; font-size: var(--tipo-tamano-17); }
+.equipo-ilus__cabeza > b { font-weight: var(--tipo-peso-titulo); }
+.equipo-ilus__asientos { display: inline-flex; align-items: center; gap: 10px; font-size: var(--tipo-tamano-14); color: var(--color-gris); }
+.equipo-ilus__asientos b { font-size: var(--tipo-tamano-17); font-weight: var(--tipo-peso-titulo); color: var(--color-tinta); font-variant-numeric: tabular-nums; }
+.equipo-ilus__paso { width: 28px; height: 28px; border: 1px solid var(--color-linea); border-radius: var(--radio-pildora); display: inline-flex; align-items: center; justify-content: center; font-size: var(--tipo-tamano-17); color: var(--color-tinta-2); }
+.equipo-ilus__gente { list-style: none; margin: 0; padding: 0; }
+.equipo-ilus__gente li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--color-linea); }
+.equipo-ilus__avatar { flex: none; width: 32px; height: 32px; border-radius: var(--radio-pildora); background: var(--color-fondo-2); display: inline-flex; align-items: center; justify-content: center; font-size: var(--tipo-tamano-14); font-weight: var(--tipo-peso-titulo); }
+.equipo-ilus__quien { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.equipo-ilus__quien b { font-size: var(--tipo-tamano-14); font-weight: var(--tipo-peso-titulo); }
+.equipo-ilus__quien span { font-size: var(--tipo-tamano-12); color: var(--color-gris); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.equipo-ilus__estado { font-size: var(--tipo-tamano-12); color: var(--color-gris); }
+.equipo-ilus__estado--activo { color: var(--color-tinta); }
+.equipo-ilus__quitar { margin-left: 8px; font-size: var(--tipo-tamano-12); color: var(--color-acento); }
+.equipo-ilus__invitar { display: flex; gap: 8px; padding-top: 12px; border-top: 1px solid var(--color-linea); }
+.equipo-ilus__campo { flex: 1; min-width: 0; height: 36px; border: 1px solid var(--color-linea); border-radius: var(--radio-pildora); padding: 0 14px; display: flex; align-items: center; font-size: var(--tipo-tamano-14); color: var(--color-gris); white-space: nowrap; overflow: hidden; }
+.equipo-ilus__boton { flex: none; height: 36px; padding: 0 16px; border-radius: var(--radio-pildora); background: var(--color-acento); color: var(--color-sobre-acento); display: inline-flex; align-items: center; font-size: var(--tipo-tamano-14); }
+.equipo-ilus__factura { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-linea); font-size: var(--tipo-tamano-14); color: var(--color-tinta-2); }
+.equipo-ilus__factura b { font-size: var(--tipo-tamano-21); font-weight: var(--tipo-peso-titulo); color: var(--color-tinta); font-variant-numeric: tabular-nums; }
+.equipo-ilus figcaption { margin-top: 20px; text-align: center; font-size: var(--tipo-tamano-12); color: var(--color-gris); }
+
+.lista-captura { background: var(--color-fondo-2); border-radius: var(--radio-tarjeta); padding: 64px 64px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; overflow: hidden; }
+.lista-captura__texto { max-width: 34ch; align-self: center; padding-bottom: 64px; }
+.lista-captura__lista { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.lista-captura__lista li { display: flex; gap: 10px; }
+.lista-captura__lista .i-check { flex: none; color: var(--color-acento); margin-top: 3px; }
+.lista-captura__img { height: 460px; overflow: hidden; padding: 0 24px; display: flex; justify-content: center;
+  -webkit-mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 72px), transparent); mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 72px), transparent); }
+.lista-captura__img img { display: block; width: 340px; height: auto; border-radius: var(--radio-captura) var(--radio-captura) 0 0; box-shadow: var(--sombra-captura); }
+/* El escenario del hero de Team: la ilustración centrada en el gris, sin la ventana de Gmail (EquiposEscritorio). */
+.escenario.escenario--figura { height: auto; border-radius: var(--radio-tarjeta); padding: 64px 24px 48px; display: flex; justify-content: center; overflow: visible; }
+.columnas__sub { margin: 24px 0 0; max-width: 54ch; font-size: var(--tipo-tamano-subtitulo); line-height: 1.4; text-wrap: pretty; }
+.columnas { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.columnas__col { border-top: 1px solid var(--color-linea); padding-top: 24px; }
+.columnas__col h3 { margin: 0; font-size: var(--tipo-tamano-21); line-height: 1.19; font-weight: var(--tipo-peso-titulo); }
+.columnas__col p { margin: 10px 0 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+@media (max-width: 760px) {
+  .escenario.escenario--figura { padding: 32px 16px; }
+  .columnas { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
+  .equipo-ilus__tarjeta { padding: 16px; }
+  .lista-captura { grid-template-columns: 1fr; padding: 32px 32px 0; gap: 32px; }
+  .lista-captura__texto { padding-bottom: 0; }
+  .lista-captura__img { height: 360px; padding: 0; }
+}

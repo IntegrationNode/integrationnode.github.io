@@ -33,7 +33,7 @@ export function barraFlotante({ nombre, href, secundario, accion }) {
   return html`<div class="barra-flotante mv-barra">
 <a class="barra-flotante__nombre" href="${href}">${nombre}</a>
 ${secundario ? boton({ ...secundario, variante: 'tinta', tamano: 'pequeno', clase: 'solo-escritorio' }) : ''}
-${boton({ ...accion, tamano: 'pequeno', clase: 'boton--nowrap' })}
+${accion.corto ? accionBarra(accion) : boton({ ...accion, tamano: 'pequeno', clase: 'boton--nowrap' })}
 </div>`;
 }
 

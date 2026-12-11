@@ -28,6 +28,8 @@
 .acciones__enlace { font-size: var(--tipo-tamano-17); padding: 12px 0; }
 .lineas .seg { white-space: nowrap; }
 @media (max-width: 760px) {
-  .lineas--apiladas .seg { display: block; }
+  /* En móvil cada segmento va en su línea, y uno más largo que la pantalla se parte (el alemán: «Odoo.sh, eigener
+     Server oder Odoo Online (Custom-Tarif)», spec 123). */
+  .lineas--apiladas .seg { display: block; white-space: normal; }
   .lineas--apiladas .punto { display: none; }
 }

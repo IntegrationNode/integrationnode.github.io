@@ -206,6 +206,8 @@ export async function construirSitio(config) {
         precios: !!mod.precios,
         recursos: { css: recursos.css, fuente: fuentes['inter-latin.woff2'], movimiento: recursos.movimiento, interaccion: recursos.interaccion },
         interaccion: cuerpo.includes('data-interaccion'),
+        // 1.2.0: una página cuyo LCP es texto puede no precargar la fuente, para que no le quite ancho de banda a la hoja.
+        precargarFuente: mod.precargarFuente !== false,
         cuerpo: raw(cuerpo),
       };
       datos.cabecera = typeof cabecera === 'function' ? String(cabecera({ ...datos, ctx, mod }) ?? '') : cabecera;
