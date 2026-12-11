@@ -22,6 +22,8 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   `"importe"` y `"ahorro"`, este con `data-plantilla`), fuera de `[data-price]`/`[data-save]`. Los rellena
   `offers-web.js` del sitio y el CSS solo los enseña con `data-oferta-activa` en la tarjeta (tarjeta B de «Estados del
   precio»). Estilo de los enlaces que el script pone en la etiqueta de la oferta (`.offer-tag .enlace`).
+- `precios({ h1, subtitulo })` y `cierre({ subtitulo })`: el título de Precios como título de la página, con el tamaño
+  del hero, y los subtítulos de «Precios elegida» (clases `titulo-pagina` y `subtitulo-seccion`).
 - `franjaTeam({ anual, ahorro })`: la franja de Team con sus vistas Mensual y Anual (importe anual por asiento y su
   tachado) y la insignia del descuento por país, como las tarjetas.
 

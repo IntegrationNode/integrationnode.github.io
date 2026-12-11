@@ -34,7 +34,9 @@ const etiquetaOferta = (o) => o ? html`<div class="offer-tag"><p class="offer-ta
  *           anterior, accion, items, prueba },
  *   franja: HTML de franjaTeam() (va entre las tarjetas y los enlaces),
  *   enlaces: [{ texto, href }],
- *   estado: { mensual, anual, pctMensual, pctAnual, oferta } })
+ *   estado: { mensual, anual, pctMensual, pctAnual, oferta },
+ *   h1, subtitulo })
+ * `h1` (1.2.0): el título es el de la página (Precios, «Precios elegida»), con el tamaño del hero; `subtitulo` va debajo.
  * `notaAnual` lleva {anual} donde va el importe anual («O {anual} al año, un 20 % menos.»).
  */
 export function precios(o) {
@@ -63,7 +65,8 @@ ${etiquetaOferta(estado?.oferta)}
 </div>`;
 
   return html`<section class="${cls('seccion seccion--gris planes', `planes--${pagina}`)}"${o.id ? html` id="${o.id}"` : ''}><div class="contenedor contenedor--precios">
-<h2 class="titulo-seccion titulo-seccion--centro mv-t">${o.titulo}</h2>
+${o.h1 ? html`<h1 class="titulo-pagina mv-t">${o.titulo}</h1>` : html`<h2 class="titulo-seccion titulo-seccion--centro mv-t">${o.titulo}</h2>`}
+${o.subtitulo ? html`<p class="subtitulo-seccion mv-t">${o.subtitulo}</p>` : ''}
 ${enPrecios ? html`<div class="periodo-caja mv-t mv-d1"><fieldset class="periodo"><legend class="sr-only">${o.selector.leyenda}</legend>
 <input type="radio" name="periodo" id="p-m" checked><label for="p-m">${o.selector.mensual}</label>
 <input type="radio" name="periodo" id="p-a"><label for="p-a">${o.selector.anual}</label>
