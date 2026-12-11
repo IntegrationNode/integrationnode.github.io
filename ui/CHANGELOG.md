@@ -34,6 +34,8 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   tachado) y la insignia del descuento por país, como las tarjetas.
 - Prosa: los iconos de las notas (`ICON.info` e `ICON.aviso`) y la fecha bajo cada versión del historial
   (`.fecha-version`). `lecturaArticulo` sin `fecha` ni `firma` no pinta la línea de fecha.
+- El índice de la guía marca la sección al desplazarse (antes, con IntersectionObserver, se quedaba en una anterior
+  tras un salto largo).
 
 ## 1.1.0 (sin publicar)
 

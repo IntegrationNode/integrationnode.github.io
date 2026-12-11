@@ -77,10 +77,11 @@
         });
         nav.style.setProperty('--fila', String(activa));
       }
-      var io = new IntersectionObserver(function () {
-        if (!pendiente) { pendiente = true; requestAnimationFrame(marcar); }
-      }, { rootMargin: '-96px 0px -40% 0px' });
-      secciones.forEach(function (s) { if (s) io.observe(s); });
+      // Con el desplazamiento, no con IntersectionObserver: tras un salto largo (un enlace del índice, el ancla
+      // de la URL) ninguna sección cambia de estado al final y la marca se quedaba en una anterior.
+      function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(marcar); } }
+      window.addEventListener('scroll', pedir, { passive: true });
+      window.addEventListener('resize', pedir, { passive: true });
       marcar();
     });
     document.querySelectorAll('details[data-navegacion]').forEach(function (d) {
