@@ -6,6 +6,7 @@
 // (Servicios: Serv*), lista (lista de espera de Outlook: Out*) y guia («Informa de tu conector»: Con*).
 import { html, raw, attrs, cls, Raw } from '../html.js';
 import { boton } from './boton.js';
+import { ICON } from '../icons.js';
 
 const ESTADOS = ['faltan', 'enviando', 'error', 'gracias'];
 const VARIANTES = ['encuesta', 'contacto', 'lista', 'guia'];
@@ -131,4 +132,15 @@ ${GRACIAS}
 <h1 class="gracias-pagina__titulo">${titulo}</h1>
 ${texto ? html`<p class="gracias-pagina__texto">${texto}</p>` : ''}
 ${accion ? html`<div class="gracias-pagina__accion">${boton(accion)}</div>` : ''}
+</div></main>`;
+
+/**
+ * paginaEncuesta({ titulo, aviso, formulario }): el <main> de la encuesta de desinstalación (DesInicial y los demás
+ * Des*): el título, el aviso de recargar Gmail con su icono y el formulario (la pieza `formulario`, variante
+ * `encuesta`) sobre un texto de 690 px (1.2.0).
+ */
+export const paginaEncuesta = ({ titulo, aviso, formulario: f }) => html`<main class="pagina-encuesta"><div class="pagina-encuesta__in">
+<h1 class="pagina-encuesta__titulo">${titulo}</h1>
+${aviso ? html`<p class="pagina-encuesta__aviso">${ICON.recargar}<span>${aviso}</span></p>` : ''}
+${f}
 </div></main>`;

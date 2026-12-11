@@ -8,3 +8,9 @@
 .pie__titulo { color: var(--color-tinta); font-weight: var(--tipo-peso-titulo); }
 .pie__col a { color: var(--color-tinta-2); text-decoration: none; }
 .pie__copy { max-width: var(--ancho-contenido); margin: 32px auto 0; padding-top: 16px; border-top: 1px solid var(--color-linea); }
+/* Pie mínimo de la encuesta (Des*): la marca a un lado, Privacidad y la copia al otro, sin columnas (1.2.0). */
+.pie--minimo .pie__in { padding-top: 28px; gap: 16px 48px; }
+.pie--minimo .pie__marca { flex-basis: 420px; }
+.pie--minimo .pie__marca p { max-width: none; }
+.pie__linea { display: flex; gap: 24px; align-items: flex-start; }
+.pie__linea a { color: var(--color-tinta-2); text-decoration: none; }

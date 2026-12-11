@@ -148,3 +148,10 @@
   .formulario__form[data-estado="gracias"] { opacity: 0; }
   .formulario__gracias { animation: formulario-funde var(--movimiento-duracion-200) var(--movimiento-curva-lineal) var(--movimiento-duracion-200) both; }
 }
+
+/* La página de la encuesta (DesInicial, 1.2.0): título, aviso de recargar Gmail y el formulario sobre 690 px. */
+.pagina-encuesta { padding: clamp(64px, 7vw, 100px) var(--seccion-margen); min-height: 640px; }
+.pagina-encuesta__in { max-width: var(--ancho-texto); margin: 0 auto; }
+.pagina-encuesta__titulo { margin: 0; font-size: var(--tipo-tamano-40); line-height: 1.1; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.005em; text-wrap: balance; }
+.pagina-encuesta__aviso { margin: 24px 0 0; display: flex; gap: 12px; align-items: flex-start; background: var(--color-fondo-2); border-radius: var(--radio-captura); padding: 14px 18px; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-tinta); }
+.pagina-encuesta__aviso .i-recargar { flex: none; margin-top: 1px; }

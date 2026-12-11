@@ -83,3 +83,16 @@ test('las piezas no llevan texto propio: todo lo visible viene de las entradas',
     assert.ok(entradas.includes(palabra) || /^\$?[\d,.]+$/.test(palabra), `«${palabra}» no viene de las entradas`);
   }
 });
+
+test('paginaEncuesta y pieMinimo (1.2.0): título, aviso de recargar y pie sin columnas', async () => {
+  const { paginaEncuesta, pieMinimo, raw } = await import('../src/piezas/index.js');
+  const h = String(paginaEncuesta({ titulo: 'Lamentamos que te vayas', aviso: 'Recarga Gmail.', formulario: raw('<div class="formulario"></div>') }));
+  assert.match(h, /^<main class="pagina-encuesta">/);
+  assert.match(h, /<h1 class="pagina-encuesta__titulo">Lamentamos que te vayas<\/h1>/);
+  assert.match(h, /<p class="pagina-encuesta__aviso"><svg class="i-recargar"[^>]*aria-hidden="true"[\s\S]*?<span>Recarga Gmail\.<\/span><\/p>/);
+  assert.doesNotMatch(String(paginaEncuesta({ titulo: 'T', formulario: raw('') })), /pagina-encuesta__aviso/);
+  const p = String(pieMinimo({ marca: 'IntegrationNode', legal: 'No afiliado', enlaces: [{ texto: 'Privacidad', href: '/p' }], copia: '© 2026' }));
+  assert.match(p, /<footer class="pie pie--minimo">/);
+  assert.match(p, /<div class="pie__linea"><a href="\/p">Privacidad<\/a><span>© 2026<\/span><\/div>/);
+  assert.doesNotMatch(p, /pie__col/);
+});
