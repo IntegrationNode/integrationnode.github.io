@@ -13,10 +13,10 @@ import { boton, enlace, segmentos } from './boton.js';
 export const hero = ({ titulo, subtitulo, accion, secundario, lineas = [], insignia, escenario, claseEscenario = '' }) => html`<section class="hero">
 <h1 class="hero__titulo">${titulo}</h1>
 <p class="hero__sub">${subtitulo}</p>
-<div class="acciones hero__acciones">
-${boton({ ...accion, extra: { ...accion.extra, 'data-umbral-barra': true } })}
+${accion || secundario ? html`<div class="acciones hero__acciones">
+${accion ? boton({ ...accion, extra: { ...accion.extra, 'data-umbral-barra': true } }) : ''}
 ${secundario ? enlace({ ...secundario, clase: 'acciones__enlace' }) : ''}
-</div>
+</div>` : ''}
 <div class="lineas lineas--apiladas hero__lineas">
 ${lineas.map((l) => html`<p>${segmentos(l)}</p>`)}
 ${insignia ? html`<a class="hero__destacada" href="${insignia.href}">${ICON.sello}${insignia.texto}</a>` : ''}

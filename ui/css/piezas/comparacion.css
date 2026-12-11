@@ -1,0 +1,31 @@
+/* Comparativa y Alternativa (1.2.0): las dos tarjetas comparadas y el bloque negro de dos columnas. */
+.seccion--arriba { padding-top: 72px; padding-bottom: 0; }
+.comparacion { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.comparacion__tarjeta { grid-row: span 5; display: grid; grid-template-rows: subgrid; gap: 20px; background: var(--color-fondo-2); border-radius: var(--radio-tarjeta); padding: 40px; margin-bottom: 24px; }
+.comparacion__titulo { margin: 0; font-size: var(--tipo-tamano-28); line-height: 1.14; font-weight: var(--tipo-peso-titulo); }
+.comparacion__texto { margin: 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.comparacion__enlace { display: inline-flex; padding-top: 12px; font-size: var(--tipo-tamano-17); }
+.comparacion__sub { margin: 0; align-self: end; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); font-weight: var(--tipo-peso-titulo); }
+.comparacion__lista { list-style: none; margin: 0; padding: 20px 0 0; border-top: 1px solid var(--color-linea); display: flex; flex-direction: column; gap: 12px; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.comparacion__lista li { display: flex; gap: 10px; }
+.comparacion__lista svg { flex: none; margin-top: 3px; color: var(--color-tinta); }
+.comparacion__lista .i-no { color: var(--color-gris-2); }
+.comparacion__tarjeta--destacada .comparacion__lista .i-check { color: var(--color-acento); }
+
+.negro-dos__cabeza { margin: 0 auto; text-align: center; }
+.negro-dos { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.negro-dos__col { border-top: 1px solid var(--color-tinta-2); padding-top: 24px; color: var(--color-sobre-negro); }
+.negro-dos__col h3 { margin: 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); font-weight: var(--tipo-peso-titulo); }
+.negro-dos__col ol { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.negro-dos__col li { display: flex; gap: 16px; align-items: baseline; }
+.negro-dos__col li > span:first-child { flex: none; width: 16px; font-weight: var(--tipo-peso-titulo); color: var(--color-gris-2); }
+.negro-dos__frase { margin: 20px 0 0; font-size: var(--tipo-tamano-28); line-height: 1.21; font-weight: var(--tipo-peso-titulo); text-wrap: pretty; }
+.negro-dos__nota { max-width: var(--ancho-texto); margin: 56px auto 0; text-align: center; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris-oscuro); }
+.cierre__nota { max-width: var(--ancho-texto); margin: 56px auto 0; padding-top: 24px; border-top: 1px solid var(--color-linea); font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
+.cierre__nota .enlace { font-size: var(--tipo-tamano-14); }
+@media (max-width: 760px) {
+  .comparacion { grid-template-columns: 1fr; }
+  .comparacion__tarjeta { grid-row: auto; grid-template-rows: none; padding: 32px; }
+  .negro-dos { grid-template-columns: 1fr; gap: 40px; }
+  .negro-dos__frase { font-size: var(--tipo-tamano-24); }
+}

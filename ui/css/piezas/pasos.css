@@ -9,7 +9,12 @@
 .pasos__boton { margin: 40px 0 0 40px; }
 .pasos__img { flex: 0 1 auto; }
 .pasos__img .captura { width: 320px; }
+/* La nota bajo los pasos («No necesitas migrar datos», 1.2.0). */
+.pasos__nota { margin: 48px 0 0 40px; padding-top: 24px; border-top: 1px solid var(--color-linea); max-width: 52ch; }
+.pasos__nota h3 { margin: 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); font-weight: var(--tipo-peso-titulo); }
+.pasos__nota p { margin: 4px 0 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
 @media (max-width: 760px) {
+  .pasos__nota { order: 1; margin: 32px 0 0; }
   .pasos { flex-direction: column; align-items: stretch; }
   .pasos__txt { display: contents; }
   .pasos__lista { order: 1; }
