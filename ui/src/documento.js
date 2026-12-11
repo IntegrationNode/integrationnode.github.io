@@ -17,7 +17,8 @@ const metas = (prefijo, atributo, o = {}) => Object.entries(o).filter(([, v]) =>
 /**
  * documento({ idioma, pagina, meta, alternos, xDefault, canonical, indexar, cabecera, precios,
  *             recursos: { css, fuente, movimiento, interaccion }, scripts, interaccion, cuerpo })
- * meta: { titulo, descripcion, og, twitter, article, jsonld: [objetos] }
+ * meta: { titulo, descripcion, robots, og, twitter, article, jsonld: [objetos] }; `robots` (1.2.0), si viene, es la
+ * única etiqueta robots de la página (en lugar del noindex de `indexar: false`).
  */
 export function documento(o) {
   const m = o.meta || {};
@@ -28,7 +29,7 @@ export function documento(o) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${m.titulo}</title>
 ${m.descripcion ? html`<meta name="description" content="${m.descripcion}">` : ''}
-${o.indexar === false ? raw('<meta name="robots" content="noindex">') : ''}
+${m.robots ? html`<meta name="robots" content="${m.robots}">` : o.indexar === false ? raw('<meta name="robots" content="noindex">') : ''}
 <link rel="canonical" href="${o.canonical}">
 ${(o.alternos || []).map((a) => html`<link rel="alternate" hreflang="${a.idioma}" href="${a.url}">`)}
 ${o.xDefault ? html`<link rel="alternate" hreflang="x-default" href="${o.xDefault}">` : ''}

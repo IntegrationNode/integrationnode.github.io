@@ -60,6 +60,14 @@ test('el respaldo del movimiento solo se pide sin disparadores (R7)', () => {
   assert.match(s, /CSS\.supports\('animation-trigger: --t play-forwards'\)&&CSS\.supports\('timeline-trigger: --t view\(\)'\)/);
 });
 
+test('meta.robots manda: una sola etiqueta, también con indexar: false (1.2.0)', () => {
+  const con = String(documento({ ...base, meta: { ...base.meta, robots: 'index, follow' } }));
+  assert.match(con, /<meta name="robots" content="index, follow">/);
+  const sin = String(documento({ ...base, indexar: false, meta: { ...base.meta, robots: 'noindex, nofollow' } }));
+  assert.equal(sin.match(/<meta name="robots"/g).length, 1);
+  assert.match(sin, /<meta name="robots" content="noindex, nofollow">/);
+});
+
 test('noindex, sin precios y sin interacción', () => {
   const s = String(documento({ ...base, indexar: false, precios: false, interaccion: false }));
   assert.match(s, /<meta name="robots" content="noindex">/);

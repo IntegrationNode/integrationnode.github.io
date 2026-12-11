@@ -9,6 +9,16 @@ Versiones con [SemVer](https://semver.org/lang/es/), etiquetadas `ui-vX.Y.Z` en 
 
 Cada sitio fija la versión en su `package.json` (la URL del `.tgz` del release) y la sube cuando quiere.
 
+## 1.2.0 (sin publicar)
+
+Lo que la web de Gmail necesita para migrar sus páginas al sistema (spec 123). Nada de lo que ya se usa cambia: la
+galería y los ejemplos salen byte a byte igual que con la 1.1.0.
+
+- `construirSitio({ cabecera })` acepta también una función `(datos) => string`, que recibe lo mismo que el documento
+  (idioma, página, meta, canonical…) más `ctx` y `mod`: lo propio de cada página en el `<head>` (medición, favicon,
+  verificación, preloads). Una cadena sigue valiendo para todas.
+- `meta.robots`: si viene, es la única etiqueta `robots` de la página, en lugar del `noindex` de `indexar: false`.
+
 ## 1.1.0 (sin publicar)
 
 Para que un sitio use el build sin cambiar de aspecto y migre al sistema página a página (spec 122). Nada de lo

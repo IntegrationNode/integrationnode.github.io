@@ -103,6 +103,8 @@ function lastmodDe(raiz, ficheros, comunes) {
  * documento del paquete más ctx y mod. Una página con `export const sistema = true` usa el del paquete. Los
  * recursos del sistema (assets/ui/) solo se escriben si alguna página usa el documento del paquete.
  * comunes (1.1.0): rutas cuyo último commit también cuenta para el lastmod de cada página.
+ * cabecera (1.2.0): una cadena para todas las páginas o una función (datos) => string que recibe lo mismo que el
+ * documento (idioma, pagina, meta, canonical…) más ctx y mod: lo propio de cada página en el <head>.
  */
 export async function construirSitio(config) {
   const t0 = performance.now();
@@ -201,11 +203,12 @@ export async function construirSitio(config) {
         idioma: lang, pagina, meta, alternos, xDefault,
         canonical: absoluta(lang, ruta),
         indexar: mod.indexar !== false,
-        cabecera, precios: !!mod.precios,
+        precios: !!mod.precios,
         recursos: { css: recursos.css, fuente: fuentes['inter-latin.woff2'], movimiento: recursos.movimiento, interaccion: recursos.interaccion },
         interaccion: cuerpo.includes('data-interaccion'),
         cuerpo: raw(cuerpo),
       };
+      datos.cabecera = typeof cabecera === 'function' ? String(cabecera({ ...datos, ctx, mod }) ?? '') : cabecera;
       const html = usaSistema(mod)
         ? documento({
           ...datos,

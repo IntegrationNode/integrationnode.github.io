@@ -183,6 +183,20 @@ test('un sitio mixto: la página con sistema = true usa el documento del paquete
   } finally { borrar(); }
 });
 
+test('cabecera como función: lo propio de cada página e idioma en el <head> (1.2.0)', async () => {
+  const { raiz, borrar } = sitioBase({
+    'paginas/pricing.js': pagina({ ruta: 'pricing.html', extra: "export const precios = true; export const scripts = ['regional-pricing.js']; export const verificacion = 'abc';" }),
+  });
+  try {
+    await construirSitio(config(raiz, {
+      cabecera: ({ idioma, pagina: p, canonical, ctx, mod }) => `<!-- ${p} ${idioma} ${canonical} ${ctx.ruta} ${mod.verificacion || '-'} -->`,
+    }));
+    const es = readFileSync(join(raiz, 'dist', 'es', 'pricing.html'), 'utf8');
+    assert.match(es, /<!-- pricing es https:\/\/integrationnode.com\/gmail-odoo\/es\/pricing.html pricing.html abc -->/);
+    assert.match(readFileSync(join(raiz, 'dist', 'index.html'), 'utf8'), /<!-- index en https:\/\/integrationnode.com\/gmail-odoo\/ index.html - -->/);
+  } finally { borrar(); }
+});
+
 const git = (raiz, args, fecha) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], {
   cwd: raiz, stdio: 'ignore', env: { ...process.env, GIT_COMMITTER_DATE: `${fecha}T12:00:00Z`, GIT_AUTHOR_DATE: `${fecha}T12:00:00Z` },
 });
