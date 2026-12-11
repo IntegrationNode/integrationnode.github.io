@@ -133,6 +133,20 @@
       // Grupos de casillas obligatorios: <fieldset data-obligatorio data-error="…"> con al menos una marcada.
       var grupos = function () { return Array.prototype.slice.call(f.querySelectorAll('fieldset[data-obligatorio]')); };
       var grupoBien = function (g) { return !!g.querySelector('input:checked'); };
+      // Un texto con solo espacios no vale como respuesta (1.2.0). El campo de «Otro» (dentro de
+      // .formulario__otro, junto a su casilla) solo es obligatorio cuando su casilla está marcada.
+      var esTexto = function (c) { return c.tagName === 'TEXTAREA' || /^(text|email|search|url|tel)$/.test(c.type); };
+      var vacio = function (c) { return esTexto(c) && !c.value.trim(); };
+      var casillaDeOtro = function (c) {
+        var o = c.closest('.formulario__otro');
+        var m = o && o.querySelector('input[type="checkbox"]');
+        return m && m !== c ? m : null;
+      };
+      function malo(c) {
+        var casilla = casillaDeOtro(c);
+        if (casilla) return casilla.checked && vacio(c);
+        return !c.checkValidity() || (c.required && vacio(c));
+      }
       function error(c, mostrar) {
         // El mensaje de error es el primer id de aria-describedby (detrás puede ir una pista).
         var p = document.getElementById((c.getAttribute('aria-describedby') || '').split(/\s+/)[0]);
@@ -147,7 +161,7 @@
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         if (f.getAttribute('data-estado') === 'enviando') return;
-        var malos = campos().filter(function (c) { return !c.checkValidity(); });
+        var malos = campos().filter(malo);
         campos().forEach(function (c) { error(c, malos.indexOf(c) !== -1); });
         grupos().forEach(function (g) {
           var bien = grupoBien(g);
@@ -164,7 +178,11 @@
       });
       f.addEventListener('input', function (e) {
         var c = e.target;
-        if (c.getAttribute('aria-invalid') === 'true' && c.checkValidity()) error(c, false);
+        if (c.getAttribute('aria-invalid') === 'true' && !malo(c)) error(c, false);
+        // Desmarcar «Otro» quita el error de su campo.
+        var o = c.type === 'checkbox' && c.closest('.formulario__otro');
+        var campoOtro = o && o.querySelector('.formulario__otro-campo input');
+        if (campoOtro && campoOtro.getAttribute('aria-invalid') === 'true' && !malo(campoOtro)) error(campoOtro, false);
         var g = c.closest('fieldset[data-obligatorio]');
         if (g && g.getAttribute('aria-invalid') === 'true' && grupoBien(g)) error(g, false);
         if (f.getAttribute('data-estado') === 'faltan' && !f.querySelector('[aria-invalid="true"]')) f.removeAttribute('data-estado');

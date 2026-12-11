@@ -7,6 +7,8 @@
 <label for="nombre">Nombre</label><input id="nombre" name="nombre" required data-error="Escribe tu nombre." aria-describedby="nombre-error"><p id="nombre-error" hidden></p>
 <label for="correo">Correo</label><input id="correo" name="correo" type="email" required data-error="Escribe un correo válido." aria-describedby="correo-error"><p id="correo-error" hidden></p>
 <fieldset id="motivos" data-obligatorio data-error="Elige al menos un motivo." aria-describedby="motivos-error"><legend>Motivos</legend><input type="checkbox" id="m1" name="m"><label for="m1">Uno</label></fieldset><p id="motivos-error" hidden></p>
+<label for="mejorar">Mejorar</label><textarea id="mejorar" name="mejorar" required data-error="Cuéntanos qué mejorar." aria-describedby="mejorar-error"></textarea><p id="mejorar-error" hidden></p>
+<div class="formulario__otro"><input type="checkbox" id="otro" name="m" value="__other_option__"><label for="otro">Otro:</label><div class="formulario__otro-campo"><input type="text" id="otro-texto" aria-label="Otro motivo" data-error="Cuéntanos el otro motivo." aria-describedby="otro-texto-error"><p id="otro-texto-error" hidden></p></div></div>
 <button id="enviar">Enviar</button></form><p id="gracias" hidden>Gracias</p>
 <div id="seccion" style="height:2000px">x</div><div id="features">f</div>
 </body></html>

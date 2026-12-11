@@ -34,6 +34,9 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   tachado) y la insignia del descuento por país, como las tarjetas.
 - Prosa: los iconos de las notas (`ICON.info` e `ICON.aviso`) y la fecha bajo cada versión del historial
   (`.fecha-version`). `lecturaArticulo` sin `fecha` ni `firma` no pinta la línea de fecha.
+- La validación de los formularios (`interaccion.js`) es más estricta en dos casos: un texto obligatorio con solo
+  espacios no vale, y el campo de «Otro» (`.formulario__otro`) es obligatorio solo con su casilla marcada (desmarcarla
+  quita su error). Para la encuesta de desinstalación y los formularios del hub.
 - El índice de la guía marca la sección al desplazarse (antes, con IntersectionObserver, se quedaba en una anterior
   tras un salto largo).
 
