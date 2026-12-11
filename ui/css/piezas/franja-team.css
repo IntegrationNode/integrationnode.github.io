@@ -13,8 +13,9 @@
 }
 @media (max-width: 760px) {
   .franja-team { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 32px; }
+  /* La unidad («/miejsce/miesiąc») baja de línea si no cabe (1.2.0: a 320 y 360 px en polaco desbordaba). */
+  .franja-team .cifra { white-space: normal; }
 }
 @media (max-width: 359px) {
   .franja-team { padding: 28px 24px; }
-  .franja-team .cifra { white-space: normal; }
 }

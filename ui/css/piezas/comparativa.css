@@ -1,6 +1,7 @@
 /* Tabla de la Comparativa (Comparativa B, TablaMovilB) y su cabecera pegada (ficha 14, MovCabeceraB). */
 .comparativa__caja { margin-top: 40px; }
-.comparativa__tabla { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); font-variant-numeric: tabular-nums; }
+.comparativa__tabla { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+.comparativa__tabla td { font-variant-numeric: tabular-nums; }
 .comparativa__c1 { width: 40%; }
 .comparativa__tabla th, .comparativa__tabla td { text-align: left; vertical-align: top; font-weight: var(--tipo-peso-normal); padding: 16px 32px 16px 0; border-top: 1px solid var(--color-linea); }
 /* La cabecera se pega bajo la barra flotante (52 px a 12 px del borde): 64 px. */

@@ -30,7 +30,7 @@ test('tablaPrecios: tabla real con cabeceras, «incluido» con nombre y el preci
     nota: { texto: 'Team en una nota.', enlace: enl('Ver el plan de equipo', 'team.html') },
   }));
   sinMalo(h);
-  assert.match(h, /<table class="tabla-precios">/);
+  assert.match(h, /<table class="tabla-precios" aria-labelledby="[^"]+">/);
   assert.equal((h.match(/<th scope="col"/g) || []).length, 3);
   assert.match(h, /<th scope="rowgroup" colspan="3"/);
   assert.match(h, /<th scope="row">/);

@@ -61,6 +61,12 @@
   function desplegables() {
     document.querySelectorAll('[popover]').forEach(function (p) {
       cerrarAlPulsarEnlace(p, function () { if (p.hidePopover) p.hidePopover(); });
+      // Si el Tab sale del desplegable (ni a él ni a su botón), se cierra: así no queda abierto tapando la página.
+      p.addEventListener('focusout', function (e) {
+        var a = e.relatedTarget;
+        if (!a || p.contains(a) || a.getAttribute('popovertarget') === p.id) return;
+        if (p.matches(':popover-open') && p.hidePopover) p.hidePopover();
+      });
     });
   }
 
@@ -100,6 +106,15 @@
     var dialogo = document.querySelector('dialog[data-visor-dialogo]');
     if (!dialogo) return;
     var origen = null;
+    // En móvil la captura no se amplía: deja de ser un botón (ni foco ni anuncio de algo que no hace nada).
+    var segunTamano = function () {
+      document.querySelectorAll('[data-visor]').forEach(function (b) {
+        if (ESCRITORIO.matches) { b.removeAttribute('tabindex'); b.removeAttribute('role'); }
+        else { b.setAttribute('tabindex', '-1'); b.setAttribute('role', 'presentation'); }
+      });
+    };
+    segunTamano();
+    ESCRITORIO.addEventListener('change', segunTamano);
     document.querySelectorAll('[data-visor]').forEach(function (b) {
       b.addEventListener('click', function () {
         if (!ESCRITORIO.matches) return; // en móvil la captura ya ocupa el ancho: no se amplía
@@ -205,12 +220,14 @@
       });
       new MutationObserver(function () {
         var enviando = f.getAttribute('data-estado') === 'enviando';
+        var redAviso = f.querySelector('.formulario__red');
+        if (redAviso && f.getAttribute('data-estado') !== 'error') redAviso.hidden = true;
         var botones = f.querySelectorAll('button[type="submit"], button:not([type])');
         botones.forEach(function (b) { b.disabled = enviando; });
         if (f.getAttribute('data-estado') === 'error') {
           // Al desactivarse, el botón perdió el foco: vuelve a él, y el aviso se reescribe para que se anuncie.
           var red = f.querySelector('.formulario__red');
-          if (red) { var texto = red.innerHTML; red.innerHTML = ''; setTimeout(function () { red.innerHTML = texto; }, 60); }
+          if (red) { red.hidden = false; var texto = red.innerHTML; red.innerHTML = ''; setTimeout(function () { red.innerHTML = texto; }, 60); }
           if (botones[0] && (!document.activeElement || document.activeElement === document.body)) botones[0].focus();
         }
         if (f.getAttribute('data-estado') !== 'gracias') return;

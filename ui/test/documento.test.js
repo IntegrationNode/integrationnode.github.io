@@ -36,7 +36,8 @@ test('cabecera completa de la página', () => {
   assert.match(s, /<meta name="twitter:card" content="summary_large_image">/);
   assert.match(s, /<meta property="article:published_time" content="2026-11-01">/);
   assert.match(s, /googletagmanager/);
-  assert.match(s, /<style id="regional-pricing-hide">\[data-plan\]\[data-price\], \[data-plan\]\[data-anchor\] \{ opacity: 0; \}<\/style>/);
+  assert.match(s, /<style id="regional-pricing-hide">\[data-plan\]\[data-price\], \[data-plan\]\[data-anchor\] \{ opacity: 0; animation: ui-precio-visible 0s 4s forwards; \}/);
+  assert.match(s, /<noscript><style>\[data-plan\]\[data-price\], \[data-plan\]\[data-anchor\] \{ opacity: 1 !important; \}<\/style><\/noscript>/);
   assert.match(s, /<body data-pagina="pricing">/);
   assert.doesNotMatch(s, /noindex/);
 });
@@ -73,4 +74,12 @@ test('noindex, sin precios y sin interacción', () => {
   assert.match(s, /<meta name="robots" content="noindex">/);
   assert.doesNotMatch(s, /regional-pricing-hide/);
   assert.doesNotMatch(s, /interaccion\.1\.js/);
+});
+
+test('el primer <main> sin id recibe id="contenido" para «Saltar al contenido» (1.2.0)', async () => {
+  const { documento } = await import('../src/documento.js');
+  const { raw } = await import('../src/html.js');
+  const base = { idioma: 'es', pagina: 'x', meta: { titulo: 'T' }, canonical: 'https://x/', recursos: { css: 'a.css', fuente: 'f.woff2' } };
+  assert.match(String(documento({ ...base, cuerpo: raw('<header></header><main class="m"></main>') })), /<main id="contenido" class="m">/);
+  assert.match(String(documento({ ...base, cuerpo: raw('<main id="otro"></main>') })), /<main id="otro">/);
 });

@@ -57,3 +57,7 @@ a {
 
 /* Los botones heredan la letra de la página: sin esto, Chrome les da 13,33 px y sus iconos lo heredan (spec 123). */
 button { font: inherit; }
+/* «Saltar al contenido» (1.2.0): el primer enlace de la página, oculto hasta que recibe el foco con el teclado.
+   Lleva a <main id="contenido">, que pone el documento. */
+.saltar { position: absolute; z-index: 100; top: 8px; left: 8px; padding: 10px 16px; border-radius: var(--radio-pildora); background: var(--color-tinta); color: var(--color-fondo); font-size: var(--tipo-tamano-14); text-decoration: none; translate: 0 -200%; }
+.saltar:focus-visible { translate: 0 0; }

@@ -30,8 +30,8 @@ function valor(v, columna, etiquetas) {
 export function tablaPrecios({ id, titulo, etiquetaFuncion, etiquetas, columnas, grupos, nota }) {
   const n = columnas.length + 1;
   return html`<section class="seccion tabla-precios-seccion"${id ? html` id="${id}"` : ''}><div class="contenedor contenedor--precios">
-<h2 class="titulo-seccion titulo-seccion--centro">${titulo}</h2>
-<table class="tabla-precios">
+<h2 class="titulo-seccion titulo-seccion--centro" id="${id || 'tabla-precios'}-titulo">${titulo}</h2>
+<table class="tabla-precios" aria-labelledby="${id || 'tabla-precios'}-titulo">
 <thead><tr><th scope="col" class="tabla-precios__esquina"><span class="sr-only">${etiquetaFuncion}</span></th>${columnas.map((c) => html`<th scope="col" class="tabla-precios__plan"><span class="tabla-precios__nombre">${c.nombre}</span>${c.precio ? html`<span class="${c.destacado ? 'tabla-precios__precio tabla-precios__precio--destacado' : 'tabla-precios__precio'}">${importe(c.precio)}${c.precio.per ? html` ${c.precio.per}` : ''}</span>` : ''}</th>`)}</tr></thead>
 ${grupos.map((g) => html`<tbody>
 <tr><th scope="rowgroup" colspan="${n}" class="tabla-precios__grupo">${g.titulo}</th></tr>

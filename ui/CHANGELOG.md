@@ -58,6 +58,12 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   una sola cara de respaldo de Inter (había dos con el mismo nombre). Los planes solo quitan su relleno de abajo si
   los sigue otra sección gris, y las cabeceras fijas de las tablas se pegan bajo lo que de verdad queda fijo
   (`--alto-pegado`: 64 px con barra flotante, 0 sin ella).
+- Revisión de criterio (harden y accesibilidad): «Saltar al contenido» (`.saltar` en base.css; el documento pone
+  `id="contenido"` al primer `<main>` sin id; el texto lo pone cada sitio); los precios se enseñan solos a los 4 s si el
+  script no llega; la tabla de precios con nombre (`aria-labelledby` a su título); cifras tabulares solo en las celdas
+  (en las filas los guiones se ensanchaban); el periodo elegido se ve en colores forzados; los desplegables se cierran
+  cuando el Tab sale de ellos; en móvil, las capturas del visor dejan de ser botones; el aviso de error de red quita su
+  `hidden`; la unidad de la franja de Team baja de línea en móvil.
 - El índice de la guía marca la sección al desplazarse (antes, con IntersectionObserver, se quedaba en una anterior
   tras un salto largo).
 

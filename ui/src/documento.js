@@ -10,7 +10,8 @@ export const jsonLd = (obj) => raw(JSON.stringify(obj).replace(/</g, '\\u003c'))
 const cargaRespaldo = (src) => raw(`<script>if(!(window.CSS&&CSS.supports('animation-trigger: --t play-forwards')&&CSS.supports('timeline-trigger: --t view()'))){var s=document.createElement('script');s.src=${JSON.stringify(src)};document.head.appendChild(s)}</script>`);
 
 // Sin JavaScript no hay script de precios que los enseñe: el <noscript> deja ver el precio escrito en el HTML (1.2.0).
-const ESTILO_PRECIOS = raw('<style id="regional-pricing-hide">[data-plan][data-price], [data-plan][data-anchor] { opacity: 0; }</style>\n<noscript><style>[data-plan][data-price], [data-plan][data-anchor] { opacity: 1 !important; }</style></noscript>');
+// Si el script no llega (bloqueado, caído, con error), a los 4 s el CSS los enseña igual con el precio del HTML.
+const ESTILO_PRECIOS = raw('<style id="regional-pricing-hide">[data-plan][data-price], [data-plan][data-anchor] { opacity: 0; animation: ui-precio-visible 0s 4s forwards; } @keyframes ui-precio-visible { to { opacity: 1; } }</style>\n<noscript><style>[data-plan][data-price], [data-plan][data-anchor] { opacity: 1 !important; }</style></noscript>');
 
 const metas = (prefijo, atributo, o = {}) => Object.entries(o).filter(([, v]) => v != null)
   .map(([k, v]) => html`<meta${attrs({ [atributo]: `${prefijo}:${k}`, content: v })}>`);
@@ -21,6 +22,9 @@ const metas = (prefijo, atributo, o = {}) => Object.entries(o).filter(([, v]) =>
  * meta: { titulo, descripcion, robots, og, twitter, article, jsonld: [objetos] }; `robots` (1.2.0), si viene, es la
  * única etiqueta robots de la página (en lugar del noindex de `indexar: false`).
  */
+/** El primer <main> sin id recibe id="contenido": el destino del enlace «Saltar al contenido» de cada sitio (1.2.0). */
+const conDestino = (cuerpo) => raw(String(cuerpo).replace(/<main(?![^>]*\sid=)/, '<main id="contenido"'));
+
 export function documento(o) {
   const m = o.meta || {};
   return html`<!DOCTYPE html>
@@ -47,7 +51,7 @@ ${o.interaccion ? html`<script defer src="${o.recursos.interaccion}"></script>` 
 ${(o.scripts || []).map((s) => html`<script defer src="${s}"></script>`)}
 </head>
 <body data-pagina="${o.pagina}">
-${o.cuerpo}
+${conDestino(o.cuerpo)}
 </body>
 </html>
 `;
