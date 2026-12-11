@@ -16,7 +16,7 @@ function cifra(p, { grande = false } = {}) {
     ? html`<span data-plan="${p.plan}" data-price="${p.clave}">${d.num}</span>`
     : html`${d.num}`;
   const ancla = p.plan
-    ? html`<s class="price-anchor"${raw(' hidden')}><span class="sr-only">${p.anterior}</span><span class="anchor-currency">${d.pre}</span><span data-plan="${p.plan}" data-anchor="${p.clave}">${d.num}</span>${d.post}</s>`
+    ? html`<s class="price-anchor tramos__ancla"${raw(' hidden')}><span class="sr-only">${p.anterior}</span><span class="anchor-currency">${d.pre}</span><span data-plan="${p.plan}" data-anchor="${p.clave}">${d.num}</span>${d.post}</s>`
     : p.ancla ? html`<s class="price-anchor tramos__ancla"><span class="sr-only">${p.anterior}</span>${p.ancla}</s>` : '';
   return html`<span class="tramos__importe">${ancla}<b class="${cls('tramos__cifra', grande && 'tramos__cifra--grande')}">${d.pre}${num}${d.post}<span class="tramos__unidad"> ${p.per}</span></b></span>`;
 }

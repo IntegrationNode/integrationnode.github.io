@@ -1,6 +1,6 @@
 /* Páginas de lectura: índice del blog (LecturaBlogB), artículo (LecturaArticuloB, capturas a 920 px) y guía
    (LecturaGuiaA con el índice de MovLeerGuiaB), su salida y el texto (.prosa) de los fragmentos. Fichas 30-33. */
-.lectura__h1 { margin: 0; font-size: var(--tipo-tamano-display); line-height: 1.05; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.02em; }
+.lectura__h1 { overflow-wrap: anywhere; margin: 0; font-size: var(--tipo-tamano-display); line-height: 1.05; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.02em; }
 .lectura__fecha { margin: 14px 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
 
 /* Índice del blog */
@@ -37,7 +37,7 @@
 .lectura__volver { font-size: var(--tipo-tamano-14); }
 .lectura__volver + .lectura-articulo__titulo { margin-top: 24px; }
 .lectura__volver .i-chev-izq { flex: none; margin-right: 6px; }
-.lectura-articulo__titulo { margin: 0; font-size: var(--tipo-tamano-seccion); line-height: 1.07; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.01em; text-wrap: balance; }
+.lectura-articulo__titulo { overflow-wrap: anywhere; margin: 0; font-size: var(--tipo-tamano-seccion); line-height: 1.07; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.01em; text-wrap: balance; }
 .lectura-articulo__meta { margin: 20px 0 0; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
 .lectura-articulo__prosa { margin-top: 48px; }
 .lectura-articulo__titulo + .lectura-articulo__prosa { margin-top: 24px; }
@@ -46,6 +46,7 @@
 .prosa { font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); color: var(--color-tinta); overflow-wrap: break-word; }
 /* Un correo o una dirección sin espacios no desborda a 320 px (1.2.0). */
 .prosa a, .prosa code { overflow-wrap: anywhere; }
+.prosa code { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .prosa > :first-child { margin-top: 0; }
 .prosa p { margin: 0 0 20px; }
 .prosa .entradilla { margin-bottom: 8px; font-size: var(--tipo-tamano-21); line-height: 1.4; }
@@ -72,6 +73,12 @@
 /* Capturas a 920 px sobre el texto de 690 (artículo B). */
 .prosa .ancha { margin-left: -115px; margin-right: -115px; }
 .prosa .ancha figcaption { padding: 0 115px; }
+/* La captura de 920 px solo cabe con la ventana de 968 px o más; por debajo va al ancho del texto (1.2.0: a 768 px
+   llegaba a 844). */
+@media (max-width: 967px) {
+  .prosa .ancha { margin-left: 0; margin-right: 0; }
+  .prosa .ancha figcaption { padding: 0; }
+}
 .prosa code { font-family: var(--tipo-familia-mono); font-size: var(--tipo-tamano-14); letter-spacing: 0; background: var(--color-fondo-2); border-radius: var(--radio-casilla); padding: 2px 6px; overflow-wrap: anywhere; }
 .prosa .ruta .fl { color: var(--color-gris-2); padding: 0 2px; }
 .prosa .nota { display: flex; gap: 14px; margin: 28px 0 32px; padding: 20px 24px; background: var(--color-fondo-2); border-radius: var(--radio-nota); }

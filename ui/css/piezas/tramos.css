@@ -9,7 +9,9 @@
 .tramos__h3 { margin: 0; font-size: var(--tipo-tamano-21); font-weight: var(--tipo-peso-titulo); letter-spacing: 0; }
 .tramos__nota { font-size: var(--tipo-tamano-14); color: var(--color-tinta-2); }
 .tramos__celda { display: flex; flex-direction: column; gap: 4px; }
-.tramos__importe { white-space: nowrap; }
+/* El precio de antes (con descuento por país) y el de ahora, separados y en dos líneas si no caben (1.2.0). */
+.tramos__importe { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.tramos__importe > * { white-space: nowrap; }
 .tramos__cifra { font-size: var(--tipo-tamano-28); font-weight: var(--tipo-peso-titulo); font-variant-numeric: tabular-nums; letter-spacing: -0.005em; }
 .tramos__unidad { font-size: var(--tipo-tamano-17); font-weight: var(--tipo-peso-normal); color: var(--color-gris); letter-spacing: 0; }
 .tramos__lineas { margin: 0; padding-top: 20px; border-top: 1px solid var(--color-linea); font-size: var(--tipo-tamano-14); line-height: 1.6; color: var(--color-gris); }
@@ -57,7 +59,7 @@
 
 @media (max-width: 760px) {
   .tramos__tarjeta, .tramos--periodo .tramos__tarjeta { padding: 8px 24px 24px; }
-  .tramos__fila, .tramos--periodo .tramos__fila { grid-template-columns: 1fr 1fr; row-gap: 12px; column-gap: 16px; }
+  .tramos__fila, .tramos--periodo .tramos__fila { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 12px; column-gap: 16px; }
   .tramos__nombre { grid-column: 1 / -1; }
   .tramos__fila--cabeza { font-size: var(--tipo-tamano-12); }
   .tramos__fila--cabeza > :first-child { display: none; }
@@ -79,6 +81,6 @@
 @media (max-width: 359px) {
   .tramos__tarjeta, .tramos--periodo .tramos__tarjeta { padding: 8px 16px 20px; }
   .tramos__fila, .tramos--periodo .tramos__fila { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .tramos__importe { white-space: normal; }
   .tramos__cifra, .tramos__cifra--grande { font-size: var(--tipo-tamano-21); }
+  .tramos__importe > * { white-space: normal; }
 }

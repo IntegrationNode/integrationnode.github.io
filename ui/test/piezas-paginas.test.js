@@ -101,7 +101,7 @@ test('tablaTramos sin selector: los dos importes por fila con el marcado de Team
   sinMalo(h);
   assert.match(h, /\$<span data-plan="team" data-price="t1m">19<\/span>/);
   assert.match(h, /\$<span data-plan="team" data-price="t1a">182,40<\/span>/);
-  assert.match(h, /<s class="price-anchor" hidden>.*?data-anchor="t1m">19<\/span>/);
+  assert.match(h, /<s class="price-anchor tramos__ancla" hidden>.*?data-anchor="t1m">19<\/span>/);
   assert.match(etiqueta(h, /<a [^>]*>Prueba gratis/), /data-team-checkout/);
   // Dentro de role="table" solo hay filas (aria-required-children).
   const tabla = h.slice(h.indexOf('role="table"'), h.indexOf('<p class="lineas'));
