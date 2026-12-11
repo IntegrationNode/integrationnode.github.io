@@ -108,3 +108,7 @@
 @media (prefers-reduced-motion: reduce) {
   .nav-global__idioma svg, .nav-producto__secciones svg { transition: none; }
 }
+
+/* Lo que queda fijo arriba al desplazarse: la barra flotante (64 px) si la página la tiene; las cabeceras fijas de las
+   tablas se pegan debajo (1.2.0: antes, siempre a 64 px, dejaban una franja vacía en Precios y Comparativa). */
+:root:has(.barra-flotante) { --alto-pegado: 64px; }

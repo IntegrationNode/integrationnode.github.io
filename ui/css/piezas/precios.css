@@ -1,5 +1,7 @@
 /* Precios (Precios elegida; Estados del precio: ancla A, tarjeta B) y selector Mensual / Anual solo CSS (ficha 13). */
-.seccion.planes { padding-bottom: 0; }
+/* Sin relleno abajo solo si sigue otra sección gris (la portada); en Precios la sigue la tabla blanca y el enlace
+   «Ver la comparación completa» se salía de su sección (1.2.0). */
+.seccion.planes:has(+ .seccion--gris) { padding-bottom: 0; }
 .periodo-caja { margin-top: 40px; display: flex; justify-content: center; }
 .periodo { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 3px; border: 0; border-radius: var(--radio-pildora); background: var(--color-fondo-selector); min-inline-size: 0; }
 .periodo input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; appearance: none; border: 0; border-radius: 0; }

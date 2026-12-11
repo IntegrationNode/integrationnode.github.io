@@ -55,7 +55,9 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   columnas `minmax(0, 1fr)` y el precio anterior separado del nuevo (y con la clase `tramos__ancla` también el oculto),
   los segmentos de `.lineas` como cajas que bajan enteras, la franja de Team en dos filas entre 761 y 1024 px, las
   capturas de 920 px solo desde 968 px de ventana y los títulos de lectura que se parten si una sola palabra no cabe;
-  una sola cara de respaldo de Inter (había dos con el mismo nombre).
+  una sola cara de respaldo de Inter (había dos con el mismo nombre). Los planes solo quitan su relleno de abajo si
+  los sigue otra sección gris, y las cabeceras fijas de las tablas se pegan bajo lo que de verdad queda fijo
+  (`--alto-pegado`: 64 px con barra flotante, 0 sin ella).
 - El índice de la guía marca la sección al desplazarse (antes, con IntersectionObserver, se quedaba en una anterior
   tras un salto largo).
 

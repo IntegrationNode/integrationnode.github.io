@@ -1,7 +1,7 @@
 /* Tabla de funciones de Precios: Gratis y Plus, Team en una nota (TablaB, TablaBMovil). */
 .tabla-precios { width: 100%; margin-top: 56px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 /* Se pega bajo la barra flotante (52 px a 12 px del borde), como la de la Comparativa (ficha 14). */
-.tabla-precios thead { position: sticky; top: 64px; z-index: 1; background: var(--color-fondo); }
+.tabla-precios thead { position: sticky; top: var(--alto-pegado, 0px); z-index: 1; background: var(--color-fondo); }
 .tabla-precios th, .tabla-precios td { font-weight: var(--tipo-peso-normal); }
 .tabla-precios__esquina { padding: 0; }
 .tabla-precios__plan { width: 190px; padding: 0 0 20px; text-align: center; vertical-align: bottom; }
