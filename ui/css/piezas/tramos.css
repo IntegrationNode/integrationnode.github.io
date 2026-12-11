@@ -12,6 +12,10 @@
 /* El precio de antes (con descuento por país) y el de ahora, separados y en dos líneas si no caben (1.2.0). */
 .tramos__importe { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
 .tramos__importe > * { white-space: nowrap; }
+/* En la tabla de dos columnas (mensual y anual a la vista), el precio de antes va siempre encima del de ahora: si se
+   partiera solo donde no cabe, unas celdas quedarían en una línea y otras en dos (el anual de tres cifras en alemán,
+   italiano o polaco a 1440 px). Sin descuento no hay precio de antes y la celda no cambia. */
+.tramos--doble .tramos__importe { flex-direction: column; align-items: flex-start; }
 .tramos__cifra { font-size: var(--tipo-tamano-28); font-weight: var(--tipo-peso-titulo); font-variant-numeric: tabular-nums; letter-spacing: -0.005em; }
 .tramos__unidad { font-size: var(--tipo-tamano-17); font-weight: var(--tipo-peso-normal); color: var(--color-gris); letter-spacing: 0; }
 .tramos__lineas { margin: 0; padding-top: 20px; border-top: 1px solid var(--color-linea); font-size: var(--tipo-tamano-14); line-height: 1.6; color: var(--color-gris); }

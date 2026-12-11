@@ -52,7 +52,9 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   (`aria-describedby`, `aria-invalid`); al volver del panel de idiomas del ☰ el foco va al botón «Idioma»; los giros de
   las flechas y del «+» quietos con «reducir movimiento»; sin JavaScript, el `<noscript>` deja ver los precios.
 - Revisión de criterio (impeccable): sin desbordes con el descuento por país en ningún ancho: la tabla de tramos con
-  columnas `minmax(0, 1fr)` y el precio anterior separado del nuevo (y con la clase `tramos__ancla` también el oculto),
+  columnas `minmax(0, 1fr)` y el precio anterior separado del nuevo (y con la clase `tramos__ancla` también el oculto);
+  en la tabla de dos columnas (`tramos--doble`), el precio anterior siempre encima del nuevo, para que ninguna celda
+  quede en una línea y la de al lado en dos;
   los segmentos de `.lineas` como cajas que bajan enteras, la franja de Team en dos filas entre 761 y 1024 px, las
   capturas de 920 px solo desde 968 px de ventana y los títulos de lectura que se parten (`overflow-wrap: break-word`) si una sola palabra no cabe y el
   sitio no le puso un guion opcional;
