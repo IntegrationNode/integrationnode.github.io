@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "comprobacion": "tactil",
+    "elemento": "div.nav-global__in a.nav-global__marca",
+    "motivo": "marca de la barra global del diseño aprobado (spec 121); por debajo de 44 px, pero cumple WCAG 2.2 AA 2.5.8 (24 px) por la excepción de espaciado: un círculo de 24 px centrado en él no toca otro objetivo (spec 123). Igual en el hub (spec 124).",
+    "rutas": [
+      "index.html",
+      "services/index.html",
+      "services/thanks/index.html",
+      "outlook-odoo/index.html",
+      "outlook-odoo/thanks/index.html"
+    ]
+  },
+  {
+    "comprobacion": "tactil",
+    "elemento": "div.pie__col a",
+    "motivo": "enlaces del pie del diseño aprobado (spec 121); por debajo de 44 px, pero cumple WCAG 2.2 AA 2.5.8 (24 px) por la excepción de espaciado: un círculo de 24 px centrado en él no toca otro objetivo (spec 123). Igual en el hub (spec 124).",
+    "rutas": [
+      "index.html",
+      "services/index.html",
+      "services/thanks/index.html",
+      "outlook-odoo/index.html",
+      "outlook-odoo/thanks/index.html"
+    ]
+  }
+]
