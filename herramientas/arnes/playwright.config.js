@@ -33,6 +33,9 @@ export default defineConfig({
       // capturas sin cambios, 0 píxeles distintos (tras fijar los elementos sticky para la captura). Con ruido 0, el
       // máximo es 0: cualquier cambio real falla. Entre la máquina local y GitHub se mide en la aceptación (T033).
       maxDiffPixels: 0,
+      // Y por píxel, ninguna diferencia de color: con el 0.2 de Playwright por defecto, un fondo de #F5F5F7 a otro
+      // gris casi igual pasaba (prueba de T041, spec 124). Medido sin ruido en local y en GitHub el 12-dic.
+      threshold: 0,
       animations: 'disabled',
       caret: 'hide',
       scale: 'css',
