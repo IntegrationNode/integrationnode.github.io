@@ -216,10 +216,11 @@ const encuesta = (o = {}) => String(formulario({
   enviar: { texto: 'Enviar', enviando: 'Enviando…' }, errorRed: 'No se pudo enviar.', gracias: 'Gracias.', ...o,
 }));
 
-test('formulario: marcado de R13 (novalidate, data-*, aria-describedby y un error vacío por campo con su texto en data-error)', () => {
+test('formulario: marcado de R13 (data-*, aria-describedby y un error vacío por campo con su texto en data-error)', () => {
   const h = encuesta();
   const form = etiqueta(h, /<form[^>]*>/);
-  for (const a of ['novalidate', 'data-interaccion', 'data-formulario', 'id="survey"']) assert.ok(form.includes(a), `al <form> le falta ${a}`);
+  for (const a of ['data-interaccion', 'data-formulario', 'id="survey"']) assert.ok(form.includes(a), `al <form> le falta ${a}`);
+  assert.ok(!form.includes('novalidate'), 'sin JavaScript valida el navegador: novalidate lo pone interaccion.js (1.3.0)');
   assert.ok(!form.includes('data-estado'), 'sin estado, el formulario no lleva data-estado');
   const grupo = etiqueta(h, /<fieldset class="formulario__grupo" id="reasons"[^>]*>/);
   assert.match(grupo, /aria-describedby="reasons-error"/);
@@ -292,10 +293,21 @@ test('formulario: variantes de Servicios, Outlook y la guía (pista, tarjetas, p
     const g = etiqueta(h, new RegExp(`<fieldset class="formulario__grupo" id="${id}"[^>]*>`));
     for (const a of [`aria-describedby="${id}-error"`, 'aria-invalid="true"', 'data-obligatorio']) assert.ok(g.includes(a), `a ${id} le falta ${a}`);
   }
-  assert.match(h, /<label class="formulario__tarjeta"><input type="radio" name="outlook_use" value="web" id="wl-use-0"><span class="formulario__radio" aria-hidden="true"><\/span><span class="formulario__tarjeta-texto">In the browser<small>Outlook on the web<\/small>/);
+  assert.match(h, /<label class="formulario__tarjeta"><input type="radio" name="outlook_use" value="web" id="wl-use-0" required><span class="formulario__radio" aria-hidden="true"><\/span><span class="formulario__tarjeta-texto">In the browser<small>Outlook on the web<\/small>/);
   assert.doesNotMatch(h, /formulario__marca/, 'las píldoras de Outlook no llevan marca');
   assert.match(h, /<p class="formulario__nota">We use your email only for this.<\/p>/);
   assert.doesNotMatch(h, /formulario__gracias|data-gracias/, 'sin «Gracias»: la página lleva a otra');
+  for (const n of ['outlook_use', 'team_size']) {
+    for (const r of h.match(new RegExp(`<input type="radio" name="${n}"[^>]*>`, 'g'))) assert.match(r, / required/, `el radio ${n} obligatorio lleva required`);
+  }
+  assert.doesNotMatch(h, /<input type="hidden"|botcheck/, 'sin ocultos ni señuelo, no salen');
+  const conEnvio = lista({ ocultos: [{ nombre: 'access_key', valor: 'k' }, { nombre: 'src', valor: 'direct', id: 'src-field' }, { nombre: 'subject', valor: MALO }], senuelo: 'botcheck' });
+  sinMalo(conEnvio);
+  assert.match(conEnvio, /<input type="hidden" name="access_key" value="k">/);
+  assert.match(conEnvio, /<input type="hidden" name="src" value="direct" id="src-field">/);
+  assert.match(conEnvio, /<input type="checkbox" name="botcheck" class="formulario__senuelo" hidden tabindex="-1" autocomplete="off">/);
+  assert.ok(conEnvio.indexOf('name="access_key"') > conEnvio.indexOf('<form') && conEnvio.indexOf('botcheck') < conEnvio.indexOf('</form>'), 'ocultos y señuelo, dentro del <form>');
+  assert.doesNotMatch(String(formulario({ id: 'x', campos: [{ tipo: 'pildoras', id: 'p', nombre: 'p', etiqueta: 'P', opciones: [{ valor: 'a', texto: 'A' }] }], enviar: { texto: 'E', enviando: 'E…' } })), / required/, 'lo opcional no lleva required');
   assert.throws(() => lista({ estado: 'gracias' }), /no tiene «Gracias»/);
   assert.throws(() => lista({ variante: 'otra' }), /Variante desconocida/);
 

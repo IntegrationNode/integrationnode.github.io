@@ -17,7 +17,9 @@ const idiomas = (opciones, clase) => html`<ul class="${clase}">${opciones.map((o
  * Los enlaces llegan hechos (urlDe), con el ?src= de Servicios y Outlook (research R3). `idioma.texto` es el
  * código que se ve («ES»), `idioma.etiqueta` el nombre accesible del selector («Idioma: Español») e
  * `idioma.nombre` el idioma actual escrito en su idioma («Español»), que se ve en el ☰. `menu.etiqueta`
- * nombra el diálogo («Menú») y `menu.volver` el «‹» de la capa de idiomas («Volver al menú»).
+ * nombra el diálogo («Menú») y `menu.volver` el «‹» de la capa de idiomas («Volver al menú»). Sin `idioma` (las
+ * páginas que solo están en un idioma, como la lista de espera de Outlook; 1.3.0), ni el selector de escritorio,
+ * ni su desplegable, ni la capa de idiomas del ☰.
  */
 export function barraGlobal({ marca, productos, servicios, idioma, menu }) {
   const enlaces = [...productos, servicios];
@@ -25,19 +27,19 @@ export function barraGlobal({ marca, productos, servicios, idioma, menu }) {
   return html`<nav class="nav-global" aria-label="${marca.texto}"><div class="nav-global__in">
 <a class="nav-global__marca" href="${marca.href}">${marca.texto}</a>
 ${enlaces.map((e) => html`<a class="nav-global__enlace solo-escritorio" href="${e.href}"${attrs({ 'aria-current': e.actual ? 'page' : false })}>${e.texto}</a>`)}
-<button type="button" class="nav-global__enlace nav-global__idioma solo-escritorio" popovertarget="ui-idiomas" aria-label="${idioma.etiqueta}" data-interaccion>${idioma.texto}${ICON.chevronAbajo}</button>
-<div id="ui-idiomas" class="menu-idioma" popover>${idiomas(idioma.opciones, 'menu-idioma__lista')}</div>
+${idioma ? html`<button type="button" class="nav-global__enlace nav-global__idioma solo-escritorio" popovertarget="ui-idiomas" aria-label="${idioma.etiqueta}" data-interaccion>${idioma.texto}${ICON.chevronAbajo}</button>
+<div id="ui-idiomas" class="menu-idioma" popover>${idiomas(idioma.opciones, 'menu-idioma__lista')}</div>` : ''}
 <button type="button" class="nav-global__menu solo-movil" commandfor="ui-menu" command="show-modal" aria-label="${menu.abrir}" data-interaccion>${ICON.menu}</button>
 <dialog id="ui-menu" class="menu-global" aria-label="${menu.etiqueta || menu.abrir}">
 <div class="menu-global__capa" data-panel-contenido="menu">
 <div class="menu-global__cabeza"><a class="menu-global__marca" href="${marca.href}">${marca.texto}</a>${cerrar}</div>
 <ul class="menu-global__lista">${enlaces.map((e) => html`<li><a href="${e.href}"${attrs({ 'aria-current': e.actual ? 'page' : false })}>${e.texto}</a></li>`)}</ul>
-<div class="menu-global__idioma"><button type="button" data-panel="idiomas" aria-label="${idioma.etiqueta}">${GLOBO}<span>${idioma.nombre}</span>${ICON.chevronDer}</button></div>
+${idioma ? html`<div class="menu-global__idioma"><button type="button" data-panel="idiomas" aria-label="${idioma.etiqueta}">${GLOBO}<span>${idioma.nombre}</span>${ICON.chevronDer}</button></div>` : ''}
 </div>
-<div class="menu-global__capa" data-panel-contenido="idiomas" hidden>
+${idioma ? html`<div class="menu-global__capa" data-panel-contenido="idiomas" hidden>
 <div class="menu-global__cabeza"><button type="button" class="menu-global__boton menu-global__volver" data-panel="menu" aria-label="${menu.volver}">${ATRAS}</button>${cerrar}</div>
 ${idiomas(idioma.opciones, 'menu-global__lista menu-global__lista--idiomas')}
-</div>
+</div>` : ''}
 </dialog>
 </div></nav>`;
 }

@@ -24,4 +24,5 @@ export { lecturaGuia } from './lecturaGuia.js';
 export { productoHub, productosHub } from './productoHub.js';
 export { formulario, paginaGracias, paginaEncuesta } from './formulario.js';
 export { ilustracionEquipo, listaConCaptura, columnas } from './equipo.js';
+export { servicioDestacado } from './servicio.js';
 export { tarjetasComparacion, negroDosColumnas } from './comparacion.js';

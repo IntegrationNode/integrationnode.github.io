@@ -47,7 +47,7 @@ const grupo = (c, errores) => attrs({
 function pildoras(c, valores, errores) {
   return html`<fieldset class="formulario__grupo" id="${c.id}"${grupo(c, errores)}>
 <legend class="formulario__etiqueta">${c.etiqueta}${obligatoria(c)}</legend>
-<div class="formulario__pildoras">${c.opciones.map((op, i) => html`<label class="formulario__pildora"><input type="radio" name="${c.nombre}" value="${op.valor}" id="${c.id}-${i}"${valores[c.nombre] === op.valor ? raw(' checked') : ''}>${c.sinMarca ? '' : MARCA_PILDORA}<span>${op.texto}</span></label>`)}</div>
+<div class="formulario__pildoras">${c.opciones.map((op, i) => html`<label class="formulario__pildora"><input type="radio" name="${c.nombre}" value="${op.valor}" id="${c.id}-${i}"${c.obligatorio ? raw(' required') : ''}${valores[c.nombre] === op.valor ? raw(' checked') : ''}>${c.sinMarca ? '' : MARCA_PILDORA}<span>${op.texto}</span></label>`)}</div>
 ${c.error ? error(c.id, c.error, errores[c.id]) : ''}
 </fieldset>`;
 }
@@ -56,7 +56,7 @@ ${c.error ? error(c.id, c.error, errores[c.id]) : ''}
 function tarjetas(c, valores, errores) {
   return html`<fieldset class="formulario__grupo" id="${c.id}"${grupo(c, errores)}>
 <legend class="formulario__etiqueta">${c.etiqueta}${obligatoria(c)}</legend>
-<div class="formulario__opciones">${c.opciones.map((op, i) => html`<label class="formulario__tarjeta"><input type="radio" name="${c.nombre}" value="${op.valor}" id="${c.id}-${i}"${valores[c.nombre] === op.valor ? raw(' checked') : ''}><span class="formulario__radio" aria-hidden="true"></span><span class="formulario__tarjeta-texto">${op.texto}${op.detalle ? html`<small>${op.detalle}</small>` : ''}</span></label>`)}</div>
+<div class="formulario__opciones">${c.opciones.map((op, i) => html`<label class="formulario__tarjeta"><input type="radio" name="${c.nombre}" value="${op.valor}" id="${c.id}-${i}"${c.obligatorio ? raw(' required') : ''}${valores[c.nombre] === op.valor ? raw(' checked') : ''}><span class="formulario__radio" aria-hidden="true"></span><span class="formulario__tarjeta-texto">${op.texto}${op.detalle ? html`<small>${op.detalle}</small>` : ''}</span></label>`)}</div>
 ${c.error ? error(c.id, c.error, errores[c.id]) : ''}
 </fieldset>`;
 }
@@ -82,7 +82,7 @@ ${c.pista ? html`<p class="formulario__pista" id="${c.id}-pista">${c.pista}</p>`
 const CAMPOS = { casillas, pildoras, tarjetas, texto, area: texto };
 
 /**
- * formulario({ id, variante = 'encuesta', accion, metodo = 'post', intro,
+ * formulario({ id, variante = 'encuesta', accion, metodo = 'post', intro, ocultos: [{ nombre, valor, id }], senuelo,
  *   campos: [
  *     { tipo: 'casillas', id, nombre, etiqueta, obligatorio, textoObligatoria, error, oculto,
  *       opciones: [{ valor, texto }], otro: { valor, texto, id, nombre, etiqueta, error, maxlength } },
@@ -102,6 +102,10 @@ const CAMPOS = { casillas, pildoras, tarjetas, texto, area: texto };
  * valor }) y `errores` ({ id: true }) solo sirven para pintar un estado fijo (galería): en el sitio los pone
  * interaccion.js. `oculto` deja un campo con `hidden` (las preguntas que la encuesta solo enseña sin datos
  * de la extensión).
+ * `ocultos` son los <input type="hidden"> que el envío necesita también sin JavaScript (Web3Forms: access_key,
+ * subject, redirect, src, from_name) y `senuelo`, el nombre de la casilla oculta que delata a los robots
+ * (`botcheck`, 1.3.0). Lo obligatorio lleva `required`, también los radios de píldoras y tarjetas, y el <form> no
+ * trae `novalidate`: sin JavaScript valida el navegador; con él, interaccion.js lo pone al arrancar (1.3.0).
  */
 export function formulario(o) {
   const { id, estado, variante = 'encuesta', valores = {}, errores = {} } = o;
@@ -111,8 +115,10 @@ export function formulario(o) {
   const gracias = typeof o.gracias === 'object' && !(o.gracias instanceof Raw) ? o.gracias : { titulo: o.gracias };
   return html`<div class="${cls('formulario', `formulario--${variante}`)}">
 ${o.intro ? html`<p class="formulario__intro">${o.intro}</p>` : ''}
-<form class="formulario__form" id="${id}" novalidate data-interaccion data-formulario${attrs({ action: o.accion, method: o.accion ? o.metodo || 'post' : null, 'data-estado': estado, 'data-gracias': o.gracias ? `${id}-gracias` : null })}>
-${o.campos.map((c) => CAMPOS[c.tipo](c, valores, errores))}
+<form class="formulario__form" id="${id}" data-interaccion data-formulario${attrs({ action: o.accion, method: o.accion ? o.metodo || 'post' : null, 'data-estado': estado, 'data-gracias': o.gracias ? `${id}-gracias` : null })}>
+${(o.ocultos || []).map((c) => html`<input type="hidden"${attrs({ name: c.nombre, value: c.valor, id: c.id })}>
+`)}${o.senuelo ? html`<input type="checkbox" name="${o.senuelo}" class="formulario__senuelo" hidden tabindex="-1" autocomplete="off">
+` : ''}${o.campos.map((c) => CAMPOS[c.tipo](c, valores, errores))}
 <div class="formulario__envio">
 <button type="submit" class="boton boton--relleno boton--normal formulario__enviar"${estado === 'enviando' ? raw(' disabled') : ''}><span class="formulario__enviar-texto">${o.enviar.texto}</span><span class="formulario__enviando">${GIRO}<span>${o.enviar.enviando}</span></span></button>
 <p class="formulario__red" role="status" aria-live="polite"${estado === 'error' ? '' : raw(' hidden')}><span>${o.errorRed}</span></p>

@@ -11,14 +11,15 @@ import { boton } from './boton.js';
  * barra (MenuSeccionesMovil). En móvil el botón usa el texto corto (BarraA, aprobada el 10-dic): el largo va
  * en un <span> que el CSS oculta y el corto en `data-corto`, pintado con ::after. Así `textContent` del botón
  * (lo que lee offers-web.js) es solo el largo y el nombre accesible es lo que se ve en cada tamaño.
- * `idSecciones` solo cambia si una página lleva varias barras (la galería).
+ * `idSecciones` solo cambia si una página lleva varias barras (la galería). Sin `secciones` (Outlook, 1.3.0), ni
+ * enlaces, ni el ⌄ de móvil, ni su panel.
  */
-export function barraProducto({ nombre, href, secciones, accion, etiquetaSecciones, idSecciones = 'ui-secciones' }) {
+export function barraProducto({ nombre, href, secciones = [], accion, etiquetaSecciones, idSecciones = 'ui-secciones' }) {
   return html`<nav class="nav-producto" aria-label="${nombre}"><div class="nav-producto__in nav-links">
 <a class="nav-producto__nombre" href="${href}">${nombre}</a>
-${secciones.map((s) => html`<a class="${cls('nav-producto__enlace solo-escritorio', s.actual && 'actual')}" href="${s.href}"${attrs({ 'aria-current': s.actual ? 'page' : false })}>${s.texto}</a>`)}
+${secciones.length ? html`${secciones.map((s) => html`<a class="${cls('nav-producto__enlace solo-escritorio', s.actual && 'actual')}" href="${s.href}"${attrs({ 'aria-current': s.actual ? 'page' : false })}>${s.texto}</a>`)}
 <button type="button" class="nav-producto__secciones solo-movil" popovertarget="${idSecciones}" aria-label="${etiquetaSecciones}" data-interaccion>${ICON.chevronAbajo}</button>
-<div id="${idSecciones}" class="menu-secciones" popover><ul>${secciones.map((s) => html`<li><a href="${s.href}"${attrs({ 'aria-current': s.actual ? 'page' : false })}>${s.texto}</a></li>`)}</ul></div>
+<div id="${idSecciones}" class="menu-secciones" popover><ul>${secciones.map((s) => html`<li><a href="${s.href}"${attrs({ 'aria-current': s.actual ? 'page' : false })}>${s.texto}</a></li>`)}</ul></div>` : ''}
 ${accionBarra(accion)}
 </div></nav>`;
 }

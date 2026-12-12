@@ -31,11 +31,16 @@ export const listaConCaptura = ({ titulo, items, imagen }) => html`<section clas
 </div></section>`;
 
 /**
- * columnas({ titulo, subtitulo, items: [[titulo, texto]] }): tres columnas con su línea arriba, titular a la izquierda
- * («Lo que ganas frente a un Plus por persona»).
+ * columnas({ titulo, subtitulo, items: [[titulo, texto]], parrafo }): tres columnas con su línea arriba, titular a la
+ * izquierda («Lo que ganas frente a un Plus por persona»). Sin `titulo` (las tres promesas de Outlook, 1.3.0), los
+ * encabezados de las columnas van en <h2>, con el mismo aspecto, para no saltar de h1 a h3. `parrafo`, un texto
+ * centrado y gris debajo (el de búsqueda de la lista de espera de Outlook).
  */
-export const columnas = ({ titulo, subtitulo, items }) => html`<section class="seccion"><div class="contenedor">
-<h2 class="titulo-seccion titulo-seccion--izq mv-t">${titulo}</h2>
+export const columnas = ({ titulo, subtitulo, items, parrafo }) => html`<section class="seccion"><div class="contenedor">
+${titulo ? html`<h2 class="titulo-seccion titulo-seccion--izq mv-t">${titulo}</h2>` : ''}
 ${subtitulo ? html`<p class="columnas__sub mv-t">${subtitulo}</p>` : ''}
-<div class="columnas mv-b">${items.map(([t, x]) => html`<div class="columnas__col"><h3>${t}</h3><p>${x}</p></div>`)}</div>
+<div class="${titulo ? 'columnas mv-b' : 'columnas columnas--sin-titulo mv-b'}">${items.map(([t, x]) => titulo
+    ? html`<div class="columnas__col"><h3>${t}</h3><p>${x}</p></div>`
+    : html`<div class="columnas__col"><h2>${t}</h2><p>${x}</p></div>`)}</div>
+${parrafo ? html`<p class="columnas__parrafo mv-t">${parrafo}</p>` : ''}
 </div></section>`;

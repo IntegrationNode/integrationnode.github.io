@@ -9,6 +9,36 @@ Versiones con [SemVer](https://semver.org/lang/es/), etiquetadas `ui-vX.Y.Z` en 
 
 Cada sitio fija la versión en su `package.json` (la URL del `.tgz` del release) y la sube cuando quiere.
 
+## 1.3.0 (sin publicar)
+
+Lo que el hub necesita para pasar a su build propio y al sistema (spec 124). Nada de lo que ya se usa cambia de forma;
+lo que cambia de comportamiento va marcado.
+
+- `formulario({ ocultos, senuelo })`: los `<input type="hidden">` que el envío necesita también sin JavaScript
+  (Web3Forms: `access_key`, `subject`, `redirect`, `src`, `from_name`) y la casilla oculta que delata a los robots
+  (`senuelo: 'botcheck'`).
+- `formulario`, validación sin JavaScript (**cambia**): el `<form>` ya no trae `novalidate` (lo pone `interaccion.js`
+  al arrancar) y los radios obligatorios de `pildoras` y `tarjetas` llevan `required`. Sin JavaScript, el navegador
+  no deja enviar un registro vacío. Con JavaScript, todo sigue igual.
+- `interaccion.js` (**cambia**): en el estado `faltan`, el foco va al primer campo que falta en el orden de la
+  página (antes, al último grupo de casillas o radios). Comprobación: `galeria/comprobaciones/interaccion/foco.mjs`.
+- `columnas` sin `titulo`: los encabezados de las columnas van en `<h2>` con el mismo aspecto (así no se salta de h1
+  a h3), sin margen arriba y con más aire entre columnas; y `parrafo`, un texto centrado y gris debajo (Outlook).
+- `barraProducto` sin `secciones`: ni enlaces, ni el ⌄ de móvil, ni su panel (Outlook).
+- `barraGlobal` sin `idioma`: ni el selector de escritorio, ni su desplegable, ni la capa de idiomas del ☰ (las
+  páginas en un solo idioma).
+- `pie({ legal: [líneas] })`: cada línea en su párrafo, en un bloque más ancho («Desarrollado por…» y el aviso de
+  marcas del hub). Tras un bloque negro al final de la página, el pie va sin la línea de arriba y con 40 px de aire.
+- `servicioDestacado`, pieza nueva: el servicio estrella de Servicios (tarjeta gris con el problema, el botón y lo
+  que incluye) y las ofertas menores en dos columnas con su enlace.
+- Movimiento: ficha 15, la captura de las tarjetas del hub sube 80 px (antes 32) y llega a opacidad 1 en el 40 %;
+  ficha 16, en la lista de espera de Outlook el punto del radio crece de 0,4 a 1 en 200 ms, la píldora elegida se
+  tiñe de índigo al 6 % y se hunde a 0,97 al pulsar, y el color cambia en 320 ms. Con «reducir movimiento», el punto
+  solo se funde.
+- Galería: `piezas/hub.html` con las piezas nuevas o cambiadas, con los textos de los tableros del hub.
+
+## 1.2.0 (sin publicar)
+
 ## 1.2.0 (13-dic-2026)
 
 Lo que la web de Gmail necesita para migrar sus páginas al sistema (spec 123). Nada de lo que ya se usa cambia: la

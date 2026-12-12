@@ -96,3 +96,47 @@ test('paginaEncuesta y pieMinimo (1.2.0): título, aviso de recargar y pie sin c
   assert.match(p, /<div class="pie__linea"><a href="\/p">Privacidad<\/a><span>© 2026<\/span><\/div>/);
   assert.doesNotMatch(p, /pie__col/);
 });
+
+test('1.3.0 (hub): barra global sin idioma, barra de producto sin secciones, pie de dos líneas y columnas sin título', () => {
+  const g = s(P.barraGlobal({
+    marca: enl('IntegrationNode', '/'), productos: [enl('Gmail', '/gmail-odoo/')], servicios: enl('Services', '/services/'),
+    menu: { abrir: 'Open menu', cerrar: 'Close menu', volver: 'Back', etiqueta: 'Menu' },
+  }));
+  assert.doesNotMatch(g, /ui-idiomas|nav-global__idioma|data-panel="|data-panel-contenido="idiomas"/, 'sin idioma: ni selector, ni desplegable, ni capa del ☰');
+  assert.match(g, /<dialog id="ui-menu"[^]*href="\/services\/"[^]*<\/dialog>/, 'el ☰ sigue con sus enlaces');
+  assert.equal((g.match(/command="close"/g) || []).length, 1, 'una sola capa, una sola ×');
+
+  const b = s(P.barraProducto({ nombre: 'Outlook', href: '/outlook-odoo/', accion: enl('Join the waitlist', '#waitlist') }));
+  assert.doesNotMatch(b, /popover|nav-producto__enlace|nav-producto__secciones/, 'sin secciones: ni enlaces, ni ⌄, ni panel');
+  assert.match(b, /btn-primary">Join the waitlist</);
+  assert.equal(s(P.barraProducto({ nombre: 'Outlook', href: '/', secciones: [], accion: enl('Join') })).includes('popover'), false);
+
+  const pie = s(P.pie({ marca: 'IntegrationNode', legal: ['Built by OdooIntegrations Team', MALO], copia: '©', columnas: [] }));
+  sinMalo(pie);
+  assert.match(pie, /<div class="pie__marca pie__marca--lineas"><div class="pie__nombre">IntegrationNode<\/div><p>Built by OdooIntegrations Team<\/p><p>&lt;img/);
+  assert.match(s(P.pie({ marca: 'M', legal: 'Una', copia: '©', columnas: [] })), /<div class="pie__marca"><div class="pie__nombre">M<\/div><p>Una<\/p><\/div>/, 'con texto, como antes');
+
+  const sin = s(P.columnas({ items: [['Connect with just your Odoo URL', MALO], ['B', 'b']], parrafo: 'Looking for an Odoo Outlook integration?' }));
+  sinMalo(sin);
+  assert.doesNotMatch(sin, /titulo-seccion|<h3/);
+  assert.match(sin, /<div class="columnas columnas--sin-titulo mv-b"><div class="columnas__col"><h2>Connect with just your Odoo URL<\/h2>/, 'sin título, las columnas llevan h2');
+  assert.match(sin, /<p class="columnas__parrafo mv-t">Looking for an Odoo Outlook integration\?<\/p>/);
+  const con = s(P.columnas({ titulo: 'Lo que ganas', items: [['A', 'a']] }));
+  assert.match(con, /<h2 class="titulo-seccion titulo-seccion--izq mv-t">Lo que ganas<\/h2>[^]*<div class="columnas mv-b"><div class="columnas__col"><h3>A<\/h3>/, 'con título, como antes');
+  assert.doesNotMatch(con, /columnas__parrafo/);
+});
+
+test('servicioDestacado (1.3.0, Servicios del hub): tarjeta con el problema y el botón, lo que incluye y las ofertas menores', () => {
+  const h = s(P.servicioDestacado({
+    id: 'health-check', titulo: 'Shopify–Odoo Health Check', texto: MALO, accion: enl('Solicitar la revisión', '#contact'),
+    incluye: [['Auditoría de sincronización', 'Dónde y por qué.'], ['Recibes', 'Un informe.']],
+    otros: [{ titulo: 'Segunda opinión', texto: 'Una revisión.', enlace: enl('Escríbenos', '#contact') }, { titulo: '¿Trabajas desde Gmail?', texto: 'También.', enlace: enl('Pregúntanos', '#contact') }],
+  }));
+  sinMalo(h);
+  assert.match(h, /<section class="seccion" id="health-check">/);
+  assert.match(h, /<div class="servicio__problema"><h2 class="titulo-seccion titulo-seccion--izq">Shopify–Odoo Health Check<\/h2>/);
+  assert.match(h, /<div class="servicio__accion"><a href="#contact" class="boton boton--relleno boton--normal">Solicitar la revisión<\/a><\/div>/);
+  assert.equal((h.match(/<div class="servicio__fila"><h3>/g) || []).length, 2);
+  assert.match(h, /<div class="servicio__otros mv-b">[^]*<h3>Segunda opinión<\/h3>[^]*<a href="#contact" class="enlace">Escríbenos/);
+  assert.doesNotMatch(s(P.servicioDestacado({ titulo: 'T', texto: 't', accion: enl('A'), incluye: [] })), /servicio__otros|id=/, 'sin ofertas menores ni id, no salen');
+});
