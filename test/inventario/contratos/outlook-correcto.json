@@ -1,0 +1,19 @@
+{
+  "envios": [
+    {
+      "metodo": "POST",
+      "campos": [
+        "access_key=9741a17f-91d5-420a-85eb-4c4a988d83d9",
+        "email=spec104-test@integrationnode.com",
+        "from_name=integrationnode.com/outlook-odoo",
+        "outlook_use=browser",
+        "redirect=https://integrationnode.com/outlook-odoo/thanks/",
+        "src=home",
+        "subject=Outlook waitlist",
+        "team_size=2-5"
+      ]
+    }
+  ],
+  "destino": "/outlook-odoo/thanks/?src=home",
+  "eventos": []
+}

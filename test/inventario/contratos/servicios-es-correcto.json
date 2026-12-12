@@ -1,0 +1,33 @@
+{
+  "idiomasConSrc": [
+    "de",
+    "en",
+    "fr",
+    "it",
+    "nl",
+    "pl",
+    "pt"
+  ],
+  "envios": [
+    {
+      "metodo": "POST",
+      "campos": [
+        "access_key=9741a17f-91d5-420a-85eb-4c4a988d83d9",
+        "email=spec104-test@integrationnode.com",
+        "name=Prueba del arnés",
+        "need=Prueba automática de la spec 124: no responder.",
+        "redirect=https://integrationnode.com/es/services/thanks/",
+        "src=gmail",
+        "subject=Consulting lead [es] — IntegrationNode"
+      ]
+    }
+  ],
+  "destino": "/es/services/index.html?src=gmail",
+  "estado": {
+    "error": false,
+    "gracias": true,
+    "botonActivo": true,
+    "correoConservado": false
+  },
+  "eventos": []
+}
