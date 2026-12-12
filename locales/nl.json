@@ -33,7 +33,20 @@
     "products": "Producten",
     "services": "Diensten",
     "outlookWaitlist": "Outlook-wachtlijst",
-    "currentLang": "NL"
+    "currentLang": "NL",
+    "brandHome": "IntegrationNode",
+    "outlook": "Outlook",
+    "langLabel": "Taal: {lang}",
+    "menuOpen": "Menu openen",
+    "menuClose": "Menu sluiten",
+    "menuBack": "Terug naar het menu",
+    "menu": "Menu",
+    "skipToContent": "Naar de inhoud",
+    "productGmail": "Gmail-integratie",
+    "productShopify": "Shopify-integratie",
+    "productsLabel": "Producten",
+    "install": "Gratis installeren",
+    "installShort": "Installeren"
   },
   "hero": {
     "title": "Verbind de tools waarop je bedrijf draait",
@@ -65,7 +78,9 @@
     "notAffiliated": "Niet gelieerd aan Odoo S.A., Google LLC, Shopify Inc. of Microsoft Corporation.",
     "trademarks": "Odoo is een handelsmerk van Odoo S.A.; Gmail is een handelsmerk van Google LLC; Shopify is een handelsmerk van Shopify Inc.; Outlook is een handelsmerk van Microsoft Corporation.",
     "copyright": "2026 IntegrationNode. Alle rechten voorbehouden.",
-    "notAffiliatedServices": "Niet gelieerd aan Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies of Microsoft Corporation."
+    "notAffiliatedServices": "Niet gelieerd aan Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies of Microsoft Corporation.",
+    "outlookWaitlist": "Outlook (wachtlijst)",
+    "privacy": "Privacybeleid"
   },
   "services": {
     "heroTitle": "Laat je Odoo-integraties kloppen",

@@ -33,7 +33,20 @@
     "products": "Produtos",
     "services": "Serviços",
     "outlookWaitlist": "Lista de espera Outlook",
-    "currentLang": "PT"
+    "currentLang": "PT",
+    "brandHome": "IntegrationNode",
+    "outlook": "Outlook",
+    "langLabel": "Idioma: {lang}",
+    "menuOpen": "Abrir menu",
+    "menuClose": "Fechar menu",
+    "menuBack": "Voltar ao menu",
+    "menu": "Menu",
+    "skipToContent": "Pular para o conteúdo",
+    "productGmail": "Integração com o Gmail",
+    "productShopify": "Integração com a Shopify",
+    "productsLabel": "Produtos",
+    "install": "Instalar grátis",
+    "installShort": "Instalar"
   },
   "hero": {
     "title": "Ligue as ferramentas com que a sua empresa trabalha",
@@ -65,7 +78,9 @@
     "notAffiliated": "Não afiliado à Odoo S.A., Google LLC, Shopify Inc. nem Microsoft Corporation.",
     "trademarks": "Odoo é uma marca registada da Odoo S.A.; Gmail é uma marca da Google LLC; Shopify é uma marca da Shopify Inc.; Outlook é uma marca da Microsoft Corporation.",
     "copyright": "2026 IntegrationNode. Todos os direitos reservados.",
-    "notAffiliatedServices": "Não afiliado à Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies nem Microsoft Corporation."
+    "notAffiliatedServices": "Não afiliado à Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies nem Microsoft Corporation.",
+    "outlookWaitlist": "Outlook (lista de espera)",
+    "privacy": "Política de Privacidade"
   },
   "services": {
     "heroTitle": "Faça as suas integrações Odoo baterem certo",

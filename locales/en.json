@@ -33,7 +33,20 @@
     "products": "Products",
     "services": "Services",
     "outlookWaitlist": "Outlook waitlist",
-    "currentLang": "EN"
+    "currentLang": "EN",
+    "brandHome": "IntegrationNode",
+    "outlook": "Outlook",
+    "langLabel": "Language: {lang}",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "menuBack": "Back to menu",
+    "menu": "Menu",
+    "skipToContent": "Skip to content",
+    "productGmail": "Gmail Integration",
+    "productShopify": "Shopify Integration",
+    "productsLabel": "Products",
+    "install": "Install free",
+    "installShort": "Install"
   },
   "hero": {
     "title": "Connect the tools your business runs on",
@@ -65,7 +78,9 @@
     "notAffiliated": "Not affiliated with Odoo S.A., Google LLC, Shopify Inc. or Microsoft Corporation.",
     "trademarks": "Odoo is a trademark of Odoo S.A.; Gmail is a trademark of Google LLC; Shopify is a trademark of Shopify Inc.; Outlook is a trademark of Microsoft Corporation.",
     "copyright": "2026 IntegrationNode. All rights reserved.",
-    "notAffiliatedServices": "Not affiliated with Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies or Microsoft Corporation."
+    "notAffiliatedServices": "Not affiliated with Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies or Microsoft Corporation.",
+    "outlookWaitlist": "Outlook (waitlist)",
+    "privacy": "Privacy Policy"
   },
   "services": {
     "heroTitle": "Make your Odoo integrations add up",
@@ -109,5 +124,17 @@
     "title": "Thanks — your message is in",
     "subtitle": "We'll get back to you shortly at the email address you provided. If it's urgent, write to",
     "cta": "Back to services"
+  },
+  "outlookPagina": {
+    "meta": {
+      "title": "Odoo Integration for Outlook Web: join the waitlist",
+      "description": "An Odoo integration for Outlook on the web: contacts, opportunities, tasks and tickets next to each email. We're evaluating it. Join the waitlist."
+    },
+    "gracias": {
+      "meta": {
+        "title": "You're on the Outlook waitlist",
+        "description": "Thanks for joining the waitlist for the Outlook version of our Odoo integration."
+      }
+    }
   }
 }

@@ -33,7 +33,20 @@
     "products": "Produkte",
     "services": "Leistungen",
     "outlookWaitlist": "Outlook-Warteliste",
-    "currentLang": "DE"
+    "currentLang": "DE",
+    "brandHome": "IntegrationNode",
+    "outlook": "Outlook",
+    "langLabel": "Sprache: {lang}",
+    "menuOpen": "Menü öffnen",
+    "menuClose": "Menü schließen",
+    "menuBack": "Zurück zum Menü",
+    "menu": "Menü",
+    "skipToContent": "Zum Inhalt springen",
+    "productGmail": "Gmail-Integration",
+    "productShopify": "Shopify-Integration",
+    "productsLabel": "Produkte",
+    "install": "Kostenlos installieren",
+    "installShort": "Installieren"
   },
   "hero": {
     "title": "Verbinden Sie die Tools, mit denen Ihr Unternehmen arbeitet",
@@ -65,7 +78,9 @@
     "notAffiliated": "Nicht verbunden mit Odoo S.A., Google LLC, Shopify Inc. oder Microsoft Corporation.",
     "trademarks": "Odoo ist eine Marke von Odoo S.A.; Gmail ist eine Marke von Google LLC; Shopify ist eine Marke von Shopify Inc.; Outlook ist eine Marke von Microsoft Corporation.",
     "copyright": "2026 IntegrationNode. Alle Rechte vorbehalten.",
-    "notAffiliatedServices": "Nicht verbunden mit Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies oder Microsoft Corporation."
+    "notAffiliatedServices": "Nicht verbunden mit Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies oder Microsoft Corporation.",
+    "outlookWaitlist": "Outlook (Warteliste)",
+    "privacy": "Datenschutz"
   },
   "services": {
     "heroTitle": "Bringen Sie Ihre Odoo-Integrationen in Einklang",

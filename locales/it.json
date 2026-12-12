@@ -33,7 +33,20 @@
     "products": "Prodotti",
     "services": "Servizi",
     "outlookWaitlist": "Lista d'attesa Outlook",
-    "currentLang": "IT"
+    "currentLang": "IT",
+    "brandHome": "IntegrationNode",
+    "outlook": "Outlook",
+    "langLabel": "Lingua: {lang}",
+    "menuOpen": "Apri menu",
+    "menuClose": "Chiudi menu",
+    "menuBack": "Torna al menu",
+    "menu": "Menu",
+    "skipToContent": "Vai al contenuto",
+    "productGmail": "Integrazione Gmail",
+    "productShopify": "Integrazione Shopify",
+    "productsLabel": "Prodotti",
+    "install": "Installa gratis",
+    "installShort": "Installa"
   },
   "hero": {
     "title": "Collega gli strumenti su cui gira la tua azienda",
@@ -65,7 +78,9 @@
     "notAffiliated": "Non affiliato con Odoo S.A., Google LLC, Shopify Inc. o Microsoft Corporation.",
     "trademarks": "Odoo è un marchio di Odoo S.A.; Gmail è un marchio di Google LLC; Shopify è un marchio di Shopify Inc.; Outlook è un marchio di Microsoft Corporation.",
     "copyright": "2026 IntegrationNode. Tutti i diritti riservati.",
-    "notAffiliatedServices": "Non affiliato con Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies o Microsoft Corporation."
+    "notAffiliatedServices": "Non affiliato con Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies o Microsoft Corporation.",
+    "outlookWaitlist": "Outlook (lista d'attesa)",
+    "privacy": "Informativa sulla Privacy"
   },
   "services": {
     "heroTitle": "Fai quadrare le tue integrazioni Odoo",
