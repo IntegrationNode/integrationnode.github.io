@@ -122,7 +122,18 @@
     "formNeedPlaceholder": "Np.: dwa tygodnie temu nasze zamówienia z Shopify przestały importować się do Odoo…",
     "formSend": "Wyślij",
     "formSuccess": "Dziękujemy — Twoja wiadomość dotarła. Odpowiemy wkrótce.",
-    "formError": "Wystąpił problem podczas wysyłania wiadomości. Napisz do nas bezpośrednio na"
+    "formError": "Wystąpił problem podczas wysyłania wiadomości. Napisz do nas bezpośrednio na",
+    "starItem1Text": "Gdzie i dlaczego zamówienia, stany magazynowe i fakturowanie rozchodzą się między Shopify a Odoo.",
+    "starItem2Text": "Statusy zamówień, mapowanie pól i nieudane importy w konektorach takich jak Emipro, naprawiane wspólnie na Twojej instancji.",
+    "deliverableTitle": "Otrzymujesz",
+    "deliverableText": "Pisemny raport rozbieżności, plan naprawczy z priorytetami oraz praktyczne sesje konfiguracyjne.",
+    "alsoText": "Niezależny przegląd, zanim zdecydujesz się na projekt, albo gdy projekt nie idzie zgodnie z planem.",
+    "mentionQuestion": "Pracujesz w Gmailu?",
+    "mentionText": "Doradzamy również w zakresie przepływów e-mail→Odoo (CRM i helpdesk ze skrzynki odbiorczej).",
+    "formNameError": "Wpisz swoje imię.",
+    "formEmailError": "Wpisz poprawny adres e-mail, np. imie@firma.pl.",
+    "formNeedError": "Napisz, czego potrzebujesz.",
+    "formSending": "Wysyłanie…"
   },
   "thanks": {
     "title": "Dziękujemy — Twoja wiadomość dotarła",

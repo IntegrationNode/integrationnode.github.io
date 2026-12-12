@@ -122,7 +122,18 @@
     "formNeedPlaceholder": "Z. B.: Unsere Shopify-Aufträge werden seit zwei Wochen nicht mehr in Odoo importiert…",
     "formSend": "Senden",
     "formSuccess": "Danke – Ihre Nachricht ist angekommen. Wir melden uns in Kürze.",
-    "formError": "Beim Senden Ihrer Nachricht ist etwas schiefgegangen. Schreiben Sie uns direkt an"
+    "formError": "Beim Senden Ihrer Nachricht ist etwas schiefgegangen. Schreiben Sie uns direkt an",
+    "starItem1Text": "Wo und warum Aufträge, Bestände und Fakturierung zwischen Shopify und Odoo auseinandergehen.",
+    "starItem2Text": "Auftragsstatus, Feldzuordnungen und fehlgeschlagene Importe bei Emipro und ähnlichen Connectors, gemeinsam auf Ihrer Instanz behoben.",
+    "deliverableTitle": "Sie erhalten",
+    "deliverableText": "Einen schriftlichen Abweichungsbericht, einen priorisierten Korrekturplan und praktische Konfigurationssitzungen.",
+    "alsoText": "Eine unabhängige Prüfung, bevor Sie sich für ein Projekt entscheiden, oder wenn ein Projekt nicht wie geplant läuft.",
+    "mentionQuestion": "Sie arbeiten aus Gmail?",
+    "mentionText": "Wir beraten auch zu E-Mail→Odoo-Workflows (CRM und Helpdesk direkt aus dem Postfach).",
+    "formNameError": "Geben Sie Ihren Namen ein.",
+    "formEmailError": "Geben Sie eine gültige E-Mail-Adresse ein, z. B. name@firma.de.",
+    "formNeedError": "Beschreiben Sie kurz, was Sie brauchen.",
+    "formSending": "Wird gesendet…"
   },
   "thanks": {
     "title": "Danke – Ihre Nachricht ist angekommen",

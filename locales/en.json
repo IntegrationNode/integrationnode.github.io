@@ -122,7 +122,18 @@
     "formNeedPlaceholder": "E.g. our Shopify orders stopped importing into Odoo two weeks ago…",
     "formSend": "Send",
     "formSuccess": "Thanks — your message is in. We'll get back to you shortly.",
-    "formError": "Something went wrong sending your message. Please email us directly at"
+    "formError": "Something went wrong sending your message. Please email us directly at",
+    "starItem1Text": "Where and why orders, stock and invoicing diverge between Shopify and Odoo.",
+    "starItem2Text": "Order statuses, field mappings and failing imports on Emipro and similar connectors, fixed together on your instance.",
+    "deliverableTitle": "You get",
+    "deliverableText": "A written discrepancy report, a prioritized correction plan, and hands-on configuration sessions.",
+    "alsoText": "An independent review before you commit to a project, or when one isn't going as planned.",
+    "mentionQuestion": "Working from Gmail?",
+    "mentionText": "We also advise on email→Odoo workflows (CRM and helpdesk from your inbox).",
+    "formNameError": "Enter your name.",
+    "formEmailError": "Enter a valid email, like name@company.com.",
+    "formNeedError": "Tell us what you need.",
+    "formSending": "Sending…"
   },
   "thanks": {
     "title": "Thanks — your message is in",

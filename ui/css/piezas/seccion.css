@@ -16,3 +16,5 @@
    sección centrada (Precios, cierres con texto). */
 .titulo-pagina { margin: 0 auto; text-align: center; font-size: var(--tipo-tamano-display); line-height: 1.05; font-weight: var(--tipo-peso-titulo); letter-spacing: -0.02em; text-wrap: balance; }
 .subtitulo-seccion { margin: 24px auto 0; max-width: 54ch; font-size: var(--tipo-tamano-subtitulo); line-height: 1.4; text-align: center; text-wrap: balance; }
+/* El subtítulo corto de un bloque de contacto, en tamaño de texto (Servicios y Outlook del hub, 1.3.0). */
+.subtitulo-seccion--cuerpo { margin-top: 16px; max-width: 46ch; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }

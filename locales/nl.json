@@ -122,7 +122,18 @@
     "formNeedPlaceholder": "Bijv.: onze Shopify-orders worden sinds twee weken niet meer in Odoo geïmporteerd…",
     "formSend": "Verzenden",
     "formSuccess": "Bedankt — je bericht is binnen. We reageren snel.",
-    "formError": "Er ging iets mis bij het verzenden van je bericht. Mail ons direct op"
+    "formError": "Er ging iets mis bij het verzenden van je bericht. Mail ons direct op",
+    "starItem1Text": "Waar en waarom orders, voorraad en facturatie tussen Shopify en Odoo uiteenlopen.",
+    "starItem2Text": "Orderstatussen, veldtoewijzingen en mislukte imports bij Emipro en vergelijkbare connectors, samen opgelost op jouw omgeving.",
+    "deliverableTitle": "Je krijgt",
+    "deliverableText": "Een schriftelijk afwijkingsrapport, een geprioriteerd correctieplan en praktische configuratiesessies.",
+    "alsoText": "Een onafhankelijke review voordat je aan een project begint, of wanneer een project niet loopt zoals gepland.",
+    "mentionQuestion": "Werk je vanuit Gmail?",
+    "mentionText": "We adviseren ook over e-mail→Odoo-workflows (CRM en helpdesk vanuit je inbox).",
+    "formNameError": "Vul je naam in.",
+    "formEmailError": "Vul een geldig e-mailadres in, zoals naam@bedrijf.nl.",
+    "formNeedError": "Vertel ons wat je nodig hebt.",
+    "formSending": "Verzenden…"
   },
   "thanks": {
     "title": "Bedankt — je bericht is binnen",

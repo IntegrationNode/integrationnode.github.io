@@ -61,3 +61,5 @@ button { font: inherit; }
    Lleva a <main id="contenido">, que pone el documento. */
 .saltar { position: absolute; z-index: 100; top: 8px; left: 8px; padding: 12px 18px; line-height: 20px; border-radius: var(--radio-pildora); background: var(--color-tinta); color: var(--color-fondo); font-size: var(--tipo-tamano-14); text-decoration: none; translate: 0 -200%; }
 .saltar:focus-visible { translate: 0 0; }
+/* Una dirección de correo no tiene dónde partirse: a 320 px desbordaría su párrafo (1.3.0). */
+a[href^="mailto:"] { overflow-wrap: break-word; }

@@ -141,7 +141,7 @@
 .gracias-pagina { min-height: 420px; padding: var(--seccion-hero) var(--seccion-margen) var(--seccion-vertical); text-align: center; }
 .gracias-pagina__in { max-width: var(--ancho-texto); margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
 .gracias-pagina__titulo { margin: var(--espacio-24) 0 0; font-size: var(--tipo-tamano-40); line-height: 1.1; font-weight: var(--tipo-peso-titulo); letter-spacing: var(--tipo-espaciado-40); text-wrap: balance; }
-.gracias-pagina__texto { margin: var(--espacio-20) auto 0; max-width: 46ch; font-size: var(--tipo-tamano-subtitulo); line-height: 1.4; text-wrap: balance; }
+.gracias-pagina__texto { margin: var(--espacio-20) auto 0; max-width: min(46ch, 100%); font-size: var(--tipo-tamano-subtitulo); line-height: 1.4; text-wrap: balance; }
 .gracias-pagina__accion { margin-top: var(--espacio-40); }
 .gracias-pagina .formulario__gracias-icono path, .gracias-pagina .formulario__gracias-icono circle { stroke-dasharray: 1; }
 @media (prefers-reduced-motion: no-preference) {

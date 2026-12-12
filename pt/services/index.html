@@ -19,11 +19,11 @@
 <link rel="icon" type="image/png" href="../../favicon.png">
 
 
-<link rel="stylesheet" href="/assets/ui/sitio.f9cf282b.css">
-<link rel="preload" href="/assets/ui/inter-latin.88a44ee5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/ui/sitio.1adc94f1.css">
+
 <script>if(!(window.CSS&&CSS.supports('animation-trigger: --t play-forwards')&&CSS.supports('timeline-trigger: --t view()'))){var s=document.createElement('script');s.src="/assets/ui/movimiento.502fb3da.js";document.head.appendChild(s)}</script>
 <script defer src="/assets/ui/interaccion.26915eab.js"></script>
-
+<script defer src="/services/formulario.js"></script>
 </head>
 <body data-pagina="services/index">
 <a class="saltar" href="#contenido">Pular para o conteúdo</a><header class="cabecera">
@@ -46,16 +46,66 @@
 </dialog>
 </div></nav>
 </header>
-<main id="contenido"><section class="hero">
+<main id="contenido">
+<section class="hero">
 <h1 class="hero__titulo">Faça as suas integrações Odoo baterem certo</h1>
 <p class="hero__sub">Consultoria independente para empresas que usam o Odoo com ecommerce, correio eletrónico e aplicações externas. Auditorias de âmbito fechado e sessões de trabalho: um diagnóstico claro e um plano, não um projeto sem fim.</p>
+<div class="acciones hero__acciones">
+<a href="#contact" class="boton boton--relleno boton--normal" data-umbral-barra>Fale connosco</a>
 
+</div>
 <div class="lineas lineas--apiladas hero__lineas">
-
+<p><span class="seg">Pela equipa que desenvolve <a href="/gmail-odoo/pt/">Integração Odoo para Gmail</a> e <a href="/shopify-odoo/pt/">Odoo–Shopify Order Check</a>.</span></p><p><span class="seg">Consultoria disponível em <strong>inglês e espanhol</strong> — remoto, sem limite geográfico. A comunicação assíncrona pode ser em qualquer idioma.</span></p>
 
 </div>
 
-</section></main>
+</section>
+<section class="seccion"><div class="contenedor">
+<div class="servicio mv-b">
+<div class="servicio__problema"><h2 class="titulo-seccion titulo-seccion--izq">Shopify–Odoo Health Check</h2>
+<p class="servicio__texto">Pedidos que não são importados, stock que se desvia, faturas que não correspondem às suas vendas na Shopify? Quando o conector e os seus processos não concordam, cada semana acumula trabalho manual de reconciliação — e ninguém lhe consegue dizer exatamente porquê.</p>
+<div class="servicio__accion"><a href="#contact" class="boton boton--relleno boton--normal">Pedir a verificação</a></div></div>
+<div class="servicio__incluye"><div class="servicio__fila"><h3>Auditoria de sincronização</h3><p>Onde e porque pedidos, stock e faturação divergem entre a Shopify e o Odoo.</p></div><div class="servicio__fila"><h3>Sessões de afinação do conector</h3><p>Estados de pedido, mapeamento de campos e importações falhadas em conectores como o Emipro, corrigidos em conjunto na sua instância.</p></div><div class="servicio__fila"><h3>Recebe</h3><p>Um relatório escrito de discrepâncias, um plano de correção priorizado e sessões práticas de configuração.</p></div></div>
+</div>
+<div class="servicio__otros mv-b"><div class="servicio__otro"><h3>Segunda opinião / auditoria de processos de ecommerce no Odoo</h3><p>Uma revisão independente antes de se comprometer com um projeto, ou quando um projeto não corre como esperado.</p><p class="servicio__enlace"><a href="#contact" class="enlace">Fale connosco<svg class="i-chev" width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p></div><div class="servicio__otro"><h3>Trabalha a partir do Gmail?</h3><p>Também aconselhamos sobre fluxos email→Odoo (CRM e suporte a partir da caixa de entrada).</p><p class="servicio__enlace"><a href="#contact" class="enlace">Pergunte-nos<svg class="i-chev" width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5L6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p></div></div>
+</div></section>
+<section class="seccion seccion--gris seccion--centrada" id="contact"><div class="contenedor contenedor--texto">
+<h2 class="titulo-seccion">Diga-nos o que não bate certo</h2>
+<p class="subtitulo-seccion subtitulo-seccion--cuerpo">Três campos, sem chamadas até que queira uma. Respondemos de <a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a>.</p>
+<div class="formulario formulario--contacto">
+
+<form class="formulario__form" id="contact-form" data-interaccion data-formulario action="https://api.web3forms.com/submit" method="post" data-gracias="contact-form-gracias">
+<input type="hidden" name="access_key" value="9741a17f-91d5-420a-85eb-4c4a988d83d9">
+<input type="hidden" name="subject" value="Consulting lead [pt] — IntegrationNode">
+<input type="hidden" name="src" value="direct" id="src-field">
+<input type="hidden" name="redirect" value="https://integrationnode.com/pt/services/thanks/">
+<input type="checkbox" name="botcheck" class="formulario__senuelo" hidden tabindex="-1" autocomplete="off">
+<div class="formulario__campo">
+<label for="cf-name" class="formulario__etiqueta"><span>Nome</span> <span class="formulario__ast" aria-hidden="true">*</span></label>
+<input type="text" class="campo" id="cf-name" name="name" required autocomplete="name" aria-describedby="cf-name-error" data-error="Indique o seu nome.">
+<p class="campo__error" id="cf-name-error" hidden></p>
+
+</div><div class="formulario__campo">
+<label for="cf-email" class="formulario__etiqueta"><span>Email</span> <span class="formulario__ast" aria-hidden="true">*</span></label>
+<input type="email" class="campo" id="cf-email" name="email" required autocomplete="email" aria-describedby="cf-email-error" data-error="Indique um email válido, por exemplo nome@empresa.com.">
+<p class="campo__error" id="cf-email-error" hidden></p>
+
+</div><div class="formulario__campo">
+<label for="cf-need" class="formulario__etiqueta"><span>Do que precisa?</span> <span class="formulario__ast" aria-hidden="true">*</span></label>
+<textarea class="campo campo--area" id="cf-need" name="need" required placeholder="Ex.: há duas semanas os nossos pedidos da Shopify deixaram de ser importados para o Odoo…" aria-describedby="cf-need-error" data-error="Diga-nos do que precisa." rows="5"></textarea>
+<p class="campo__error" id="cf-need-error" hidden></p>
+
+</div>
+<div class="formulario__envio">
+<button type="submit" class="boton boton--relleno boton--normal formulario__enviar"><span class="formulario__enviar-texto">Enviar</span><span class="formulario__enviando"><svg class="formulario__giro" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"/><path d="M8 1.5a6.5 6.5 0 0 1 6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>A enviar…</span></span></button>
+<p class="formulario__red" role="status" aria-live="polite" hidden><span>Ocorreu um problema ao enviar a sua mensagem. Escreva-nos diretamente para <a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a>.</span></p>
+
+</div>
+</form>
+<div class="formulario__gracias formulario__gracias--centro" id="contact-form-gracias" role="status" hidden><svg class="formulario__gracias-icono" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle class="formulario__circulo" cx="22" cy="22" r="20.5" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="formulario__tilde" d="M13.5 22.5l6 6 11-12" pathLength="1" fill="none" stroke="currentColor" stroke-width="2"/></svg><div class="formulario__gracias-textos"><p class="formulario__gracias-texto">Obrigado — a sua mensagem chegou</p><p class="formulario__gracias-detalle">Respondemos em breve para o endereço que indicou. Se for urgente, escreva para <a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a>.</p></div></div>
+</div>
+</div></section>
+</main>
 <footer class="pie"><div class="pie__in">
 <div class="pie__marca pie__marca--lineas"><div class="pie__nombre">IntegrationNode</div><p>Criado por OdooIntegrations Team</p><p>Não afiliado à Odoo S.A., Google LLC, Shopify Inc., Emipro Technologies nem Microsoft Corporation. Odoo é uma marca registada da Odoo S.A.; Gmail é uma marca da Google LLC; Shopify é uma marca da Shopify Inc.; Outlook é uma marca da Microsoft Corporation.</p></div>
 <div class="pie__col"><span class="pie__titulo">Produtos</span>

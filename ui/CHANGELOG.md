@@ -40,6 +40,9 @@ lo que cambia de comportamiento va marcado.
   todas en sus páginas (las clases de más adentro, como `.i-check` o `.enlace`, no cuentan). `piezasCssSiempre`, las
   que pinta entera un script del sitio (p. ej. `tiraOferta`). Por defecto, `'todas'`: la hoja de siempre. En el hub, de
   99 a 48 KB.
+- `subtitulo-seccion--cuerpo`: el subtítulo corto de un bloque de contacto, en tamaño de texto (17 px, 46ch).
+- Una dirección de correo enlazada se parte si no cabe (`a[href^="mailto:"]`, `overflow-wrap: break-word`), y el texto
+  de `paginaGracias` no pasa del ancho de la página: a 320 px desbordaban.
 - Galería: `piezas/hub.html` con las piezas nuevas o cambiadas, con los textos de los tableros del hub.
 
 ## 1.2.0 (sin publicar)

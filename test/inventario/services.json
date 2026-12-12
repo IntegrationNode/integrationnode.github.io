@@ -434,7 +434,25 @@
       ]
     }
   },
-  "destinosNuevos": [],
+  "destinosNuevos": [
+    "/services/",
+    "/de/services/",
+    "/es/services/",
+    "/fr/services/",
+    "/it/services/",
+    "/nl/services/",
+    "/pl/services/",
+    "/pt/services/",
+    "/gmail-odoo/privacy.html",
+    "/gmail-odoo/de/privacy.html",
+    "/gmail-odoo/es/privacy.html",
+    "/gmail-odoo/fr/privacy.html",
+    "/gmail-odoo/it/privacy.html",
+    "/gmail-odoo/nl/privacy.html",
+    "/gmail-odoo/pl/privacy.html",
+    "/gmail-odoo/pt/privacy.html",
+    "/outlook-odoo/?src=home"
+  ],
   "destinosRetirados": [],
   "cambiosBuscados": {}
 }

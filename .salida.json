@@ -3,7 +3,7 @@
   "assets/ui/inter-latin.88a44ee5.woff2",
   "assets/ui/interaccion.26915eab.js",
   "assets/ui/movimiento.502fb3da.js",
-  "assets/ui/sitio.f9cf282b.css",
+  "assets/ui/sitio.1adc94f1.css",
   "de/index.html",
   "de/services/index.html",
   "de/services/thanks/index.html",
@@ -40,6 +40,7 @@
   "pt/index.html",
   "pt/services/index.html",
   "pt/services/thanks/index.html",
+  "services/formulario.js",
   "services/index.html",
   "services/thanks/index.html",
   "sitemap.xml"

@@ -17,7 +17,7 @@ export const RAIZ = dirname(fileURLToPath(import.meta.url));
 const MANIFIESTO = '.salida.json';
 
 // Los scripts del sitio que cargan las páginas (research R7): el envío de cada formulario. El build los copia tal cual.
-export const SCRIPTS = [];
+export const SCRIPTS = ['services/formulario.js'];
 
 export const config = (raiz = RAIZ) => ({
   raiz, baseUrl: BASE, idiomas: IDIOMAS, idiomaPorDefecto: IDIOMA_POR_DEFECTO, comunes: ['sitio/'],

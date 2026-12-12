@@ -30,5 +30,14 @@
       "index.html"
     ],
     "motivo": "«Saber más» en el bloque negro de Servicios: enlace de texto del diseño aprobado (tablero Hub), solo en su línea; WCAG 2.2 AA 2.5.8 (24 px) lo admite por la excepción de espaciado, como en la web de Gmail (spec 124)"
+  },
+  {
+    "comprobacion": "tactil",
+    "elemento": "div.formulario__campo label.formulario__etiqueta",
+    "rutas": [
+      "services/index.html",
+      "outlook-odoo/index.html"
+    ],
+    "motivo": "etiqueta de un campo de texto (tableros Servicios y Outlook): lo que se pulsa es el campo de debajo, de 52 px; la etiqueta solo lo enfoca y no tiene otro objetivo cerca (WCAG 2.2 AA 2.5.8, excepción de espaciado)"
   }
 ]
