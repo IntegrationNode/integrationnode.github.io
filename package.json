@@ -1,13 +1,24 @@
 {
   "name": "integrationnode-hub",
-  "version": "1.0.0",
-  "description": "IntegrationNode hub — landing page at the domain root",
+  "version": "2.0.0",
+  "description": "IntegrationNode hub — landing page at the domain root, built with @integrationnode/ui",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "build:i18n": "static-i18n -l en -i en -i es -i fr -i de -i it -i pt -i nl -i pl -o dist --localesPath locales src",
-    "build": "npm run build:i18n && cp -r dist/* .",
-    "watch": "static-i18n -l en -i en -i es -i fr -i de -i it -i pt -i nl -i pl -o dist --localesPath locales src --watch"
+    "build": "node construir.js",
+    "dev": "node construir.js --dev",
+    "comparar": "node herramientas/comparar/comparar.js",
+    "test": "node --test test/*.test.js",
+    "check:design": "node herramientas/arnes/ejecutar.js"
+  },
+  "dependencies": {
+    "@integrationnode/ui": "file:./ui"
   },
   "devDependencies": {
-    "static-i18n": "^0.2.10"
+    "@playwright/test": "1.65.2",
+    "axe-core": "4.14.1",
+    "parse5": "^7.3.0"
   }
 }
