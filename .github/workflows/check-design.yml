@@ -1,0 +1,75 @@
+# Arnés de diseño del hub (spec 124; el de la web de Gmail, spec 125): `npm run check:design` en cada subida a una rama
+# y en cada propuesta de cambio, y los tests del paquete (ui/), que si no solo corren al etiquetar. Corre en la imagen
+# de Playwright, la misma que en local, para que las capturas no dependan de las fuentes de la máquina. No publica nada
+# ni frena el despliegue de GitHub Pages: deja el commit en rojo y el informe como artefacto. Las etiquetas (ui-v*) no
+# lo lanzan: esas las atiende ui-release.yml.
+name: check-design
+
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      aprobar:
+        description: 'Plan B (research R5): aprobar en GitHub. Ruta (p. ej. index.html) o --todas; las capturas quedan como artefacto'
+        required: true
+
+concurrency:
+  group: check-design-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --user 1001
+    env:
+      ARNES_EN_CONTENEDOR: '1'
+      GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+      GITHUB_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HOME: /tmp/arnes
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: npm ci --no-audit --no-fund
+      # Las invariantes del hub: el build, la raíz del dominio, el inventario de main y las claves en 8 idiomas.
+      - name: Pruebas del hub
+        if: github.event_name != 'workflow_dispatch'
+        run: npm test
+      # Las pruebas del paquete, que el hub usa desde su carpeta (file:./ui): un cambio en ui/ se prueba aquí también.
+      - name: Pruebas del paquete
+        if: github.event_name != 'workflow_dispatch'
+        run: npm ci --prefix ui --no-audit --no-fund && npm test --prefix ui
+      - name: Comprobar el diseño
+        if: github.event_name != 'workflow_dispatch'
+        run: npm run check:design
+      - name: Aprobar en GitHub (plan B)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          APROBAR: ${{ inputs.aprobar }}
+        run: |
+          if [ "$APROBAR" = "--todas" ]; then npm run check:design -- aprobar --todas; else npm run check:design -- aprobar "$APROBAR"; fi
+      - name: Informe
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-check-design
+          path: |
+            .arnes/informe/
+            .arnes/resultados/
+          retention-days: 14
+      - name: Referencias aprobadas en GitHub
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: referencias-aprobadas
+          path: .arnes/referencias/
+          retention-days: 7
