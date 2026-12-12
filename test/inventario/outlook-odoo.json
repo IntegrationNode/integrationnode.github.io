@@ -1,0 +1,62 @@
+{
+  "ruta": "outlook-odoo/index.html",
+  "idiomas": {
+    "en": {
+      "head": {
+        "titulo": "Odoo Integration for Outlook Web: join the waitlist",
+        "descripcion": "An Odoo integration for Outlook on the web: contacts, opportunities, tasks and tickets next to each email. We're evaluating it. Join the waitlist.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/outlook-odoo/",
+        "hreflang": {},
+        "og": {
+          "og:description": "An Odoo integration for Outlook on the web: contacts, opportunities, tasks and tickets next to each email. We're evaluating it. Join the waitlist.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "Odoo Integration for Outlook Web: join the waitlist",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/outlook-odoo/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/",
+        "/gmail-odoo/",
+        "/gmail-odoo/privacy.html",
+        "/services/",
+        "/shopify-odoo/",
+        "chromewebstore.google.com/detail/hfnfieecjinfkhbhpoigfnnddpfoeomm/reviews -/-/-/-"
+      ],
+      "formularios": [
+        {
+          "action": "https://api.web3forms.com/submit",
+          "method": "post",
+          "campos": [
+            "access_key hidden=9741a17f-91d5-420a-85eb-4c4a988d83d9",
+            "botcheck checkbox=",
+            "email email",
+            "from_name hidden=integrationnode.com/outlook-odoo",
+            "outlook_use radio=both",
+            "outlook_use radio=browser",
+            "outlook_use radio=desktop",
+            "redirect hidden=https://integrationnode.com/outlook-odoo/thanks/",
+            "src hidden=direct",
+            "subject hidden=Outlook waitlist",
+            "team_size radio=1",
+            "team_size radio=2-5",
+            "team_size radio=21+",
+            "team_size radio=6-20"
+          ]
+        }
+      ]
+    }
+  },
+  "destinosNuevos": [],
+  "destinosRetirados": [],
+  "cambiosBuscados": {
+    "hreflang": "el documento del paquete pone hreflang en todas las páginas: inocuo en una página noindex y en la de un solo idioma (research R1, cambio buscado)"
+  }
+}

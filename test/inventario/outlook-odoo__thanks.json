@@ -1,0 +1,29 @@
+{
+  "ruta": "outlook-odoo/thanks/index.html",
+  "idiomas": {
+    "en": {
+      "head": {
+        "titulo": "You're on the Outlook waitlist",
+        "descripcion": "Thanks for joining the waitlist for the Outlook version of our Odoo integration.",
+        "robots": "noindex",
+        "canonical": "https://integrationnode.com/outlook-odoo/thanks/",
+        "hreflang": {},
+        "og": {},
+        "twitter": {},
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/",
+        "/gmail-odoo/",
+        "/services/"
+      ],
+      "formularios": []
+    }
+  },
+  "destinosNuevos": [],
+  "destinosRetirados": [],
+  "cambiosBuscados": {
+    "hreflang": "el documento del paquete pone hreflang en todas las páginas: inocuo en una página noindex y en la de un solo idioma (research R1, cambio buscado)"
+  }
+}

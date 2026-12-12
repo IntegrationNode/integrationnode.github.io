@@ -1,0 +1,162 @@
+{
+  "ruta": "services/thanks/index.html",
+  "idiomas": {
+    "de": {
+      "head": {
+        "titulo": "Nachricht gesendet — IntegrationNode",
+        "descripcion": "Ihre Nachricht wurde an das Beratungsteam von IntegrationNode gesendet.",
+        "robots": "noindex",
+        "canonical": "https://integrationnode.com/de/services/thanks/",
+        "hreflang": {},
+        "og": {},
+        "twitter": {},
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/de/",
+        "/de/services/",
+        "/outlook-odoo/?src=menu"
+      ],
+      "formularios": []
+    },
+    "en": {
+      "head": {
+        "titulo": "Message sent — IntegrationNode",
+        "descripcion": "Your message was sent to the IntegrationNode consulting team.",
+        "robots": "noindex",
+        "canonical": "https://integrationnode.com/services/thanks/",
+        "hreflang": {},
+        "og": {},
+        "twitter": {},
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/",
+        "/outlook-odoo/?src=menu",
+        "/services/"
+      ],
+      "formularios": []
+    },
+    "es": {
+      "head": {
+        "titulo": "Mensaje enviado — IntegrationNode",
+        "descripcion": "Tu mensaje se envió al equipo de consultoría de IntegrationNode.",
+        "robots": "noindex",
+        "canonical": "https://integrationnode.com/es/services/thanks/",
+        "hreflang": {},
+        "og": {},
+        "twitter": {},
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/es/",
+        "/es/services/",
+        "/outlook-odoo/?src=menu"
+      ],
+      "formularios": []
+    },
+    "fr": {
+      "head": {
+        "titulo": "Message envoyé — IntegrationNode",
+        "descripcion": "Votre message a été envoyé à l'équipe de conseil d'IntegrationNode.",
+        "robots": "noindex",
+        "canonical": "https://integrationnode.com/fr/services/thanks/",
+        "hreflang": {},
+        "og": {},
+        "twitter": {},
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/fr/",
+        "/fr/services/",
+        "/outlook-odoo/?src=menu"
+      ],
+      "formularios": []
+    },
+    "it": {
+      "head": {
+        "titulo": "Messaggio inviato — IntegrationNode",
+        "descripcion": "Il tuo messaggio è stato inviato al team di consulenza di IntegrationNode.",
+        "robots": "noindex",
+        "canonical": "https://integrationnode.com/it/services/thanks/",
+        "hreflang": {},
+        "og": {},
+        "twitter": {},
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/it/",
+        "/it/services/",
+        "/outlook-odoo/?src=menu"
+      ],
+      "formularios": []
+    },
+    "nl": {
+      "head": {
+        "titulo": "Bericht verzonden — IntegrationNode",
+        "descripcion": "Je bericht is naar het adviesteam van IntegrationNode verzonden.",
+        "robots": "noindex",
+        "canonical": "https://integrationnode.com/nl/services/thanks/",
+        "hreflang": {},
+        "og": {},
+        "twitter": {},
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/nl/",
+        "/nl/services/",
+        "/outlook-odoo/?src=menu"
+      ],
+      "formularios": []
+    },
+    "pl": {
+      "head": {
+        "titulo": "Wiadomość wysłana — IntegrationNode",
+        "descripcion": "Twoja wiadomość została wysłana do zespołu doradczego IntegrationNode.",
+        "robots": "noindex",
+        "canonical": "https://integrationnode.com/pl/services/thanks/",
+        "hreflang": {},
+        "og": {},
+        "twitter": {},
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/outlook-odoo/?src=menu",
+        "/pl/",
+        "/pl/services/"
+      ],
+      "formularios": []
+    },
+    "pt": {
+      "head": {
+        "titulo": "Mensagem enviada — IntegrationNode",
+        "descripcion": "A sua mensagem foi enviada à equipa de consultoria da IntegrationNode.",
+        "robots": "noindex",
+        "canonical": "https://integrationnode.com/pt/services/thanks/",
+        "hreflang": {},
+        "og": {},
+        "twitter": {},
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/outlook-odoo/?src=menu",
+        "/pt/",
+        "/pt/services/"
+      ],
+      "formularios": []
+    }
+  },
+  "destinosNuevos": [],
+  "destinosRetirados": [],
+  "cambiosBuscados": {
+    "hreflang": "el documento del paquete pone hreflang en todas las páginas: inocuo en una página noindex y en la de un solo idioma (research R1, cambio buscado)"
+  }
+}

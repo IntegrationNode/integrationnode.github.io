@@ -1,0 +1,440 @@
+{
+  "ruta": "services/index.html",
+  "idiomas": {
+    "de": {
+      "head": {
+        "titulo": "Odoo-Integrationsberatung — IntegrationNode",
+        "descripcion": "Unabhängige Beratung für Unternehmen, die Odoo mit E-Commerce und E-Mail einsetzen. Audits mit festem Umfang: Shopify–Odoo-Check, Connector-Feintuning, Zweitmeinungen. Auf Englisch und Spanisch.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/de/services/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/services/",
+          "en": "https://integrationnode.com/services/",
+          "es": "https://integrationnode.com/es/services/",
+          "fr": "https://integrationnode.com/fr/services/",
+          "it": "https://integrationnode.com/it/services/",
+          "nl": "https://integrationnode.com/nl/services/",
+          "pl": "https://integrationnode.com/pl/services/",
+          "pt": "https://integrationnode.com/pt/services/",
+          "x-default": "https://integrationnode.com/services/"
+        },
+        "og": {
+          "og:description": "Audits mit festem Umfang und Arbeitssitzungen, damit Ihre Odoo-Integrationen zusammenpassen. Shopify–Odoo-Check, Zweitmeinungen, E-Mail→Odoo-Workflows.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "Odoo-Integrationsberatung — IntegrationNode",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/de/services/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/de/",
+        "/gmail-odoo/de/",
+        "/outlook-odoo/?src=menu",
+        "/shopify-odoo/de/"
+      ],
+      "formularios": [
+        {
+          "action": "https://api.web3forms.com/submit",
+          "method": "post",
+          "campos": [
+            "access_key hidden=9741a17f-91d5-420a-85eb-4c4a988d83d9",
+            "botcheck checkbox=",
+            "email email",
+            "name text",
+            "need textarea",
+            "redirect hidden=https://integrationnode.com/de/services/thanks/",
+            "src hidden=direct",
+            "subject hidden=Consulting lead [de] — IntegrationNode"
+          ]
+        }
+      ]
+    },
+    "en": {
+      "head": {
+        "titulo": "Odoo Integration Consulting — IntegrationNode",
+        "descripcion": "Independent consulting for companies running Odoo with ecommerce and email. Fixed-scope audits: Shopify–Odoo health check, connector tune-up, second opinions. In English and Spanish.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/services/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/services/",
+          "en": "https://integrationnode.com/services/",
+          "es": "https://integrationnode.com/es/services/",
+          "fr": "https://integrationnode.com/fr/services/",
+          "it": "https://integrationnode.com/it/services/",
+          "nl": "https://integrationnode.com/nl/services/",
+          "pl": "https://integrationnode.com/pl/services/",
+          "pt": "https://integrationnode.com/pt/services/",
+          "x-default": "https://integrationnode.com/services/"
+        },
+        "og": {
+          "og:description": "Fixed-scope audits and working sessions to make your Odoo integrations add up. Shopify–Odoo health check, second opinions, email→Odoo workflows.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "Odoo Integration Consulting — IntegrationNode",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/services/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/",
+        "/gmail-odoo/",
+        "/outlook-odoo/?src=menu",
+        "/shopify-odoo/"
+      ],
+      "formularios": [
+        {
+          "action": "https://api.web3forms.com/submit",
+          "method": "post",
+          "campos": [
+            "access_key hidden=9741a17f-91d5-420a-85eb-4c4a988d83d9",
+            "botcheck checkbox=",
+            "email email",
+            "name text",
+            "need textarea",
+            "redirect hidden=https://integrationnode.com/services/thanks/",
+            "src hidden=direct",
+            "subject hidden=Consulting lead [en] — IntegrationNode"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "head": {
+        "titulo": "Consultoría de integraciones Odoo — IntegrationNode",
+        "descripcion": "Consultoría independiente para empresas que usan Odoo con ecommerce y correo. Auditorías de alcance cerrado: revisión Shopify–Odoo, ajuste del conector, segundas opiniones. En inglés y español.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/es/services/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/services/",
+          "en": "https://integrationnode.com/services/",
+          "es": "https://integrationnode.com/es/services/",
+          "fr": "https://integrationnode.com/fr/services/",
+          "it": "https://integrationnode.com/it/services/",
+          "nl": "https://integrationnode.com/nl/services/",
+          "pl": "https://integrationnode.com/pl/services/",
+          "pt": "https://integrationnode.com/pt/services/",
+          "x-default": "https://integrationnode.com/services/"
+        },
+        "og": {
+          "og:description": "Auditorías de alcance cerrado y sesiones de trabajo para que tus integraciones de Odoo cuadren. Revisión Shopify–Odoo, segundas opiniones, flujos correo→Odoo.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "Consultoría de integraciones Odoo — IntegrationNode",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/es/services/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/es/",
+        "/gmail-odoo/es/",
+        "/outlook-odoo/?src=menu",
+        "/shopify-odoo/es/"
+      ],
+      "formularios": [
+        {
+          "action": "https://api.web3forms.com/submit",
+          "method": "post",
+          "campos": [
+            "access_key hidden=9741a17f-91d5-420a-85eb-4c4a988d83d9",
+            "botcheck checkbox=",
+            "email email",
+            "name text",
+            "need textarea",
+            "redirect hidden=https://integrationnode.com/es/services/thanks/",
+            "src hidden=direct",
+            "subject hidden=Consulting lead [es] — IntegrationNode"
+          ]
+        }
+      ]
+    },
+    "fr": {
+      "head": {
+        "titulo": "Conseil en intégrations Odoo — IntegrationNode",
+        "descripcion": "Conseil indépendant pour les entreprises qui utilisent Odoo avec l'ecommerce et la messagerie. Audits à périmètre fixe : bilan Shopify–Odoo, réglage du connecteur, deuxièmes avis. En anglais et en espagnol.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/fr/services/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/services/",
+          "en": "https://integrationnode.com/services/",
+          "es": "https://integrationnode.com/es/services/",
+          "fr": "https://integrationnode.com/fr/services/",
+          "it": "https://integrationnode.com/it/services/",
+          "nl": "https://integrationnode.com/nl/services/",
+          "pl": "https://integrationnode.com/pl/services/",
+          "pt": "https://integrationnode.com/pt/services/",
+          "x-default": "https://integrationnode.com/services/"
+        },
+        "og": {
+          "og:description": "Audits à périmètre fixe et sessions de travail pour que vos intégrations Odoo concordent. Bilan Shopify–Odoo, deuxièmes avis, flux e-mail→Odoo.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "Conseil en intégrations Odoo — IntegrationNode",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/fr/services/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/fr/",
+        "/gmail-odoo/fr/",
+        "/outlook-odoo/?src=menu",
+        "/shopify-odoo/fr/"
+      ],
+      "formularios": [
+        {
+          "action": "https://api.web3forms.com/submit",
+          "method": "post",
+          "campos": [
+            "access_key hidden=9741a17f-91d5-420a-85eb-4c4a988d83d9",
+            "botcheck checkbox=",
+            "email email",
+            "name text",
+            "need textarea",
+            "redirect hidden=https://integrationnode.com/fr/services/thanks/",
+            "src hidden=direct",
+            "subject hidden=Consulting lead [fr] — IntegrationNode"
+          ]
+        }
+      ]
+    },
+    "it": {
+      "head": {
+        "titulo": "Consulenza sulle integrazioni Odoo — IntegrationNode",
+        "descripcion": "Consulenza indipendente per aziende che usano Odoo con ecommerce e posta elettronica. Audit a perimetro definito: check Shopify–Odoo, messa a punto del connettore, secondi pareri. In inglese e spagnolo.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/it/services/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/services/",
+          "en": "https://integrationnode.com/services/",
+          "es": "https://integrationnode.com/es/services/",
+          "fr": "https://integrationnode.com/fr/services/",
+          "it": "https://integrationnode.com/it/services/",
+          "nl": "https://integrationnode.com/nl/services/",
+          "pl": "https://integrationnode.com/pl/services/",
+          "pt": "https://integrationnode.com/pt/services/",
+          "x-default": "https://integrationnode.com/services/"
+        },
+        "og": {
+          "og:description": "Audit a perimetro definito e sessioni di lavoro per far quadrare le tue integrazioni Odoo. Check Shopify–Odoo, secondi pareri, flussi email→Odoo.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "Consulenza sulle integrazioni Odoo — IntegrationNode",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/it/services/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/gmail-odoo/it/",
+        "/it/",
+        "/outlook-odoo/?src=menu",
+        "/shopify-odoo/it/"
+      ],
+      "formularios": [
+        {
+          "action": "https://api.web3forms.com/submit",
+          "method": "post",
+          "campos": [
+            "access_key hidden=9741a17f-91d5-420a-85eb-4c4a988d83d9",
+            "botcheck checkbox=",
+            "email email",
+            "name text",
+            "need textarea",
+            "redirect hidden=https://integrationnode.com/it/services/thanks/",
+            "src hidden=direct",
+            "subject hidden=Consulting lead [it] — IntegrationNode"
+          ]
+        }
+      ]
+    },
+    "nl": {
+      "head": {
+        "titulo": "Odoo-integratieadvies — IntegrationNode",
+        "descripcion": "Onafhankelijk advies voor bedrijven die Odoo gebruiken met e-commerce en e-mail. Audits met vast bereik: Shopify–Odoo-check, connector-tuning, second opinions. In het Engels en Spaans.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/nl/services/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/services/",
+          "en": "https://integrationnode.com/services/",
+          "es": "https://integrationnode.com/es/services/",
+          "fr": "https://integrationnode.com/fr/services/",
+          "it": "https://integrationnode.com/it/services/",
+          "nl": "https://integrationnode.com/nl/services/",
+          "pl": "https://integrationnode.com/pl/services/",
+          "pt": "https://integrationnode.com/pt/services/",
+          "x-default": "https://integrationnode.com/services/"
+        },
+        "og": {
+          "og:description": "Audits met vast bereik en werksessies zodat je Odoo-integraties kloppen. Shopify–Odoo-check, second opinions, e-mail→Odoo-workflows.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "Odoo-integratieadvies — IntegrationNode",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/nl/services/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/gmail-odoo/nl/",
+        "/nl/",
+        "/outlook-odoo/?src=menu",
+        "/shopify-odoo/nl/"
+      ],
+      "formularios": [
+        {
+          "action": "https://api.web3forms.com/submit",
+          "method": "post",
+          "campos": [
+            "access_key hidden=9741a17f-91d5-420a-85eb-4c4a988d83d9",
+            "botcheck checkbox=",
+            "email email",
+            "name text",
+            "need textarea",
+            "redirect hidden=https://integrationnode.com/nl/services/thanks/",
+            "src hidden=direct",
+            "subject hidden=Consulting lead [nl] — IntegrationNode"
+          ]
+        }
+      ]
+    },
+    "pl": {
+      "head": {
+        "titulo": "Doradztwo w zakresie integracji Odoo — IntegrationNode",
+        "descripcion": "Niezależne doradztwo dla firm używających Odoo z e-commerce i pocztą e-mail. Audyty o ustalonym zakresie: przegląd Shopify–Odoo, dostrojenie konektora, druga opinia. W języku angielskim i hiszpańskim.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/pl/services/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/services/",
+          "en": "https://integrationnode.com/services/",
+          "es": "https://integrationnode.com/es/services/",
+          "fr": "https://integrationnode.com/fr/services/",
+          "it": "https://integrationnode.com/it/services/",
+          "nl": "https://integrationnode.com/nl/services/",
+          "pl": "https://integrationnode.com/pl/services/",
+          "pt": "https://integrationnode.com/pt/services/",
+          "x-default": "https://integrationnode.com/services/"
+        },
+        "og": {
+          "og:description": "Audyty o ustalonym zakresie i sesje robocze, aby Twoje integracje Odoo się zgadzały. Przegląd Shopify–Odoo, druga opinia, przepływy e-mail→Odoo.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "Doradztwo w zakresie integracji Odoo — IntegrationNode",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/pl/services/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/gmail-odoo/pl/",
+        "/outlook-odoo/?src=menu",
+        "/pl/",
+        "/shopify-odoo/pl/"
+      ],
+      "formularios": [
+        {
+          "action": "https://api.web3forms.com/submit",
+          "method": "post",
+          "campos": [
+            "access_key hidden=9741a17f-91d5-420a-85eb-4c4a988d83d9",
+            "botcheck checkbox=",
+            "email email",
+            "name text",
+            "need textarea",
+            "redirect hidden=https://integrationnode.com/pl/services/thanks/",
+            "src hidden=direct",
+            "subject hidden=Consulting lead [pl] — IntegrationNode"
+          ]
+        }
+      ]
+    },
+    "pt": {
+      "head": {
+        "titulo": "Consultoria de integrações Odoo — IntegrationNode",
+        "descripcion": "Consultoria independente para empresas que usam o Odoo com ecommerce e correio eletrónico. Auditorias de âmbito fechado: verificação Shopify–Odoo, afinação do conector, segundas opiniões. Em inglês e espanhol.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/pt/services/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/services/",
+          "en": "https://integrationnode.com/services/",
+          "es": "https://integrationnode.com/es/services/",
+          "fr": "https://integrationnode.com/fr/services/",
+          "it": "https://integrationnode.com/it/services/",
+          "nl": "https://integrationnode.com/nl/services/",
+          "pl": "https://integrationnode.com/pl/services/",
+          "pt": "https://integrationnode.com/pt/services/",
+          "x-default": "https://integrationnode.com/services/"
+        },
+        "og": {
+          "og:description": "Auditorias de âmbito fechado e sessões de trabalho para que as suas integrações Odoo batam certo. Verificação Shopify–Odoo, segundas opiniões, fluxos email→Odoo.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "Consultoria de integrações Odoo — IntegrationNode",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/pt/services/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/gmail-odoo/pt/",
+        "/outlook-odoo/?src=menu",
+        "/pt/",
+        "/shopify-odoo/pt/"
+      ],
+      "formularios": [
+        {
+          "action": "https://api.web3forms.com/submit",
+          "method": "post",
+          "campos": [
+            "access_key hidden=9741a17f-91d5-420a-85eb-4c4a988d83d9",
+            "botcheck checkbox=",
+            "email email",
+            "name text",
+            "need textarea",
+            "redirect hidden=https://integrationnode.com/pt/services/thanks/",
+            "src hidden=direct",
+            "subject hidden=Consulting lead [pt] — IntegrationNode"
+          ]
+        }
+      ]
+    }
+  },
+  "destinosNuevos": [],
+  "destinosRetirados": [],
+  "cambiosBuscados": {}
+}

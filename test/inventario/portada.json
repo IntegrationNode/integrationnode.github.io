@@ -1,0 +1,335 @@
+{
+  "ruta": "index.html",
+  "idiomas": {
+    "de": {
+      "head": {
+        "titulo": "IntegrationNode — Odoo-Integrationen für Gmail und Shopify",
+        "descripcion": "IntegrationNode entwickelt Integrationen, die Ihre Daten dorthin bringen, wo Sie tatsächlich arbeiten. Odoo für Gmail und Shopify.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/de/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/",
+          "en": "https://integrationnode.com/",
+          "es": "https://integrationnode.com/es/",
+          "fr": "https://integrationnode.com/fr/",
+          "it": "https://integrationnode.com/it/",
+          "nl": "https://integrationnode.com/nl/",
+          "pl": "https://integrationnode.com/pl/",
+          "pt": "https://integrationnode.com/pt/",
+          "x-default": "https://integrationnode.com/"
+        },
+        "og": {
+          "og:description": "Integrationen, die Ihre Daten dorthin bringen, wo Sie tatsächlich arbeiten. Odoo für Gmail und Shopify.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "IntegrationNode — Odoo-Integrationen für Gmail und Shopify",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/de/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/",
+        "/de/services/?src=hub",
+        "/gmail-odoo/de/",
+        "/outlook-odoo/?src=home",
+        "/outlook-odoo/?src=menu",
+        "/shopify-odoo/de/"
+      ],
+      "formularios": []
+    },
+    "en": {
+      "head": {
+        "titulo": "IntegrationNode — Odoo integrations for Gmail and Shopify",
+        "descripcion": "IntegrationNode builds integrations that put your data where you actually work. Odoo for Gmail and Shopify.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/",
+          "en": "https://integrationnode.com/",
+          "es": "https://integrationnode.com/es/",
+          "fr": "https://integrationnode.com/fr/",
+          "it": "https://integrationnode.com/it/",
+          "nl": "https://integrationnode.com/nl/",
+          "pl": "https://integrationnode.com/pl/",
+          "pt": "https://integrationnode.com/pt/",
+          "x-default": "https://integrationnode.com/"
+        },
+        "og": {
+          "og:description": "Integrations that put your data where you actually work. Odoo for Gmail and Shopify.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "IntegrationNode — Odoo integrations for Gmail and Shopify",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/gmail-odoo/",
+        "/outlook-odoo/?src=home",
+        "/outlook-odoo/?src=menu",
+        "/services/?src=hub",
+        "/shopify-odoo/"
+      ],
+      "formularios": []
+    },
+    "es": {
+      "head": {
+        "titulo": "IntegrationNode — Integraciones de Odoo para Gmail y Shopify",
+        "descripcion": "IntegrationNode crea integraciones que ponen tus datos donde realmente trabajas. Odoo para Gmail y Shopify.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/es/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/",
+          "en": "https://integrationnode.com/",
+          "es": "https://integrationnode.com/es/",
+          "fr": "https://integrationnode.com/fr/",
+          "it": "https://integrationnode.com/it/",
+          "nl": "https://integrationnode.com/nl/",
+          "pl": "https://integrationnode.com/pl/",
+          "pt": "https://integrationnode.com/pt/",
+          "x-default": "https://integrationnode.com/"
+        },
+        "og": {
+          "og:description": "Integraciones que ponen tus datos donde realmente trabajas. Odoo para Gmail y Shopify.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "IntegrationNode — Integraciones de Odoo para Gmail y Shopify",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/es/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/",
+        "/es/services/?src=hub",
+        "/gmail-odoo/es/",
+        "/outlook-odoo/?src=home",
+        "/outlook-odoo/?src=menu",
+        "/shopify-odoo/es/"
+      ],
+      "formularios": []
+    },
+    "fr": {
+      "head": {
+        "titulo": "IntegrationNode — Intégrations Odoo pour Gmail et Shopify",
+        "descripcion": "IntegrationNode crée des intégrations qui placent vos données là où vous travaillez vraiment. Odoo pour Gmail et Shopify.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/fr/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/",
+          "en": "https://integrationnode.com/",
+          "es": "https://integrationnode.com/es/",
+          "fr": "https://integrationnode.com/fr/",
+          "it": "https://integrationnode.com/it/",
+          "nl": "https://integrationnode.com/nl/",
+          "pl": "https://integrationnode.com/pl/",
+          "pt": "https://integrationnode.com/pt/",
+          "x-default": "https://integrationnode.com/"
+        },
+        "og": {
+          "og:description": "Des intégrations qui placent vos données là où vous travaillez vraiment. Odoo pour Gmail et Shopify.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "IntegrationNode — Intégrations Odoo pour Gmail et Shopify",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/fr/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/",
+        "/fr/services/?src=hub",
+        "/gmail-odoo/fr/",
+        "/outlook-odoo/?src=home",
+        "/outlook-odoo/?src=menu",
+        "/shopify-odoo/fr/"
+      ],
+      "formularios": []
+    },
+    "it": {
+      "head": {
+        "titulo": "IntegrationNode — Integrazioni Odoo per Gmail e Shopify",
+        "descripcion": "IntegrationNode crea integrazioni che portano i tuoi dati dove lavori davvero. Odoo per Gmail e Shopify.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/it/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/",
+          "en": "https://integrationnode.com/",
+          "es": "https://integrationnode.com/es/",
+          "fr": "https://integrationnode.com/fr/",
+          "it": "https://integrationnode.com/it/",
+          "nl": "https://integrationnode.com/nl/",
+          "pl": "https://integrationnode.com/pl/",
+          "pt": "https://integrationnode.com/pt/",
+          "x-default": "https://integrationnode.com/"
+        },
+        "og": {
+          "og:description": "Integrazioni che portano i tuoi dati dove lavori davvero. Odoo per Gmail e Shopify.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "IntegrationNode — Integrazioni Odoo per Gmail e Shopify",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/it/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/",
+        "/gmail-odoo/it/",
+        "/it/services/?src=hub",
+        "/outlook-odoo/?src=home",
+        "/outlook-odoo/?src=menu",
+        "/shopify-odoo/it/"
+      ],
+      "formularios": []
+    },
+    "nl": {
+      "head": {
+        "titulo": "IntegrationNode — Odoo-integraties voor Gmail en Shopify",
+        "descripcion": "IntegrationNode bouwt integraties die je data brengen waar je echt werkt. Odoo voor Gmail en Shopify.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/nl/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/",
+          "en": "https://integrationnode.com/",
+          "es": "https://integrationnode.com/es/",
+          "fr": "https://integrationnode.com/fr/",
+          "it": "https://integrationnode.com/it/",
+          "nl": "https://integrationnode.com/nl/",
+          "pl": "https://integrationnode.com/pl/",
+          "pt": "https://integrationnode.com/pt/",
+          "x-default": "https://integrationnode.com/"
+        },
+        "og": {
+          "og:description": "Integraties die je data brengen waar je echt werkt. Odoo voor Gmail en Shopify.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "IntegrationNode — Odoo-integraties voor Gmail en Shopify",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/nl/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/",
+        "/gmail-odoo/nl/",
+        "/nl/services/?src=hub",
+        "/outlook-odoo/?src=home",
+        "/outlook-odoo/?src=menu",
+        "/shopify-odoo/nl/"
+      ],
+      "formularios": []
+    },
+    "pl": {
+      "head": {
+        "titulo": "IntegrationNode — Integracje Odoo dla Gmaila i Shopify",
+        "descripcion": "IntegrationNode tworzy integracje, które umieszczają Twoje dane tam, gdzie naprawdę pracujesz. Odoo dla Gmaila i Shopify.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/pl/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/",
+          "en": "https://integrationnode.com/",
+          "es": "https://integrationnode.com/es/",
+          "fr": "https://integrationnode.com/fr/",
+          "it": "https://integrationnode.com/it/",
+          "nl": "https://integrationnode.com/nl/",
+          "pl": "https://integrationnode.com/pl/",
+          "pt": "https://integrationnode.com/pt/",
+          "x-default": "https://integrationnode.com/"
+        },
+        "og": {
+          "og:description": "Integracje, które umieszczają Twoje dane tam, gdzie naprawdę pracujesz. Odoo dla Gmaila i Shopify.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "IntegrationNode — Integracje Odoo dla Gmaila i Shopify",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/pl/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/",
+        "/gmail-odoo/pl/",
+        "/outlook-odoo/?src=home",
+        "/outlook-odoo/?src=menu",
+        "/pl/services/?src=hub",
+        "/shopify-odoo/pl/"
+      ],
+      "formularios": []
+    },
+    "pt": {
+      "head": {
+        "titulo": "IntegrationNode — Integrações Odoo para Gmail e Shopify",
+        "descripcion": "A IntegrationNode cria integrações que colocam os seus dados onde realmente trabalha. Odoo para Gmail e Shopify.",
+        "robots": null,
+        "canonical": "https://integrationnode.com/pt/",
+        "hreflang": {
+          "de": "https://integrationnode.com/de/",
+          "en": "https://integrationnode.com/",
+          "es": "https://integrationnode.com/es/",
+          "fr": "https://integrationnode.com/fr/",
+          "it": "https://integrationnode.com/it/",
+          "nl": "https://integrationnode.com/nl/",
+          "pl": "https://integrationnode.com/pl/",
+          "pt": "https://integrationnode.com/pt/",
+          "x-default": "https://integrationnode.com/"
+        },
+        "og": {
+          "og:description": "Integrações que colocam os seus dados onde realmente trabalha. Odoo para Gmail e Shopify.",
+          "og:image": "https://integrationnode.com/favicon.png",
+          "og:site_name": "IntegrationNode",
+          "og:title": "IntegrationNode — Integrações Odoo para Gmail e Shopify",
+          "og:type": "website",
+          "og:url": "https://integrationnode.com/pt/"
+        },
+        "twitter": {
+          "twitter:card": "summary"
+        },
+        "ga4": "G-0YPS5MV3D6",
+        "ahrefs": false
+      },
+      "destinos": [
+        "/",
+        "/gmail-odoo/pt/",
+        "/outlook-odoo/?src=home",
+        "/outlook-odoo/?src=menu",
+        "/pt/services/?src=hub",
+        "/shopify-odoo/pt/"
+      ],
+      "formularios": []
+    }
+  },
+  "destinosNuevos": [],
+  "destinosRetirados": [],
+  "cambiosBuscados": {}
+}
