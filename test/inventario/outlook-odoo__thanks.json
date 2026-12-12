@@ -21,7 +21,11 @@
       "formularios": []
     }
   },
-  "destinosNuevos": [],
+  "destinosNuevos": [
+    "/gmail-odoo/privacy.html",
+    "/outlook-odoo/",
+    "/shopify-odoo/"
+  ],
   "destinosRetirados": [],
   "cambiosBuscados": {
     "hreflang": "el documento del paquete pone hreflang en todas las páginas: inocuo en una página noindex y en la de un solo idioma (research R1, cambio buscado)"

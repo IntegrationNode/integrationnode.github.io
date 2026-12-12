@@ -29,7 +29,7 @@
 /* Una respuesta entre tarjetas con título y explicación (lista de espera de Outlook). */
 .formulario__tarjeta { position: relative; box-sizing: border-box; display: flex; align-items: flex-start; gap: 14px; padding: var(--espacio-16); border: 1px solid var(--color-gris-2); border-radius: var(--radio-captura); background: var(--color-fondo); cursor: pointer; transition: border-color var(--movimiento-duracion-200) var(--movimiento-curva-lineal), box-shadow var(--movimiento-duracion-200) var(--movimiento-curva-lineal); }
 .formulario__tarjeta:hover { border-color: var(--color-tinta); }
-.formulario__tarjeta input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.formulario__tarjeta input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; appearance: none; }
 .formulario__radio { flex: none; box-sizing: border-box; width: 20px; height: 20px; margin-top: 1px; border: 1.5px solid var(--color-gris-2); border-radius: var(--radio-pildora); background: var(--color-fondo); transition: background-color var(--movimiento-duracion-150) var(--movimiento-curva-lineal), border-color var(--movimiento-duracion-150) var(--movimiento-curva-lineal), box-shadow var(--movimiento-duracion-150) var(--movimiento-curva-lineal); }
 .formulario__tarjeta-texto { display: flex; flex-direction: column; gap: 2px; font-size: var(--tipo-tamano-17); line-height: 1.3; }
 .formulario__tarjeta-texto small { font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
@@ -44,7 +44,7 @@
 /* Motivo en fila con casilla (ficha 34). */
 .formulario__opcion { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 14px 18px; border: 1px solid var(--color-linea); border-radius: var(--radio-captura); background: var(--color-fondo); font-size: var(--tipo-tamano-17); line-height: 1.35; cursor: pointer; transition: border-color var(--movimiento-duracion-200) var(--movimiento-curva-lineal), box-shadow var(--movimiento-duracion-200) var(--movimiento-curva-lineal); }
 .formulario__opcion:hover { border-color: var(--color-gris-2); }
-.formulario__opcion input, .formulario__pildora input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.formulario__opcion input, .formulario__pildora input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; appearance: none; }
 .formulario__casilla { flex: none; box-sizing: border-box; display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--color-gris-2); border-radius: var(--radio-casilla); background: var(--color-fondo); color: var(--color-sobre-acento); transition: background-color var(--movimiento-duracion-150) var(--movimiento-curva-lineal), border-color var(--movimiento-duracion-150) var(--movimiento-curva-lineal), scale var(--movimiento-duracion-100) var(--movimiento-curva-pulsacion); }
 .formulario__casilla path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .formulario__opcion:has(input:checked) { border-color: var(--color-acento); box-shadow: var(--sombra-anillo-acento); }

@@ -110,7 +110,9 @@ async function todoVisible(navegador, nombre, opciones) {
     const ctx = await contexto(navegador, opciones);
     const page = await ctx.newPage();
     await page.goto(`${ORIGEN}${ruta}`);
-    await page.mouse.wheel(0, 6000);
+    // Bajando por pasos, como una persona: un salto de golpe deja sin pasar por la pantalla (y sin arrancar) lo de en medio.
+    const alto = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < alto; y += 400) { await page.mouse.wheel(0, 400); await page.waitForTimeout(80); }
     await page.waitForTimeout(opciones.javaScriptEnabled === false ? 4500 : 1500);
     const ocultos = await page.evaluate(() => [...document.querySelectorAll('[class*="mv-"]')]
       .filter((el) => el.offsetParent !== null && !el.closest('.barra-flotante'))

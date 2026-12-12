@@ -43,7 +43,8 @@ export function cabeceraHub(ctx, { pagina, producto = '', flotante = '' } = {}) 
     servicios: pagina === 'servicios'
       ? { texto: t('nav.services'), href: enlaceHub('services/', idioma), actual: true }
       : { texto: t('nav.services'), href: enOutlook(pagina) ? enlaceHub('services/', idioma) : enlaceHub('services/', idioma, { src: 'hub' }) },
-    idioma: {
+    // Sin selector en las páginas de un solo idioma (Outlook y su gracias, research R6; ui 1.3.0).
+    idioma: ctx.idiomas.length < 2 ? undefined : {
       // El nombre accesible empieza por lo que se ve («ES»), como pide axe (label-content-name-mismatch).
       texto: t('nav.currentLang'), etiqueta: `${t('nav.currentLang')} · ${t('nav.langLabel', { lang: nombre })}`, nombre,
       opciones: ctx.idiomas.map((l) => ({ idioma: l, texto: NOMBRES[l], href: ctx.enlaceIdioma(l), actual: l === idioma })),

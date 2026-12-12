@@ -43,6 +43,8 @@ lo que cambia de comportamiento va marcado.
 - `subtitulo-seccion--cuerpo`: el subtítulo corto de un bloque de contacto, en tamaño de texto (17 px, 46ch).
 - Una dirección de correo enlazada se parte si no cabe (`a[href^="mailto:"]`, `overflow-wrap: break-word`), y el texto
   de `paginaGracias` no pasa del ancho de la página: a 320 px desbordaban.
+- Los radios y casillas ocultos de `formulario` llevan `appearance: none`: con la de Chrome, su `border-radius: 50%`
+  no es del sistema (lo marcaba la capa de sistema del arnés en la lista de espera de Outlook). No cambia nada visible.
 - Galería: `piezas/hub.html` con las piezas nuevas o cambiadas, con los textos de los tableros del hub.
 
 ## 1.2.0 (sin publicar)

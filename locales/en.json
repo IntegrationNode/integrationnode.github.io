@@ -149,7 +149,58 @@
       "meta": {
         "title": "You're on the Outlook waitlist",
         "description": "Thanks for joining the waitlist for the Outlook version of our Odoo integration."
+      },
+      "title": "You're on the list",
+      "text": "Thanks. We'll email you when there's an Outlook version to try. If someone on your team uses Gmail, our Gmail extension already works today.",
+      "cta": "See the Gmail extension"
+    },
+    "hero": {
+      "title": "Your Odoo CRM inside Outlook on the web.",
+      "subtitle": "We are evaluating an Outlook version of our Gmail extension. Join the waitlist and tell us how you use Outlook.",
+      "cta": "Join the waitlist",
+      "proofPre": "From the team behind",
+      "proofGmail": "Odoo Integration for Gmail",
+      "reviews": "Read its reviews on the Chrome Web Store"
+    },
+    "puntos": [
+      {
+        "title": "Connect with just your Odoo URL",
+        "text": "No module to install in Odoo. Works the way our Gmail extension does today."
+      },
+      {
+        "title": "Your Odoo records next to each email",
+        "text": "Contacts, opportunities, tasks and tickets for the sender, without leaving Outlook."
+      },
+      {
+        "title": "Log emails to Odoo in one click",
+        "text": "Save the email to the contact or the record it belongs to, with its attachments."
       }
+    ],
+    "why": "Looking for an Odoo Outlook integration, an Odoo Outlook plugin alternative, or is your Odoo Outlook add-in not working for you? Tell us how your team uses Outlook. Your answers decide what we build.",
+    "form": {
+      "title": "Join the waitlist",
+      "sub": "Three questions. We'll only email you about the Outlook version.",
+      "email": "Work email",
+      "emailPlaceholder": "you@company.com",
+      "emailError": "Enter a valid work email, like you@company.com.",
+      "use": "How do you use Outlook?",
+      "useError": "Choose how you use Outlook.",
+      "useBrowser": "In the browser",
+      "useBrowserDetail": "Outlook on the web, at outlook.office.com or outlook.live.com",
+      "useDesktop": "Desktop app",
+      "useDesktopDetail": "Including the new Outlook for Windows and Outlook for Mac",
+      "useBoth": "Both",
+      "size": "How many people at your company use Outlook with Odoo?",
+      "sizeError": "Choose how many people.",
+      "size1": "Just me",
+      "size2": "2–5",
+      "size3": "6–20",
+      "size4": "More than 20",
+      "send": "Join the waitlist",
+      "sending": "Sending…",
+      "consentPre": "We'll use your email only to tell you about the Outlook version, and delete it if we don't build it. See our",
+      "consentLink": "privacy policy",
+      "error": "We couldn't add you to the list. Please try again, or write to"
     }
   }
 }

@@ -39,5 +39,29 @@
       "outlook-odoo/index.html"
     ],
     "motivo": "etiqueta de un campo de texto (tableros Servicios y Outlook): lo que se pulsa es el campo de debajo, de 52 px; la etiqueta solo lo enfoca y no tiene otro objetivo cerca (WCAG 2.2 AA 2.5.8, excepción de espaciado)"
+  },
+  {
+    "comprobacion": "tactil",
+    "elemento": "div.nav-producto__in.nav-links a.nav-producto__nombre",
+    "rutas": [
+      "outlook-odoo/index.html"
+    ],
+    "motivo": "nombre del producto en su barra (tablero Outlook, como en la web de Gmail): por debajo de 44 px, pero cumple WCAG 2.2 AA 2.5.8 (24 px) por la excepción de espaciado (spec 124)"
+  },
+  {
+    "comprobacion": "tactil",
+    "elemento": "div.nav-producto__in.nav-links a.boton.boton--relleno",
+    "rutas": [
+      "outlook-odoo/index.html"
+    ],
+    "motivo": "botón de la barra de producto (tablero Outlook, como en la web de Gmail): 28 px de alto, por debajo de 44 pero por encima de los 24 de WCAG 2.2 AA 2.5.8 (spec 124)"
+  },
+  {
+    "comprobacion": "tactil",
+    "elemento": "label.formulario__tarjeta input, label.formulario__pildora input",
+    "rutas": [
+      "outlook-odoo/index.html"
+    ],
+    "motivo": "radios de la lista de espera: el input va oculto (1×1) y el objetivo es la tarjeta o la píldora entera, de 44 px de alto o más (tableros Outlook y OutlookMovil, ficha 16; como la encuesta de Gmail)"
   }
 ]
