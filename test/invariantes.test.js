@@ -9,7 +9,7 @@ import { RAIZ, RUTAS, ficherosDe, ficheroDe, inventarioDe, sitemap } from '../he
 import { IDIOMAS } from '../sitio/prefijo.js';
 
 // Las rutas ya migradas (fases 4–6): para las demás, los destinos y los formularios aún no pueden coincidir.
-const MIGRADAS = new Set([]);
+const MIGRADAS = new Set(['index.html']);
 const pendiente = (ruta) => !MIGRADAS.has(ruta);
 
 const inventario = (ruta) => JSON.parse(readFileSync(ficheroDe(ruta), 'utf8'));

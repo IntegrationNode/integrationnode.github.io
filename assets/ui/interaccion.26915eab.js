@@ -162,6 +162,8 @@
         return m && m !== c ? m : null;
       };
       function malo(c) {
+        // Las casillas y los radios de un grupo obligatorio los juzga su grupo (1.3.0: los radios llevan `required`).
+        if ((c.type === 'checkbox' || c.type === 'radio') && c.closest('fieldset[data-obligatorio]')) return false;
         var casilla = casillaDeOtro(c);
         if (casilla) return casilla.checked && vacio(c);
         return !c.checkValidity() || (c.required && vacio(c));
@@ -194,8 +196,10 @@
             if (!bien && idError) d.unshift(idError);
             if (d.length) c.setAttribute('aria-describedby', d.join(' ')); else c.removeAttribute('aria-describedby');
           });
-          if (!bien) malos.unshift(g.querySelector('input') || g);
+          if (!bien) malos.push(g.querySelector('input') || g);
         });
+        // El foco va al primero que falta en el orden de la página (1.3.0; antes, al último grupo).
+        malos.sort(function (a, b) { return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
         if (malos.length) {
           f.setAttribute('data-estado', 'faltan');
           malos[0].focus();

@@ -58,7 +58,11 @@
     "gmailDesc": "Zamień Gmaila w przestrzeń roboczą Odoo — przeglądaj i obsługuj dane z Odoo obok swojej skrzynki.",
     "shopifyName": "Odoo–Shopify Order Check",
     "shopifyDesc": "Otwórz dowolne zamówienie i natychmiast sprawdź, czy Odoo i Shopify się zgadzają — pole po polu, z przejrzystym werdyktem.",
-    "open": "Otwórz"
+    "open": "Otwórz",
+    "learnMore": "Dowiedz się więcej",
+    "getExtension": "Pobierz rozszerzenie",
+    "gmailAlt": "Panel Odoo w Gmailu: kontakt, szanse sprzedaży i zadania",
+    "shopifyAlt": "Panel porównania w zamówieniu: kwoty, rozliczenia i status w Shopify i w Odoo"
   },
   "consulting": {
     "title": "Potrzebujesz, żeby Shopify i Odoo się zgadzały?",

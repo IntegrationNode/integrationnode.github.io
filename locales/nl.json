@@ -58,7 +58,11 @@
     "gmailDesc": "Maak van Gmail een Odoo-werkplek: bekijk en beheer je Odoo-gegevens direct naast je inbox.",
     "shopifyName": "Odoo–Shopify Order Check",
     "shopifyDesc": "Open een order en zie direct of Odoo en Shopify overeenstemmen — veld voor veld, met een duidelijk verdict.",
-    "open": "Openen"
+    "open": "Openen",
+    "learnMore": "Meer informatie",
+    "getExtension": "Extensie downloaden",
+    "gmailAlt": "Het Odoo-paneel in Gmail: contact, verkoopkansen en taken",
+    "shopifyAlt": "Het vergelijkingspaneel bij een bestelling: bedragen, facturering en status in Shopify en in Odoo"
   },
   "consulting": {
     "title": "Moeten Shopify en Odoo weer kloppen?",

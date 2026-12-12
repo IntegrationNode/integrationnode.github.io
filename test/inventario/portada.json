@@ -329,7 +329,25 @@
       "formularios": []
     }
   },
-  "destinosNuevos": [],
+  "destinosNuevos": [
+    "/de/",
+    "/es/",
+    "/fr/",
+    "/it/",
+    "/nl/",
+    "/pl/",
+    "/pt/",
+    "/gmail-odoo/privacy.html",
+    "/gmail-odoo/de/privacy.html",
+    "/gmail-odoo/es/privacy.html",
+    "/gmail-odoo/fr/privacy.html",
+    "/gmail-odoo/it/privacy.html",
+    "/gmail-odoo/nl/privacy.html",
+    "/gmail-odoo/pl/privacy.html",
+    "/gmail-odoo/pt/privacy.html",
+    "chromewebstore.google.com/detail/hfnfieecjinfkhbhpoigfnnddpfoeomm/ landing/web/hub/hub_gmail",
+    "chromewebstore.google.com/detail/chemgagmpiackpmhclekpacpfjmffbei/ landing/web/hub/hub_shopify"
+  ],
   "destinosRetirados": [],
   "cambiosBuscados": {}
 }

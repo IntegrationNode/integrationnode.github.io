@@ -66,7 +66,8 @@ export function pieHub(ctx, { pagina } = {}) {
   ];
   return pie({
     marca: t('nav.brandHome'),
-    legal: `${t('footer.builtBy')} OdooIntegrations Team. ${legal} ${t('footer.trademarks')}`,
+    // Dos líneas bajo la marca (tableros Hub, Servicios y Outlook; ui 1.3.0).
+    legal: [`${t('footer.builtBy')} OdooIntegrations Team`, `${legal} ${t('footer.trademarks')}`],
     columnas: [
       { titulo: t('nav.productsLabel'), enlaces: productos },
       { titulo: t('nav.brandHome'), enlaces: [

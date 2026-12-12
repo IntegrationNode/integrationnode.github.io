@@ -22,5 +22,13 @@
       "outlook-odoo/index.html",
       "outlook-odoo/thanks/index.html"
     ]
+  },
+  {
+    "comprobacion": "tactil",
+    "elemento": "p.negro__enlace.mv-t a.enlace.enlace--sobre-negro",
+    "rutas": [
+      "index.html"
+    ],
+    "motivo": "«Saber más» en el bloque negro de Servicios: enlace de texto del diseño aprobado (tablero Hub), solo en su línea; WCAG 2.2 AA 2.5.8 (24 px) lo admite por la excepción de espaciado, como en la web de Gmail (spec 124)"
   }
 ]
