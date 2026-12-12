@@ -5,6 +5,12 @@
 .pie__marca p { margin: 6px 0 0; max-width: 40ch; }
 .pie__marca--lineas { flex-basis: 420px; }
 .pie__marca--lineas p { max-width: 60ch; }
+/* Si la marca de dos líneas no cabe junto a las dos columnas (tableta), ocupa su fila y las columnas van juntas debajo,
+   en lugar de quedar una arriba a la derecha y otra abajo a la izquierda (1.3.0). */
+@media (max-width: 1023px) {
+  .pie__marca--lineas { flex-basis: 100%; }
+  .pie__in:has(> .pie__marca--lineas) { justify-content: flex-start; }
+}
 .pie__nombre { color: var(--color-tinta); font-weight: var(--tipo-peso-titulo); font-size: var(--tipo-tamano-14); }
 .pie__col { display: flex; flex-direction: column; gap: 6px; }
 .pie__titulo { color: var(--color-tinta); font-weight: var(--tipo-peso-titulo); }

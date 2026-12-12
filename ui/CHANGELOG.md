@@ -28,7 +28,8 @@ lo que cambia de comportamiento va marcado.
 - `barraGlobal` sin `idioma`: ni el selector de escritorio, ni su desplegable, ni la capa de idiomas del ☰ (las
   páginas en un solo idioma).
 - `pie({ legal: [líneas] })`: cada línea en su párrafo, en un bloque más ancho («Desarrollado por…» y el aviso de
-  marcas del hub). Tras un bloque negro al final de la página, el pie va sin la línea de arriba y con 40 px de aire.
+  marcas del hub); por debajo de 1024 px ocupa su fila y las columnas van juntas debajo. Tras un bloque negro al final
+  de la página, el pie va sin la línea de arriba y con 40 px de aire.
 - `servicioDestacado`, pieza nueva: el servicio estrella de Servicios (tarjeta gris con el problema, el botón y lo
   que incluye) y las ofertas menores en dos columnas con su enlace.
 - Movimiento: ficha 15, la captura de las tarjetas del hub sube 80 px (antes 32) y llega a opacidad 1 en el 40 %;
