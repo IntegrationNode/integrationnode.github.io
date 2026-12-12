@@ -17,6 +17,7 @@ import { raw } from './html.js';
 
 const UI = join(dirname(fileURLToPath(import.meta.url)), '..'); // raíz del paquete
 
+const HUECO_HOJA = '__hoja-del-sitio__';
 const huella = (buf) => createHash('sha1').update(buf).digest('hex').slice(0, 8);
 const minCss = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ')
   .replace(/\s*([{};,>])\s*/g, '$1').replace(/:\s+/g, ':').replace(/;}/g, '}').trim();
@@ -29,6 +30,26 @@ export function cssDelSistema() {
     : [];
   return [join(UI, 'css', 'tokens.css'), join(UI, 'css', 'base.css'), ...deLasPiezas, join(UI, 'css', 'movimiento.css')];
 }
+
+// 1.3.0: hoja por sitio. Una pieza se usa si alguno de sus selectores empieza por clases que están todas en el HTML
+// del sitio (`.seccion.planes` pide las dos); las clases de más adentro (`.plan__lista .i-check`) no cuentan, porque
+// las comparten varias piezas. Tokens, base y movimiento van siempre.
+const PIEZA = /[\\/]css[\\/]piezas[\\/]([^\\/]+)\.css$/;
+export function arranquesDe(css) {
+  return [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{/g)]
+    .filter((m) => !m[1].trim().startsWith('@'))
+    .flatMap((m) => m[1].split(','))
+    .map((sel) => sel.trim().replace(/^(:is\(|:where\()/, '').match(/^((?:\.-?[_a-zA-Z][\w-]*)+)/))
+    .filter(Boolean)
+    .map((m) => m[1].split('.').filter(Boolean));
+}
+export function piezaUsada(css, clases) {
+  return arranquesDe(css).some((grupo) => grupo.every((c) => clases.has(c)));
+}
+const clasesDelHtml = (html, clases) => {
+  for (const m of html.matchAll(/\bclass="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) if (c) clases.add(c);
+  return clases;
+};
 
 function listar(dir, ext, base = dir) {
   if (!existsSync(dir)) return [];
@@ -105,13 +126,18 @@ function lastmodDe(raiz, ficheros, comunes) {
  * comunes (1.1.0): rutas cuyo último commit también cuenta para el lastmod de cada página.
  * cabecera (1.2.0): una cadena para todas las páginas o una función (datos) => string que recibe lo mismo que el
  * documento (idioma, pagina, meta, canonical…) más ctx y mod: lo propio de cada página en el <head>.
+ * piezasCss (1.3.0): 'todas' (por defecto) o 'usadas': la hoja del sitio solo lleva las piezas cuyas clases salen en
+ * el HTML de sus páginas (sigue siendo una hoja). `piezasCssSiempre`, los nombres de las piezas que entran aunque no
+ * salgan (las que pinta entera un script del sitio, como `tiraOferta`).
  */
 export async function construirSitio(config) {
   const t0 = performance.now();
   const {
     raiz, baseUrl, idiomas, idiomaPorDefecto = 'en', salida = 'dist', css = [], scripts = [], cabecera = '',
     variables = {}, plantillas = {}, avisar = console.warn, documento: documentoDelSitio = null, comunes = [],
+    piezasCss = 'todas', piezasCssSiempre = [],
   } = config;
+  if (!['todas', 'usadas'].includes(piezasCss)) throw new Error(`[build] piezasCss: «${piezasCss}» no es 'todas' ni 'usadas'`);
   if (!idiomas?.includes(idiomaPorDefecto)) throw new Error(`[build] idiomas no incluye el idioma por defecto «${idiomaPorDefecto}»`);
 
   // La salida nunca es la raíz del sitio ni una carpeta que la contenga: solo se borra la salida.
@@ -139,6 +165,8 @@ export async function construirSitio(config) {
   // Recursos del sistema, con huella, en assets/ui/: solo si alguna página usa el documento del paquete.
   const recursos = {};
   const fuentes = {};
+  let hojaDelSitio = null;
+  const pendientes = []; // con piezasCss 'usadas': [fichero, html] hasta saber la hoja
   if (paginas.some(({ mod }) => usaSistema(mod))) {
     mkdirSync(join(dist, 'assets', 'ui'), { recursive: true });
     const emitir = (clave, nombre, contenido) => {
@@ -151,10 +179,19 @@ export async function construirSitio(config) {
       fuentes[f] = recursos[f];
     }
     // Las rutas de las fuentes dentro del CSS se resuelven aquí: el CSS va con huella y en otra carpeta.
-    const cssTexto = [...cssDelSistema(), ...css.map((f) => join(dirRaiz, f))]
-      .map((f) => readFileSync(f, 'utf8')).join('\n')
-      .replace(/url\((['"]?)\.\.\/fuentes\/([\w.-]+)\1\)/g, (m, q, f) => (fuentes[f] ? `url('${fuentes[f]}')` : m));
-    emitir('css', 'sitio.css', minCss(cssTexto));
+    hojaDelSitio = (clases) => {
+      const ficheros = cssDelSistema().filter((f) => {
+        const pieza = f.match(PIEZA);
+        return !pieza || !clases || piezasCssSiempre.includes(pieza[1]) || piezaUsada(readFileSync(f, 'utf8'), clases);
+      });
+      const cssTexto = [...ficheros, ...css.map((f) => join(dirRaiz, f))]
+        .map((f) => readFileSync(f, 'utf8')).join('\n')
+        .replace(/url\((['"]?)\.\.\/fuentes\/([\w.-]+)\1\)/g, (m, q, f) => (fuentes[f] ? `url('${fuentes[f]}')` : m));
+      emitir('css', 'sitio.css', minCss(cssTexto));
+    };
+    // Con 'usadas', la hoja se escribe al final, cuando se sabe qué clases salen; hasta entonces, un hueco.
+    if (piezasCss === 'usadas') recursos.css = HUECO_HOJA;
+    else hojaDelSitio(null);
     emitir('movimiento', 'movimiento.js', readFileSync(join(UI, 'js', 'movimiento.js')));
     emitir('interaccion', 'interaccion.js', readFileSync(join(UI, 'js', 'interaccion.js')));
   }
@@ -221,7 +258,8 @@ export async function construirSitio(config) {
         })
         // Con el documento del sitio, la página declara y escribe sus scripts.
         : documentoDelSitio({ ...datos, scripts: mod.scripts || [], ctx, mod });
-      writeFileSync(out, String(html));
+      if (recursos.css === HUECO_HOJA) pendientes.push([out, String(html)]);
+      else writeFileSync(out, String(html));
     }
 
     if (mod.indexar !== false) {
@@ -232,6 +270,13 @@ export async function construirSitio(config) {
         lastmod: lastmodDe(dirRaiz, ficheros, [...comunes, ...(mod.comunes || [])]),
       });
     }
+  }
+
+  if (pendientes.length) {
+    const clases = new Set();
+    for (const [, html] of pendientes) clasesDelHtml(html, clases);
+    hojaDelSitio(clases);
+    for (const [out, html] of pendientes) writeFileSync(out, html.split(HUECO_HOJA).join(recursos.css));
   }
 
   writeFileSync(join(dist, 'sitemap.xml'), sitemap(entradasSitemap));

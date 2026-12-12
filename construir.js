@@ -22,6 +22,9 @@ export const SCRIPTS = [];
 export const config = (raiz = RAIZ) => ({
   raiz, baseUrl: BASE, idiomas: IDIOMAS, idiomaPorDefecto: IDIOMA_POR_DEFECTO, comunes: ['sitio/'],
   scripts: SCRIPTS, cabecera: cabeceraSitio,
+  // La hoja solo con las piezas que usan las páginas del hub (ui 1.3.0): la del sistema entero pesa el doble y en el
+  // móvil lento retrasa el titular de la portada (SC-005).
+  piezasCss: 'usadas',
 });
 
 function listar(dir, base = dir) {

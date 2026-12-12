@@ -35,6 +35,11 @@ lo que cambia de comportamiento va marcado.
   ficha 16, en la lista de espera de Outlook el punto del radio crece de 0,4 a 1 en 200 ms, la píldora elegida se
   tiñe de índigo al 6 % y se hunde a 0,97 al pulsar, y el color cambia en 320 ms. Con «reducir movimiento», el punto
   solo se funde.
+- `construirSitio({ piezasCss: 'usadas', piezasCssSiempre })`: hoja por sitio. Sigue siendo una sola hoja, pero solo con
+  las piezas que salen en el HTML del sitio: una pieza entra si alguno de sus selectores empieza por clases que están
+  todas en sus páginas (las clases de más adentro, como `.i-check` o `.enlace`, no cuentan). `piezasCssSiempre`, las
+  que pinta entera un script del sitio (p. ej. `tiraOferta`). Por defecto, `'todas'`: la hoja de siempre. En el hub, de
+  99 a 48 KB.
 - Galería: `piezas/hub.html` con las piezas nuevas o cambiadas, con los textos de los tableros del hub.
 
 ## 1.2.0 (sin publicar)

@@ -9,6 +9,9 @@ import { metaDe } from '../sitio/cabecera-head.js';
 export const ruta = 'index.html';
 export const sistema = true;
 export const prioridad = '1.0';
+// Sin precargar Inter (ui 1.2.0): así la captura de Gmail, que en móvil es lo más grande al cargar, no espera detrás de
+// la letra; el titular se pinta antes con «Inter Respaldo» (SC-005: LCP de 500 a 484 ms en el móvil lento del arnés).
+export const precargarFuente = false;
 
 export const meta = (t, ctx) => metaDe(ctx, {}, {
   titulo: t('meta.index.title'), descripcion: t('meta.index.description'),

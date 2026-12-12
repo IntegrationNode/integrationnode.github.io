@@ -265,3 +265,29 @@ test('vigilar() con ignorar: lo ignorado no relanza el build y lo demás sí (1.
     assert.match(readFileSync(join(raiz, 'dist', 'es', 'index.html'), 'utf8'), /<title>Portada<\/title>/);
   } finally { parar?.(); borrar(); }
 });
+
+test('piezasCss «usadas» (1.3.0): una sola hoja con las piezas que salen en el HTML del sitio; «todas», como antes', async () => {
+  const { raiz, borrar } = sitioTemporal({
+    'locales/en.json': locale('Home'),
+    'paginas/index.js': pagina({ ruta: 'index.html', cuerpo: '<main><section class="seccion seccion--negra"><h1 class="hero__titulo">${t("titulo")}</h1></section></main><footer class="pie"></footer>' }),
+    'paginas/otra.js': pagina({ ruta: 'otra.html', cuerpo: '<main><a class="enlace">x</a><svg class="i-check"></svg></main>' }),
+  });
+  const hoja = (d) => readFileSync(join(d, 'assets', 'ui', readdirSync(join(d, 'assets', 'ui')).find((f) => /^sitio\..*\.css$/.test(f))), 'utf8');
+  try {
+    const base = { raiz, baseUrl: 'https://integrationnode.com/', idiomas: ['en'], avisar: () => {} };
+    await construirSitio(base);
+    const todas = hoja(join(raiz, 'dist'));
+    await construirSitio({ ...base, piezasCss: 'usadas', piezasCssSiempre: ['tiraOferta'] });
+    const d = join(raiz, 'dist');
+    const usadas = hoja(d);
+    for (const s of ['.pie{', '.hero__titulo', '.seccion--negra', '.enlace{', '--color-acento:', '@font-face', 'mv-sube', '.offer-banner']) assert.ok(usadas.includes(s), `falta ${s}`);
+    for (const s of ['.plan__lista', '.tramos', '.lectura', '.comparacion__tarjeta', '.formulario__']) assert.ok(!usadas.includes(s), `sobra ${s}: solo comparte clases de dentro (i-check, enlace, seccion)`);
+    assert.ok(usadas.length < todas.length * 0.6, `la hoja no baja: ${usadas.length} de ${todas.length}`);
+    assert.ok(todas.includes('.plan__lista') && todas.includes('.lectura'), 'por defecto, todas');
+    const html = readFileSync(join(d, 'otra.html'), 'utf8');
+    assert.doesNotMatch(html, /__hoja-del-sitio__/);
+    assert.match(html, /href="\/assets\/ui\/sitio\.[0-9a-f]{8}\.css"/);
+    assert.equal(html.match(/sitio\.([0-9a-f]{8})\.css/)[1], readFileSync(join(d, 'index.html'), 'utf8').match(/sitio\.([0-9a-f]{8})\.css/)[1], 'la misma hoja en todas las páginas');
+    await assert.rejects(construirSitio({ ...base, piezasCss: 'algunas' }), /piezasCss/);
+  } finally { borrar(); }
+});
