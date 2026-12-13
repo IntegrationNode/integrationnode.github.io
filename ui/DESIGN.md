@@ -55,11 +55,13 @@ aprobados y el tablero del canvas con el que se compara (`contracts/piezas.md` d
 | `bloqueNegro` | un mensaje que tiene que pesar («Tus datos») | Portada elegida |
 | `resenas` | reseñas y cifras de uso | Portada elegida |
 | `precios` | planes; en Precios con el selector Mensual / Anual | Precios elegida, Estados del precio |
-| `tablaPrecios`, `franjaTeam`, `tablaTramos`, `tablaComparativa` | comparar planes y tramos | Precios elegida, Equipos, Comparativa B, ShopifyPlanesB |
-| `preguntas`, `cierre`, `pie` | final de las páginas | Portada elegida |
-| `lecturaIndice`, `lecturaArticulo`, `lecturaGuia` | blog, artículos, guía | LecturaBlogB, LecturaArticuloB, LecturaGuiaA |
-| `productoHub` | productos en la portada del hub | HubProdB, HubTitA |
-| `formulario`, `paginaGracias` | encuesta (`encuesta`), Servicios (`contacto`), lista de espera de Outlook (`lista`, con su «Gracias» en una página aparte), informe de conector en la guía (`guia`) | Encuesta (Des*), Serv*, Out*, Con* |
+| `tablaPrecios`, `franjaTeam`, `tablaTramos`, `tablaComparativa` | comparar planes y tramos; `importe` y `dinero` dan el marcado que rellena `regional-pricing.js` | Precios elegida, Equipos, Comparativa B, ShopifyPlanesB |
+| `ilustracionEquipo`, `listaConCaptura`, `columnas` | la página de Team: el portal de asientos dibujado (figura, nada se pulsa), lo que ya trae Plus con su captura, y tres columnas con línea arriba (sin `titulo`, los encabezados son `<h2>`; Outlook en el hub) | Equipos, Outlook |
+| `tarjetasComparacion`, `negroDosColumnas` | comparativas: tarjetas con marcas (la de la extensión destacada) y el único bloque negro, pasos del plugin frente a una frase | Comparativa B, Alternativa |
+| `preguntas`, `cierre`, `pie`, `pieMinimo` | final de las páginas; el mínimo, sin columnas, en la encuesta | Portada elegida, Des* |
+| `lecturaIndice`, `lecturaArticulo`, `lecturaGuia`, `salidaLectura` | blog, artículos, guía, y la salida al final de una lectura; `capturasAmpliables` hace de cada figura un botón del visor | LecturaBlogB, LecturaArticuloB, LecturaGuiaA |
+| `productoHub`, `productosHub` | productos en la portada del hub, con el titular de la marca y la tira de Outlook | HubProdB, HubTitA |
+| `formulario`, `paginaGracias`, `paginaEncuesta` | encuesta (`encuesta`), Servicios (`contacto`), lista de espera de Outlook (`lista`, con su «Gracias» en una página aparte), informe de conector en la guía (`guia`) | Encuesta (Des*), Serv*, Out*, Con* |
 
 ### Contratos con los scripts de cada sitio
 

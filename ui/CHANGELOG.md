@@ -9,7 +9,7 @@ Versiones con [SemVer](https://semver.org/lang/es/), etiquetadas `ui-vX.Y.Z` en 
 
 Cada sitio fija la versión en su `package.json` (la URL del `.tgz` del release) y la sube cuando quiere.
 
-## 1.2.0 (sin publicar)
+## 1.2.0 (13-dic-2026)
 
 Lo que la web de Gmail necesita para migrar sus páginas al sistema (spec 123). Nada de lo que ya se usa cambia: la
 galería y los ejemplos salen byte a byte igual que con la 1.1.0.
@@ -76,7 +76,7 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   ventana al cargar, al bajar y volver arriba la barra se quedaba visible encima de la de la página. El rango del
   disparador empieza ahora antes de la página; la barra aparece en el mismo punto que antes.
 
-## 1.1.0 (sin publicar)
+## 1.1.0 (10-dic-2026)
 
 Para que un sitio use el build sin cambiar de aspecto y migre al sistema página a página (spec 122). Nada de lo
 que ya se usa cambia: la galería y los ejemplos salen byte a byte igual que con la 1.0.0.
