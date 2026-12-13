@@ -72,6 +72,9 @@ galería y los ejemplos salen byte a byte igual que con la 1.1.0.
   `hidden`; la unidad de la franja de Team baja de línea en móvil.
 - El índice de la guía marca la sección al desplazarse (antes, con IntersectionObserver, se quedaba en una anterior
   tras un salto largo).
+- Barra flotante (ficha 3): en ventanas bajas (640×320, zoom al 400 %), si el botón del hero quedaba por debajo de la
+  ventana al cargar, al bajar y volver arriba la barra se quedaba visible encima de la de la página. El rango del
+  disparador empieza ahora antes de la página; la barra aparece en el mismo punto que antes.
 
 ## 1.1.0 (sin publicar)
 
