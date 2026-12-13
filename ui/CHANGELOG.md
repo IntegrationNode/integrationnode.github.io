@@ -46,9 +46,6 @@ lo que cambia de comportamiento va marcado.
   de `paginaGracias` no pasa del ancho de la página: a 320 px desbordaban.
 - Los radios y casillas ocultos de `formulario` llevan `appearance: none`: con la de Chrome, su `border-radius: 50%`
   no es del sistema (lo marcaba la capa de sistema del arnés en la lista de espera de Outlook). No cambia nada visible.
-- Barra flotante (ficha 3, **arreglo**): en ventanas bajas (móvil apaisado, zoom al 200 %), al bajar y volver arriba
-  se quedaba visible y tapaba la barra global, porque salir del rango del disparador por abajo también contaba. El
-  rango empieza ahora antes de la página; aparece en el mismo punto que antes. Afecta a las barras de los tres sitios.
 - `formulario` con colores forzados (alto contraste de Windows): lo elegido se marca con los colores del sistema
   (borde de 2 px y punto del radio en `Highlight`, píldora rellena, casilla en `Highlight`). Antes no se distinguía.
 - `interaccion.js` (**cambia**): mientras se envía, el botón lleva `aria-disabled="true"` en lugar de `disabled`,
@@ -59,8 +56,6 @@ lo que cambia de comportamiento va marcado.
   pueden ir en dos líneas; la rejilla de productos en móvil es `minmax(0, 1fr)`. Con palabras alemanas largas o con
   el espaciado de texto de WCAG 1.4.12, desbordaban a 320 px.
 - Galería: `piezas/hub.html` con las piezas nuevas o cambiadas, con los textos de los tableros del hub.
-
-## 1.2.0 (sin publicar)
 
 ## 1.2.0 (13-dic-2026)
 

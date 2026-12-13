@@ -61,6 +61,7 @@ aprobados y el tablero del canvas con el que se compara (`contracts/piezas.md` d
 | `preguntas`, `cierre`, `pie`, `pieMinimo` | final de las páginas; el mínimo, sin columnas, en la encuesta | Portada elegida, Des* |
 | `lecturaIndice`, `lecturaArticulo`, `lecturaGuia`, `salidaLectura` | blog, artículos, guía, y la salida al final de una lectura; `capturasAmpliables` hace de cada figura un botón del visor | LecturaBlogB, LecturaArticuloB, LecturaGuiaA |
 | `productoHub`, `productosHub` | productos en la portada del hub, con el titular de la marca y la tira de Outlook | HubProdB, HubTitA |
+| `servicioDestacado` | el servicio estrella de Servicios (tarjeta gris con el problema, el botón y lo que incluye) y las ofertas menores en dos columnas | Servicios, ServiciosMovil |
 | `formulario`, `paginaGracias`, `paginaEncuesta` | encuesta (`encuesta`), Servicios (`contacto`), lista de espera de Outlook (`lista`, con su «Gracias» en una página aparte), informe de conector en la guía (`guia`) | Encuesta (Des*), Serv*, Out*, Con* |
 
 ### Contratos con los scripts de cada sitio
