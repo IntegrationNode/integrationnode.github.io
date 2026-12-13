@@ -1,6 +1,6 @@
 // Gracias de Servicios, la del envío sin JavaScript (spec 124: sin tablero propio, la pieza de OutGracias).
 import { html, paginaGracias } from '@integrationnode/ui/piezas';
-import { cabeceraHub, pieHub, enlaceHub } from '../../../sitio/marco.js';
+import { cabeceraHub, pieHub, enlaceHub, enlaceCorreo } from '../../../sitio/marco.js';
 import { metaDe } from '../../../sitio/cabecera-head.js';
 
 export const ruta = 'services/thanks/index.html';
@@ -14,7 +14,7 @@ export function cuerpo(ctx) {
   return html`${cabeceraHub(ctx, { pagina: 'servicios' })}
 ${paginaGracias({
     titulo: t('thanks.title'),
-    texto: html`${t('thanks.subtitle')} <a href="mailto:odoointegrations.team@gmail.com">odoointegrations.team@gmail.com</a>.`,
+    texto: html`${t('thanks.subtitle')} ${enlaceCorreo()}.`,
     accion: { texto: t('thanks.cta'), href: enlaceHub('services/', idioma) },
   })}
 ${pieHub(ctx, { pagina: 'servicios' })}`;

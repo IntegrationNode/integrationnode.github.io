@@ -4,7 +4,7 @@
 // (contracts/formularios-y-medicion.md).
 import { html, hero, servicioDestacado, formulario } from '@integrationnode/ui/piezas';
 import { urlDe } from '@integrationnode/ui/sitios';
-import { cabeceraHub, pieHub } from '../../sitio/marco.js';
+import { cabeceraHub, pieHub, enlaceCorreo } from '../../sitio/marco.js';
 import { metaDe } from '../../sitio/cabecera-head.js';
 
 export const ruta = 'services/index.html';
@@ -16,7 +16,6 @@ export const scripts = ['services/formulario.js'];
 
 /** La clave de Web3Forms del formulario de consultoría (la de main). */
 const ACCESS_KEY = '9741a17f-91d5-420a-85eb-4c4a988d83d9';
-const CORREO = 'odoointegrations.team@gmail.com';
 
 export const meta = (t, ctx) => metaDe(ctx, {}, {
   titulo: t('meta.services.title'), descripcion: t('meta.services.description'),
@@ -25,7 +24,7 @@ export const meta = (t, ctx) => metaDe(ctx, {}, {
 
 export function cuerpo(ctx) {
   const { t, idioma } = ctx;
-  const correo = html`<a href="mailto:${CORREO}">${CORREO}</a>`;
+  const correo = enlaceCorreo();
   return html`${cabeceraHub(ctx, { pagina: 'servicios' })}
 <main>
 ${hero({

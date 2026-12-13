@@ -21,22 +21,44 @@
         });
     }
 
+    var intento = 0;
+
     form.addEventListener('formulario:valido', function (event) {
         event.preventDefault();
         if (form.getAttribute('data-estado') === 'enviando') return;
+        var mio = ++intento;
+        var resuelto = false;
+        var reloj;
         form.setAttribute('data-estado', 'enviando');
+
+        // Como Outlook: 15 s de tiempo máximo y la gracias solo con `success: true` de Web3Forms (antes, una petición
+        // colgada dejaba «Enviando…» para siempre y un 200 con success false daba las gracias). Lo escrito se conserva
+        // y el botón vuelve a estar activo (interaccion.js).
+        function fallar() {
+            if (resuelto || mio !== intento) return;
+            resuelto = true;
+            clearTimeout(reloj);
+            form.setAttribute('data-estado', 'error');
+        }
+        reloj = setTimeout(fallar, 15000);
+
         fetch(form.getAttribute('action'), {
             method: 'POST',
             body: new FormData(form),
             headers: { 'Accept': 'application/json' }
         }).then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json().then(
+                function (j) { return res.ok && j && j.success === true; },
+                function () { return false; }
+            );
+        }).then(function (bien) {
+            if (!bien) return fallar();
+            // El mensaje entró: siempre las gracias, aunque ya hubiera saltado el tiempo máximo.
+            resuelto = true;
+            clearTimeout(reloj);
             form.reset();
             document.getElementById('src-field').value = src;
             form.setAttribute('data-estado', 'gracias');
-        }).catch(function () {
-            // Lo escrito se conserva y el botón vuelve a estar activo (interaccion.js).
-            form.setAttribute('data-estado', 'error');
-        });
+        }, fallar);
     });
 })();

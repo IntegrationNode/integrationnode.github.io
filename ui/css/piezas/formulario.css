@@ -88,6 +88,16 @@
    aparece creciendo de 0,4 a 1 en 200 ms; la píldora elegida se tiñe de índigo al 6 % y se hunde a 0,97 al
    pulsarla. Con «reducir movimiento», el punto solo se funde y nada cambia de escala. */
 .formulario--lista .formulario__pildora:has(input:checked) { background: var(--color-acento-tinte); }
+/* Colores forzados (alto contraste de Windows): el fondo, la sombra y el color del acento desaparecen, así que lo
+   elegido se marca con los colores del sistema: borde doble, el punto del radio y la casilla en Highlight y la píldora
+   rellena (1.3.0). */
+@media (forced-colors: active) {
+  :is(.formulario__tarjeta, .formulario__opcion, .formulario__pildora):has(input:checked) { border: 2px solid Highlight; }
+  .formulario__radio::after { forced-color-adjust: none; background: Highlight; }
+  .formulario__tarjeta:has(input:checked) .formulario__radio { border-color: Highlight; }
+  .formulario__opcion:has(input:checked) .formulario__casilla { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  .formulario__pildora:has(input:checked), .formulario--lista .formulario__pildora:has(input:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .formulario--lista :is(.formulario__tarjeta, .formulario__pildora) { transition: border-color var(--movimiento-duracion-320) var(--movimiento-curva-apple), box-shadow var(--movimiento-duracion-320) var(--movimiento-curva-apple), color var(--movimiento-duracion-320) var(--movimiento-curva-apple), background-color var(--movimiento-duracion-320) var(--movimiento-curva-apple), scale var(--movimiento-duracion-100) var(--movimiento-curva-pulsacion); }
   .formulario--lista .formulario__pildora:active { scale: 0.97; }
@@ -114,7 +124,7 @@
 
 /* Enviar y enviando (ficha 37): el contenido del botón se funde y la rueda gira mientras dura la espera. */
 .formulario__enviar { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding-left: 28px; padding-right: 28px; }
-.formulario__enviar[disabled] { cursor: progress; }
+.formulario__enviar:is([disabled], [aria-disabled="true"]) { cursor: progress; }
 .formulario__enviando { display: none; align-items: center; gap: 10px; }
 .formulario__form[data-estado="enviando"] .formulario__enviar-texto { display: none; }
 .formulario__form[data-estado="enviando"] .formulario__enviando { display: inline-flex; }

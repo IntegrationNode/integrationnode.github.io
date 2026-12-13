@@ -7,6 +7,10 @@ import { barraGlobal, cabecera, pie } from '@integrationnode/ui/piezas';
 import { urlDe } from '@integrationnode/ui/sitios';
 import { NOMBRES } from './prefijo.js';
 
+/** El correo de contacto. En el texto, con un corte posible antes de la «@»: a 320 px se partía en «…@gmail.c» / «om». */
+export const CORREO = 'odoointegrations.team@gmail.com';
+export const enlaceCorreo = () => html`<a href="mailto:${CORREO}">odoointegrations.team<wbr>@gmail.com</a>`;
+
 const TIENDAS = {
   gmail: 'https://chromewebstore.google.com/detail/hfnfieecjinfkhbhpoigfnnddpfoeomm/',
   shopify: 'https://chromewebstore.google.com/detail/chemgagmpiackpmhclekpacpfjmffbei/',

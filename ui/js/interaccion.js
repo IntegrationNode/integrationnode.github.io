@@ -227,9 +227,11 @@
         var redAviso = f.querySelector('.formulario__red');
         if (redAviso && f.getAttribute('data-estado') !== 'error') redAviso.hidden = true;
         var botones = f.querySelectorAll('button[type="submit"], button:not([type])');
-        botones.forEach(function (b) { b.disabled = enviando; });
+        // aria-disabled y no disabled (1.3.0): un botón desactivado suelta el foco, que caía en <body> toda la espera; así
+        // el foco se queda en él y el lector anuncia «Enviando…». El doble envío lo frena data-estado en el submit.
+        botones.forEach(function (b) { if (enviando) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); });
         if (f.getAttribute('data-estado') === 'error') {
-          // Al desactivarse, el botón perdió el foco: vuelve a él, y el aviso se reescribe para que se anuncie.
+          // Si el foco se fue a <body> (un clic fuera, por ejemplo), vuelve al botón; el aviso se reescribe para que se anuncie.
           var red = f.querySelector('.formulario__red');
           if (red) { red.hidden = false; var texto = red.innerHTML; red.innerHTML = ''; setTimeout(function () { red.innerHTML = texto; }, 60); }
           if (botones[0] && (!document.activeElement || document.activeElement === document.body)) botones[0].focus();
