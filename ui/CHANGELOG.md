@@ -57,6 +57,39 @@ lo que cambia de comportamiento va marcado.
   el espaciado de texto de WCAG 1.4.12, desbordaban a 320 px.
 - Galería: `piezas/hub.html` con las piezas nuevas o cambiadas, con los textos de los tableros del hub.
 
+Lo que necesita la web de Shopify (spec 037 de su repo, research R3 y R4). La hoja de un sitio que no usa las piezas
+nuevas no cambia.
+
+- **El arnés de diseño pasa al paquete**: `arnes/` (capas, `ejecutar.js` y `comparar/`) y el binario
+  `integrationnode-arnes` (`"check:design": "integrationnode-arnes"`). Lo de cada sitio va en `arnes.config.js`, en la
+  raíz desde la que se lanza: `base`, `idiomasVisual`, `idiomasSolidez`, `casos`, `referencia`, `datosFijos`,
+  `rendimiento`, `contratos`, `threshold`, `construir`, `servido`, `ahora` y `anchos`; sin él, los valores del hub.
+  Docker como hasta ahora. La capa de contratos sigue siendo del sitio y entra como un proyecto más.
+  `@playwright/test`, `axe-core` y `parse5` son `peerDependencies` opcionales: quien solo construye no las instala, y
+  quien usa el arnés las tiene como `devDependencies`. Gmail y el hub siguen con su copia de `herramientas/arnes/`.
+  Probado sobre el hub: el mismo veredicto y las mismas capturas que su copia.
+- `escenarioShopify({ imagen, pedido, panel })` con `hero({ claseEscenario: 'escenario--shopify' })`: el hero B de
+  Shopify (pedido a 650 px de fondo, que en móvil no se descarga, y el panel a 460 × 625 delante, 320 en móvil), con
+  su CSS y su movimiento en `escenario-shopify.css`: el panel llega desde `--movimiento-panel-desde` y la ficha
+  `mv-cubre` (0,8 s con 1 s de retraso, quieta con «reducir movimiento») retira la tapa de la columna de Odoo.
+- `tarjetas({ columnas: [[titulo, texto]] })`: dos columnas de texto en la misma sección de funciones.
+- `pasos({ variante: 'columnas' })`: tres pasos numerados en columnas, sin captura (en móvil, una columna que no se
+  ensancha con el texto).
+- `tablaTramos({ periodo: 'mensual' | 'anual' })` sin `selector`: un solo importe por plan y la acción dentro de la
+  tarjeta (planes de la portada de Shopify); `notaTarjeta` y `frase`; y `selector.anuncio: { mensual, anual }`, una
+  región `role="status"` que dice el periodo elegido a los lectores de pantalla.
+- `tablaTramos` y `tablaPrecios`, solidez (1.3.0): las palabras largas de «qué incluye» y de las funciones se parten y, por debajo de 360 px, la acción de la
+  tarjeta puede ir en dos líneas («Übereinstimmungs-/Abweichungsurteil» a 390 px en alemán y «Rozpocznij bezpłatny
+  okres próbny» a 320 px en polaco desbordaban).
+- Solidez entre 360 y 414 px (1.3.0; el arnés solo medía 320 y 390): en todo el ancho de móvil, una palabra de un
+  titular que no cabe se parte antes que salirse (lo que cabe no cambia), y el titular del hero de Shopify se parte con
+  guion; el nombre del producto de la barra se encoge bajo 390 px; en `tablaPrecios`, la
+  columna de la función ocupa el 44 % y los valores de texto bajan a 14 px y se parten; la fila de cabeceras de
+  `tablaTramos` de periodo se oculta solo a la vista.
+- `.tabla--textos` en la prosa: una tabla con frases en todas las columnas se parte en todas (antes, la primera y la
+  tercera no se partían y desbordaban). En las fichas del móvil, un nombre técnico largo se parte antes que desbordar.
+- Galería: `portada-shopify.html` y `piezas/encuesta-shopify.html`, con las capturas construidas de Shopify.
+
 ## 1.2.0 (13-dic-2026)
 
 Lo que la web de Gmail necesita para migrar sus páginas al sistema (spec 123). Nada de lo que ya se usa cambia: la

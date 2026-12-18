@@ -1,12 +1,13 @@
-// Galería: tabla de tramos en sus dos formas: Planes para equipos («Pagas por asiento», Equipos) y los planes de
-// Shopify con el selector Mensual / Anual (ShopifyPlanesB en Anual, ShopifyPlanesBMovil en Mensual).
+// Galería: tabla de tramos en sus tres formas: Planes para equipos («Pagas por asiento», Equipos), los planes de
+// Shopify con el selector Mensual / Anual (ShopifyPlanesB en Anual, ShopifyPlanesBMovil en Mensual; con la región que
+// anuncia el periodo, 1.3.0) y los de la portada de Shopify, de periodo fijo (S37Portada, 1.3.0).
 import { html } from '../../../src/piezas/index.js';
 import { tablaTramos } from '../../../src/piezas/tablaTramos.js';
 
 export const ruta = 'piezas/tablaTramos.html';
 export const idiomas = ['es'];
 export const indexar = false;
-export const meta = () => ({ titulo: 'Galería · tablaTramos', descripcion: 'Tramos de Team (Gmail) y planes de Shopify con importe mensual y anual.' });
+export const meta = () => ({ titulo: 'Galería · tablaTramos', descripcion: 'Tramos de Team (Gmail) y planes de Shopify con importe mensual y anual, y de periodo fijo.' });
 
 const team = (clave, importe) => ({ importe, plan: 'team', clave, anterior: 'Precio anterior' });
 const shopify = (nombre, insignia, descripcion, alcance, m, a, ancla, destacado) => ({
@@ -17,7 +18,7 @@ const shopify = (nombre, insignia, descripcion, alcance, m, a, ancla, destacado)
 const shopifyPlanes = (inicial) => tablaTramos({
   id: `planes-${inicial}`, nivel: 1, titulo: 'Precios simples y transparentes',
   subtitulo: 'Empieza con una prueba gratuita de 14 días — funcionalidad completa, sin tarjeta de crédito. Elige el plan que encaje con tu configuración de Odoo y Shopify.',
-  selector: { leyenda: 'Periodo de facturación', mensual: 'Mensual', anual: 'Anual · 2 meses gratis', inicial },
+  selector: { leyenda: 'Periodo de facturación', mensual: 'Mensual', anual: 'Anual · 2 meses gratis', inicial, anuncio: { mensual: 'Precios mensuales', anual: 'Precios anuales, 2 meses gratis' } },
   etiqueta: 'Planes según el alcance: instancias de Odoo y tiendas Shopify', etiquetaNombre: 'Plan',
   columnas: ['', 'Alcance', { mensual: 'Mensual', anual: 'Anual' }],
   tramos: [
@@ -50,4 +51,17 @@ export const cuerpo = () => html`<main>
 })}</div>
 <div data-galeria="ShopifyPlanesB">${shopifyPlanes('anual')}</div>
 <div data-galeria="ShopifyPlanesBMovil">${shopifyPlanes('mensual')}</div>
+<div data-galeria="ShopifyPlanesPortada">${tablaTramos({
+  id: 'planes-portada', titulo: 'Precios sencillos', subtitulo: 'Empieza con una prueba gratuita de 14 días. Sin tarjeta de crédito para comenzar.',
+  periodo: 'mensual', etiqueta: 'Planes según el alcance: instancias de Odoo y tiendas Shopify', etiquetaNombre: 'Plan',
+  columnas: ['', 'Alcance', 'Mensual'],
+  tramos: [
+    shopify('Starter', null, 'Para una tienda Shopify sobre una instancia de Odoo', '1 instancia de Odoo + 1 tienda Shopify', '$19', '$190', '$228'),
+    shopify('Growth', 'Más popular', 'Para varias tiendas Shopify sobre una instancia de Odoo', '1 instancia de Odoo + tiendas Shopify ilimitadas', '$39', '$390', '$468', true),
+    shopify('Agency', null, 'Para partners y agencias que gestionan muchos clientes', 'Instancias de Odoo + tiendas Shopify ilimitadas', '$79', '$790', '$948'),
+  ],
+  accion: { texto: 'Iniciar prueba gratuita', href: '#' },
+  notaTarjeta: 'Todos los planes desbloquean la extensión completa y cubren a todo tu equipo — sin límite por usuario. Los planes solo se diferencian por el alcance: cuántas instancias de Odoo y tiendas Shopify cubren.',
+  frase: html`¿Tienes dudas sobre los planes? <a href="#">Ver precios</a> o <a href="#">contáctanos</a>`,
+})}</div>
 </main>`;

@@ -96,8 +96,9 @@
     .menu-secciones:popover-open { opacity: 0; translate: 0 -8px; }
   }
 }
-@media (max-width: 359px) {
-  /* Por debajo de 360 px (el diseño se dibujó a 390) el nombre del producto baja a 14 px y los márgenes a 16 para que
+@media (max-width: 389px) {
+  /* Por debajo de 390 px (el ancho dibujado; hasta 1.2.0, por debajo de 360, pero a 360 «Integración con Shopify» +
+     «Obtener» se cortaba 5 px) el nombre del producto baja a 14 px y los márgenes a 16 para que
      quepan nombre, flecha y botón en los 8 idiomas («Integración con Gmail» + «Instalar» llegaba a 324 px de 320); si
      aun así no cabe, el nombre se corta con puntos suspensivos antes que desbordar. */
   .nav-producto__in { padding-left: var(--espacio-16); padding-right: var(--espacio-16); }

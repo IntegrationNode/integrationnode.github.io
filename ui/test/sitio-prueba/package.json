@@ -1,0 +1,11 @@
+{
+  "name": "sitio-prueba-arnes",
+  "private": true,
+  "type": "module",
+  "description": "Sitio de prueba de los tests del arnés (test/arnes.test.js): no se construye ni se sirve",
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "axe-core": "4.14.1",
+    "parse5": "^7.3.0"
+  }
+}

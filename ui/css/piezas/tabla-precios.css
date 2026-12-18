@@ -24,4 +24,10 @@
   .tabla-precios__precio { display: none; }
   .tabla-precios__nombre { font-size: var(--tipo-tamano-17); }
   .tabla-precios .tabla-precios__grupo { font-size: var(--tipo-tamano-19); }
+  /* Con tres planes (Shopify, 1.3.0) a la función le quedan unos 160 px: sus palabras largas se parten
+     («Übereinstimmungs-/Abweichungsurteil» desbordaba la página a 390 px en alemán). */
+  .tabla-precios th[scope="row"] { width: 44%; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+  /* «Unbegrenzt» o «Unlimited» a 17 px no cabían en 60 px y se comían la columna de la función (31 px en alemán). */
+  .tabla-precios td { padding-left: 4px; padding-right: 4px; }
+  .tabla-precios__texto { font-size: var(--tipo-tamano-14); overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
 }

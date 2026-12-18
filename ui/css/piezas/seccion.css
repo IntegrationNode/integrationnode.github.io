@@ -24,3 +24,8 @@
 @media (max-width: 359px) {
   .titulo-seccion, .hero__titulo, .hub-titular__titulo, .producto-hub__titulo, .gracias-pagina__titulo { hyphens: auto; -webkit-hyphens: auto; }
 }
+/* Hasta el ancho de móvil (1.3.0): una palabra que no cabe en la línea se parte antes que salirse de la pantalla (entre
+   360 y 414 px, un titular neerlandés de Precios se salía). Solo actúa donde hoy desbordaría: lo que cabe no cambia. */
+@media (max-width: 760px) {
+  .titulo-seccion, .hero__titulo, .hub-titular__titulo, .producto-hub__titulo, .gracias-pagina__titulo { overflow-wrap: break-word; }
+}

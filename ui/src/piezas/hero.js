@@ -36,3 +36,18 @@ ${imagen({ src, ancho: 1000, anchos: [1000, 1418], alt, prioridad: true, claseIm
 <div class="escenario__panel mv-panel" aria-hidden="true">${imagen({ src, ancho: 1000, anchos: [1000, 1418], alt: '', prioridad: true, arte: [{ media: movil.media, vacio: true }] })}</div>
 </div>`;
 }
+
+/**
+ * Escenario de la portada de Shopify (ShopifyHeroB, 1.3.0): el pedido de Odoo de fondo, a 650 px, y delante el panel a
+ * tamaño real (460 × 625), que llega desde 560 px (`--movimiento-panel-desde`); en móvil, el panel solo, a 320 px. La
+ * tapa de la columna de Odoo (`mv-cubre`) se retira de arriba abajo cuando el panel se asienta.
+ * Va con `hero({ …, escenario: escenarioShopify(…), claseEscenario: 'escenario--shopify' })`.
+ * imagen(): la función de imagen del build; pedido y panel: { src, alt } de cada captura (la del panel, 920 × 1250).
+ */
+export function escenarioShopify({ imagen, pedido, panel }) {
+  const movil = '(max-width: 760px)';
+  return html`<div class="escenario-shopify">
+<div class="escenario-shopify__pedido">${imagen({ src: pedido.src, ancho: 650, anchos: [650, 1300], alt: pedido.alt, prioridad: true, claseImg: 'escenario-shopify__img', arte: [{ media: movil, vacio: true }] })}</div>
+<div class="escenario-shopify__marco mv-panel-movil"><div class="escenario-shopify__panel mv-panel">${imagen({ src: panel.src, ancho: 460, anchos: [320, 460, 640, 920], sizes: `${movil} 320px, 460px`, alt: panel.alt, prioridad: true })}<div class="escenario-shopify__cubre mv-cubre" aria-hidden="true"></div></div></div>
+</div>`;
+}

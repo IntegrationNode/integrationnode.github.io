@@ -13,9 +13,12 @@
     "./tokens.json": "./tokens/tokens.json",
     "./css/*": "./css/*",
     "./js/*": "./js/*",
-    "./fuentes/*": "./fuentes/*"
+    "./fuentes/*": "./fuentes/*",
+    "./arnes/comparar": "./arnes/comparar/comparar.js",
+    "./arnes/*": "./arnes/*"
   },
-  "files": ["src", "css", "js", "fuentes", "tokens", "DESIGN.md", "CHANGELOG.md", "LICENSE-inter.txt"],
+  "bin": { "integrationnode-arnes": "bin/arnes.js" },
+  "files": ["src", "css", "js", "fuentes", "tokens", "arnes", "bin", "DESIGN.md", "CHANGELOG.md", "LICENSE-inter.txt"],
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test",
@@ -23,5 +26,20 @@
     "galeria": "node galeria/build.js",
     "ejemplos": "node ejemplos/construir.js"
   },
-  "dependencies": { "sharp": "^0.35.6" }
+  "dependencies": { "sharp": "^0.35.6" },
+  "peerDependencies": {
+    "@playwright/test": "1.65.2",
+    "axe-core": "4.14.1",
+    "parse5": "^7.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": { "optional": true },
+    "axe-core": { "optional": true },
+    "parse5": { "optional": true }
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "axe-core": "4.14.1",
+    "parse5": "^7.3.0"
+  }
 }

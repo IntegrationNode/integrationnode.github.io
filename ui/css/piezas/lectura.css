@@ -92,6 +92,10 @@
 .prosa .tabla td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--color-linea); vertical-align: top; }
 .prosa .tabla td:first-child { font-weight: var(--tipo-peso-titulo); white-space: nowrap; }
 .prosa .tabla td:nth-child(3) { white-space: nowrap; }
+/* Tabla de textos largos en todas las columnas (1.3.0; el artículo del blog de Shopify): nada sin partir. */
+.prosa .tabla--textos th, .prosa .tabla--textos td, .prosa .tabla--textos td:first-child, .prosa .tabla--textos td:nth-child(3) { white-space: normal; }
+/* En las fichas del móvil, un nombre técnico largo («refundLineItems.restockType;») se parte antes que desbordar (1.3.0). */
+.prosa .ficha dd, .prosa .ficha dt { min-width: 0; overflow-wrap: anywhere; }
 .prosa .fichas { display: none; flex-direction: column; margin: 8px 0 24px; }
 .prosa .ficha { border-top: 1px solid var(--color-linea); padding: 16px 0; }
 .prosa .ficha:last-child { border-bottom: 1px solid var(--color-linea); }

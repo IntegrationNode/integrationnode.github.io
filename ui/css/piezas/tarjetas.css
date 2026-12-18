@@ -13,7 +13,13 @@
 .tile__img--sangra { padding: 40px 0 0; height: 300px; overflow: hidden; align-items: flex-start;
   -webkit-mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 64px), transparent); mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 64px), transparent); }
 .tile__img img { height: auto; }
+/* Dos columnas de texto bajo las tarjetas, en la misma sección (portada de Shopify, 1.3.0). */
+.tiles__columnas { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.tiles__col { border-top: 1px solid var(--color-linea); padding-top: 24px; }
+.tiles__col h3 { margin: 0; font-size: var(--tipo-tamano-21); line-height: 1.19; font-weight: var(--tipo-peso-titulo); letter-spacing: 0; }
+.tiles__col p { margin: 10px 0 0; max-width: 46ch; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
 @media (max-width: 760px) {
+  .tiles__columnas { grid-template-columns: 1fr; gap: 32px; }
   .tiles { grid-template-columns: 1fr; }
   .tile { padding: 32px 32px 0; }
   .tile--ancha { flex-direction: column; align-items: stretch; padding: 32px; }

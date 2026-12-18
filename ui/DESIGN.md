@@ -49,13 +49,13 @@ aprobados y el tablero del canvas con el que se compara (`contracts/piezas.md` d
 | `barraGlobal` | en todas las páginas de los tres sitios, arriba; en móvil, ☰ a pantalla completa con una capa de idiomas; en escritorio, el idioma en un desplegable bajo «ES» | Portada elegida, MenuGlobalMovil, MenuIdiomaMovil, IdiomaA |
 | `barraProducto`, `barraFlotante` | bajo la global en las páginas de un producto; la flotante aparece al pasar el botón del hero. En móvil, ⌄ abre las secciones bajo la barra y el botón usa su texto corto (`accion.corto`) | Portada elegida, CabeceraFlotante, MenuSeccionesMovil, BarraA |
 | `boton`, `enlace`, `segmentos` | acciones (píldora rellena o de línea, normal o pequeña), enlaces con «›», frases con «·» | Portada elegida |
-| `hero` (+ `escenarioGmail`) | arranque de una portada | Portada elegida, ShopifyHeroB |
-| `tarjetas` | funciones: una ancha y medias, con capturas flotando | Portada elegida (D4A) |
-| `pasos` | cómo empezar | Portada elegida (C5B en móvil) |
+| `hero` (+ `escenarioGmail`, `escenarioShopify` con `claseEscenario: 'escenario--shopify'`) | arranque de una portada; el de Shopify, el pedido de fondo y el panel a tamaño real delante (en móvil, el panel solo) | Portada elegida, ShopifyHeroB, S37Portada |
+| `tarjetas` | funciones: una ancha y medias, con capturas flotando, y dos columnas de texto (`columnas`) | Portada elegida (D4A), ShopifyPortada |
+| `pasos` | cómo empezar; o en tres columnas numeradas sin captura (`variante: 'columnas'`) | Portada elegida (C5B en móvil), ShopifyPortada |
 | `bloqueNegro` | un mensaje que tiene que pesar («Tus datos») | Portada elegida |
 | `resenas` | reseñas y cifras de uso | Portada elegida |
 | `precios` | planes; en Precios con el selector Mensual / Anual | Precios elegida, Estados del precio |
-| `tablaPrecios`, `franjaTeam`, `tablaTramos`, `tablaComparativa` | comparar planes y tramos; `importe` y `dinero` dan el marcado que rellena `regional-pricing.js` | Precios elegida, Equipos, Comparativa B, ShopifyPlanesB |
+| `tablaPrecios`, `franjaTeam`, `tablaTramos`, `tablaComparativa` | comparar planes y tramos; `importe` y `dinero` dan el marcado que rellena `regional-pricing.js` | Precios elegida, Equipos, Comparativa B, ShopifyPlanesB; `tablaTramos` con periodo fijo (portada de Shopify) y anuncio del periodo elegido (`selector.anuncio`) |
 | `ilustracionEquipo`, `listaConCaptura`, `columnas` | la página de Team: el portal de asientos dibujado (figura, nada se pulsa), lo que ya trae Plus con su captura, y tres columnas con línea arriba (sin `titulo`, los encabezados son `<h2>`; Outlook en el hub) | Equipos, Outlook |
 | `tarjetasComparacion`, `negroDosColumnas` | comparativas: tarjetas con marcas (la de la extensión destacada) y el único bloque negro, pasos del plugin frente a una frase | Comparativa B, Alternativa |
 | `preguntas`, `cierre`, `pie`, `pieMinimo` | final de las páginas; el mínimo, sin columnas, en la encuesta | Portada elegida, Des* |
@@ -88,7 +88,8 @@ Fichas en `docs/web/maquetas/paginas/movimiento/movimiento.md` (portada, 1–12)
 - **Ligado al desplazamiento** (1–6, 15): disparadores de CSS (`animation-trigger` + `timeline-trigger`, Chrome
   145+) dentro de su `@supports`; sin ellos, `js/movimiento.js` (IntersectionObserver), que solo se descarga en
   esos navegadores. Clases `mv-t` (textos), `mv-b` (bloques), `mv-c` (capturas), `mv-panel`, `mv-barra`,
-  `mv-escenario`, con escalones `mv-d1`…`mv-d3`.
+  `mv-escenario`, con escalones `mv-d1`…`mv-d3`. `mv-cubre` (1.3.0): la tapa que se retira de arriba abajo, ligada a
+  `--escenario`; un escenario puede fijar `--movimiento-panel-desde` (el de Shopify, 560 px).
 - **De estado** (7–13, 16, 30–38): transiciones en el CSS de cada pieza, para todos los navegadores.
 - **Reducir movimiento**: solo fundidos; nada se desplaza ni cambia de escala.
 - **Comportamiento** (`js/interaccion.js`): cierra el ☰ y los desplegables al pulsar un enlace, el ☰ al pasar a

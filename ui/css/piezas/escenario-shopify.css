@@ -1,0 +1,72 @@
+/* Escenario de la portada de Shopify (ShopifyHeroB y ShopifyMov, 1.3.0): el pedido de Odoo de fondo y el panel a tamaño
+   real delante; en móvil, el panel solo. Lleva su movimiento aquí y no en movimiento.css, que va en la hoja de todos
+   los sitios: con `piezasCss: 'usadas'`, este fichero solo entra si la página tiene el escenario (ningún selector
+   empieza por una clase que tengan las páginas del hub, así que su hoja no cambia).
+   - Ficha 1 con otro recorrido: el panel llega desde `--movimiento-panel-desde` (560 px: el panel mide 460) en vez de
+     los 240 px de `@keyframes mv-panel`. Duración, curva, retraso y disparador siguen siendo los de `.mv-panel`.
+   - Ficha `mv-cubre`: la columna de Odoo se descubre de arriba abajo en 0,8 s, 1 s después de que el escenario entra
+     (cuando el panel ya se asienta), ligada a `--escenario`. Sin disparadores ni respaldo, o con «reducir movimiento»,
+     la tapa no se pinta: la columna se ve quieta desde el principio. */
+
+/* El titular de esta portada, a 1120 px como en su tablero (en Gmail no hace falta: el titular cabe en dos líneas), y a
+   40 px en móvil. Empieza por el elemento a propósito: la hoja 'usadas' solo mira selectores que empiezan por clases, y
+   así este no mete el fichero en la hoja de quien tenga `.hero__titulo` sin el escenario de Shopify. */
+h1.hero__titulo:has(~ .escenario--shopify) { max-width: var(--ancho-contenido); }
+
+/* El escenario: 640 px de alto en escritorio; la composición mide 1120 px y se ancla a la derecha, para que entre
+   761 y 1167 px el que se recorte sea el pedido y no el panel. */
+.escenario.escenario--shopify { height: 640px; --movimiento-panel-desde: 560px; }
+.escenario-shopify { position: absolute; top: 0; right: 0; width: 1120px; height: 100%; }
+.escenario-shopify__pedido {
+  position: absolute; left: 58px; top: 56px; width: 650px; height: 584px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 72px), transparent); mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 72px), transparent);
+}
+.escenario-shopify__img { display: block; width: 650px; max-width: none; height: auto; border-radius: var(--radio-captura) var(--radio-captura) 0 0; background: var(--color-fondo); box-shadow: var(--sombra-captura); }
+/* El marco recorta el panel que llega y deja sitio a su sombra (30 px arriba y a la izquierda, 40 a la derecha). */
+.escenario-shopify__marco {
+  position: absolute; left: 572px; top: 10px; height: 630px; box-sizing: border-box; padding: 30px 40px 0 30px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 56px), transparent); mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 56px), transparent);
+}
+.escenario-shopify__panel { position: relative; width: 460px; border-radius: var(--radio-captura); overflow: hidden; background: var(--color-fondo); box-shadow: var(--sombra-captura); }
+.escenario-shopify__panel img { display: block; width: 100%; max-width: none; height: auto; }
+/* La tapa de la columna de Odoo, medida sobre la captura construida (render.cjs, 18-dic). */
+.escenario-shopify__cubre { display: none; position: absolute; left: 79.6%; width: 18.5%; top: 20.8%; height: 63.8%; background: var(--color-fondo); transform-origin: 50% 100%; }
+
+@media (max-width: 760px) {
+  /* Con guion en todo el ancho de móvil (1.3.0): «Auftragsabweichungen» no cabe a 375 px. */
+  h1.hero__titulo:has(~ .escenario--shopify) { font-size: var(--tipo-tamano-40); hyphens: auto; -webkit-hyphens: auto; }
+  .escenario.escenario--shopify { margin: 40px calc(-1 * var(--seccion-margen)) 0; max-width: none; height: 480px; border-radius: 0; }
+  .escenario-shopify { left: 0; width: auto; }
+  .escenario-shopify__pedido { display: none; }
+  .escenario-shopify__marco {
+    left: 50%; top: 32px; transform: translateX(-50%); width: 320px; height: 448px; padding: 0;
+    -webkit-mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 64px), transparent); mask-image: linear-gradient(to bottom, var(--color-negro) calc(100% - 64px), transparent);
+  }
+  .escenario-shopify__panel { width: 320px; }
+}
+
+@keyframes mv-panel-desde { from { translate: var(--movimiento-panel-desde, 240px) 0; } }
+@keyframes mv-cubre { from { scale: 1 1; } to { scale: 1 0; } }
+
+/* 1) Disparadores de CSS (los mismos que movimiento.css). */
+@supports (animation-trigger: --t play-forwards) and (timeline-trigger: --t view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .escenario--shopify .mv-panel { animation-name: mv-panel-desde; }
+    .mv-cubre { display: block; animation: mv-cubre var(--movimiento-duracion-800) var(--movimiento-curva-suave) calc(2 * var(--movimiento-duracion-500)) both; animation-trigger: --escenario play-once; }
+  }
+}
+
+/* 2) Respaldo con IntersectionObserver: js/movimiento.js pone .mv-dentro en el escenario. Con `:root.mv-io` y no `.mv-io`,
+   para que ningún selector de este fichero empiece por una clase que salga en las páginas sin el escenario. */
+@media (prefers-reduced-motion: no-preference) {
+  :root.mv-io .escenario--shopify.mv-escenario:not(.mv-dentro) .mv-panel { translate: var(--movimiento-panel-desde) 0; }
+  :root.mv-io .escenario--shopify.mv-dentro .mv-panel { animation-name: mv-panel-desde; }
+  :root.mv-io .escenario--shopify .mv-cubre { display: block; }
+  :root.mv-io .escenario--shopify.mv-dentro .mv-cubre { animation: mv-cubre var(--movimiento-duracion-800) var(--movimiento-curva-suave) calc(2 * var(--movimiento-duracion-500)) both; }
+}
+
+/* En móvil el panel no llega de lado: sube con su marco (`mv-panel-movil`, ficha 2). */
+@media (max-width: 760px) {
+  .escenario.escenario--shopify .escenario-shopify__panel.mv-panel,
+  :root.mv-io .escenario.escenario--shopify.mv-escenario .escenario-shopify__panel.mv-panel { animation: none; translate: none; }
+}

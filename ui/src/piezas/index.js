@@ -4,7 +4,7 @@ export { ICON } from '../icons.js';
 export { boton, enlace, segmentos } from './boton.js';
 export { barraGlobal } from './barraGlobal.js';
 export { barraProducto, barraFlotante, cabecera } from './barraProducto.js';
-export { hero, escenarioGmail } from './hero.js';
+export { hero, escenarioGmail, escenarioShopify } from './hero.js';
 export { tarjetas } from './tarjetas.js';
 export { pasos } from './pasos.js';
 export { bloqueNegro } from './bloqueNegro.js';

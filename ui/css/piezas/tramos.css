@@ -43,10 +43,22 @@
 .tramos__incluye-texto { margin: 12px 0 0; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
 .tramos__lista { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
 .tramos__lista li { display: flex; gap: 10px; break-inside: avoid; margin-bottom: 12px; }
+/* Las palabras largas de la lista se parten (1.3.0): «Übereinstimmungs-/Abweichungsurteil» desbordaba a 390 px en alemán. */
+.tramos__incluye > *, .tramos__lista li > span, .tramos__incluye-texto { min-width: 0; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
 .tramos__lista .i-check { flex: none; margin-top: 2px; color: var(--color-tinta); }
 .tramos .tramos__enlaces { margin-top: 32px; }
 
+/* Periodo fijo (1.3.0, planes de la portada de Shopify): sin selector, la tarjeta a 56 px del subtítulo; debajo, la nota
+   y la frase con los enlaces. */
+.tramos--fijo .tramos__subtitulo { margin-top: 16px; }
+.tramos__nota-tarjeta { margin: 20px auto 0; max-width: var(--ancho-texto); text-align: center; font-size: var(--tipo-tamano-14); line-height: var(--tipo-interlineado-nota); color: var(--color-gris); }
+.tramos__frase { margin: 24px 0 0; text-align: center; font-size: var(--tipo-tamano-17); line-height: var(--tipo-interlineado-cuerpo); }
+
 /* Selector Mensual / Anual (ficha 13, como en Precios): la pastilla se desliza y las cifras se relevan. */
+/* Lo que se anuncia al cambiar de periodo (1.3.0): la región de estado cambia de texto con el mismo :has() que las cifras. */
+.tramos__anuncio-anual { display: none; }
+.tramos:has(input[value="anual"]:checked) .tramos__anuncio-anual { display: inline; }
+.tramos:has(input[value="anual"]:checked) .tramos__anuncio-mensual { display: none; }
 .tramos:has(input[value="anual"]:checked) .periodo__pastilla { translate: 100% 0; }
 .tramos:has(input[value="anual"]:checked) .relevo__anual { visibility: visible; opacity: 1; }
 .tramos:has(input[value="anual"]:checked) .relevo__mensual { visibility: hidden; opacity: 0; }
@@ -72,12 +84,16 @@
   .tramos__cifra--grande { font-size: var(--tipo-tamano-28); }
   .tramos__cifra--grande .tramos__unidad { font-size: var(--tipo-tamano-17); }
   .tramos__ancla { font-size: var(--tipo-tamano-17); }
-  .tramos--periodo .tramos__fila--cabeza { display: none; }
+  /* La fila de cabeceras se oculta solo a la vista: el lector de pantalla sigue teniendo las columnas (1.3.0). */
+  .tramos--periodo .tramos__fila--cabeza { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .tramos--periodo .tramos__fila--cabeza + .tramos__fila { border-top: 0; }
   .tramos__lineas .seg { white-space: normal; }
   .tramos__incluye { grid-template-columns: 1fr; gap: 24px; padding: 32px; }
   .tramos__lista { columns: 1; }
   .tramos__titular { font-size: var(--tipo-tamano-40); }
+  /* La acción de la tarjeta puede ir en dos líneas (1.3.0): «Rozpocznij bezpłatny okres próbny» no cabía en la tarjeta
+     de 320 a 390 px. */
+  :is(.tramos__pie, .tramos__accion) .boton--nowrap { white-space: normal; text-align: center; max-width: 100%; }
 }
 
 /* Por debajo del ancho dibujado (390 px, 1.2.0): las dos columnas de precio caben en 320 px con cifras de 21 px, la unidad debajo si no
