@@ -9,7 +9,7 @@ Versiones con [SemVer](https://semver.org/lang/es/), etiquetadas `ui-vX.Y.Z` en 
 
 Cada sitio fija la versión en su `package.json` (la URL del `.tgz` del release) y la sube cuando quiere.
 
-## 1.3.0 (sin publicar)
+## 1.3.0 (19-dic-2026)
 
 Lo que el hub necesita para pasar a su build propio y al sistema (spec 124). Nada de lo que ya se usa cambia de forma;
 lo que cambia de comportamiento va marcado.
